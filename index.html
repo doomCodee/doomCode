@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>doomCode - Stop scrolling. Start coding.</title>
+<meta name="description" content="doomCode: stop scrolling, start coding. Endless O Level, GCSE and A Level Computer Science practice with quizzes, pseudocode, match the columns and Python challenges, in a Windows XP style feed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/eclipse.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot"><div class="bt">doom<span>Code</span></div><div class="pb"><i></i></div><p>Loading your feed...</p></div>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt">
+ <div class="win wl"><div class="bar"><span id="wt">Welcome to doomCode</span></div><div class="body">
+  <div class="hero"><div class="logo">doom<span>Code</span></div><p>Computer Science revision for Cambridge 2210, 0478 and 9618. Pick your filters, or skip them and doom code everything.</p></div>
+  <fieldset><legend>Subject</legend><div class="chips" id="f-sj"></div></fieldset>
+  <fieldset><legend>Syllabus code</legend><div class="chips" id="f-lv"></div></fieldset>
+  <fieldset><legend>Topic</legend><div class="chips" id="f-tp"></div></fieldset>
+  <fieldset><legend>Difficulty</legend><div class="chips" id="f-df"></div></fieldset>
+  <fieldset><legend>Question type</legend><div class="chips" id="f-ty"></div></fieldset>
+  <p id="cnt" aria-live="polite"></p>
+  <div class="wbtn"><button class="run" id="go">Start doom coding</button><button class="nx" id="back">Back to feed</button></div>
+ </div></div>
+</div>
+<div id="app">
+ <header class="top"><div class="logo">doom<span>Code</span></div><div class="tag">Stop scrolling. Start coding.</div><div class="sp"></div><button class="pill" id="filt">Filters</button></header>
+ <div class="feed" id="feed" tabindex="0" aria-label="Question feed"></div>
+ <div class="task">
+  <div class="menu" id="menu"><h3>doomCode: stop scrolling, start coding</h3><p>Scroll, answer, repeat. A wrong answer resets your streak. Questions never run out.</p><button id="logs">Error logs (0)</button><button id="reset">Reset score, streak and logs</button></div>
+  <button id="start" aria-expanded="false">start</button>
+  <div class="tab" id="tab">Question 1</div>
+  <div class="sp"></div>
+  <div class="tray"><span id="st">Streak 0</span><span id="xp">XP 0</span><span class="hide" id="best">Best 0</span><span id="clk"></span></div>
+ </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="app.js"></script>
+<script src="questions.js"></script>
+<script src="bank.js"></script>
+<script src="bank2.js"></script>
+</body>
+</html>
