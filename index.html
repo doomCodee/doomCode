@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>doomCode Papers — Stop scrolling. Start solving.</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div class="desktop">
+  <header class="topbar"><div class="brand"><span class="brand-mark">dC</span><div><b>doomCode Papers</b><small>Stop scrolling. Start solving.</small></div></div><div class="top-right"><span class="online-dot"></span> LOCAL STUDY MODE <span id="clock"></span></div></header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="user-tile"><div class="avatar">DC</div><div><b>Student workspace</b><small>Cambridge Computer Science</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-view="home"><span>▦</span> Dashboard</button>
+      <button class="nav" data-view="practice"><span>▶</span> Practice</button>
+      <button class="nav" data-view="builder"><span>＋</span> Create drills</button>
+      <button class="nav" data-view="library"><span>▤</span> Question library</button>
+      <button class="nav" data-view="analytics"><span>▥</span> Analytics</button>
+      <div class="nav-label lower">INFORMATION</div>
+      <button class="nav" data-view="about"><span>ⓘ</span> About us</button>
+      <div class="sidebar-bottom"><div class="xp-card"><div class="xp-icon">🖥️</div><b>Built for the grind.</b><small>One question at a time. No distractions.</small></div><small class="version">doomCode Papers · v1.0</small></div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+  <footer class="taskbar"><div class="start"><span class="winflag">⊞</span> Start</div><div class="task-app">▣ &nbsp; doomCode Papers</div><div class="task-spacer"></div><div class="task-status">◉ &nbsp; Your data stays on this device</div></footer>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
