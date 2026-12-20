@@ -33,9 +33,9 @@ window.DC=(function(){
    return true})};
  DC.loadBank=function(){var files=['a2-paper3.json','o-level-p1.json','o-level-p2.json','as-paper1.json','as-paper2.json'];return Promise.all([DB.metas().catch(function(){return[]})].concat(files.map(function(file){return fetch('question-bank/'+file).then(function(r){if(!r.ok)throw Error(file+' unavailable');return r.json()}).catch(function(err){console.warn('Could not load question bank:',file,err);return[]} )}))).then(function(a){S.bank=a[0].concat.apply(a[0],a.slice(1));if(S.sample)S.bank=S.bank.concat(SAMPLE);DC.status()})};
  DC.real=function(){return S.bank.filter(function(q){return!q.sample})};
- var TABS=[['practice','Welcome'],['drill','Create Drill'],['analytics','Analytics'],['about','About us']];
+ var TABS=[['practice','Welcome'],['drill','Create Drill'],['analytics','Analytics'],['about','About']];
  DC.status=function(){var n=S.bank.length,r=DC.real().length;
-  document.getElementById('status').textContent=(r?r+' preloaded questions':'Question bank loading')+(S.sample?' · '+SAMPLE.length+' sample questions':'')+' · Your data stays in this browser';
+  document.getElementById('status').textContent=(r?r.toLocaleString()+' practice cards loaded':'Question bank loading')+(S.sample?' · '+SAMPLE.length+' sample questions':'')+' · Progress saved on this device';
   document.getElementById('tcount').textContent=n+' questions'};
  DC.render=function(){var v=document.getElementById('view'),play=S.tab==='play';v.textContent='';
   document.getElementById('tabs').style.display=play?'none':'';
@@ -53,5 +53,5 @@ window.DC=(function(){
    document.body.appendChild(menu);st.setAttribute('aria-expanded','true')};
   document.addEventListener('click',closeMenu);
   function clock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}clock();setInterval(clock,20000);
-  DC.loadBank().then(function(){if(!DC.real().length)S.tab='practice';DC.render()})};
+  DC.loadBank().then(function(){if(!DC.real().length)S.tab='practice';DC.render()}).catch(function(err){console.error(err);document.getElementById('view').textContent='The question bank could not be loaded. Please refresh the page.'})};
  return DC})();

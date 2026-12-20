@@ -1,81 +1,55 @@
 {
-  "oLevelIgcseP1": {
-    "items": 306,
-    "source": "RW CS P1 _ CHIRAGH.pdf",
-    "answerCoverage": "Only individually verified cropped answer blocks are displayed. Other page cards suppress the topic-wide answer range until an exact reference match can be established."
-  },
-  "oLevelIgcseP2": {
-    "items": 346,
-    "source": "RW CS P2 _ CHIRAGH.pdf",
-    "answerCoverage": "Only individually verified cropped answer blocks are displayed. Other page cards suppress the topic-wide answer range until an exact reference match can be established."
-  },
-  "asP1": {
-    "items": 147,
-    "source": "Paper 1 By MAK (1).pdf",
-    "pairedFullPapers": 17,
-    "unmatchedFullPapers": 2,
-    "topicalItems": 128,
-    "answerCoverage": "17 full-paper cards retain their exact full-paper mark schemes by paper code and session; topical cards without exact question-level pairs show no unrelated topic-wide pages."
-  },
-  "asP2": {
-    "items": 337,
-    "source": "Alevel CS P2 Read and write topicals 2023 (1).pdf",
-    "answerCoverage": "Only individually verified cropped answer blocks are displayed. Topic-wide answer ranges and unmatched inserted-paper references are suppressed."
-  },
-  "imagePages": {
-    "ol-p1": 479,
-    "ol-p2": 507,
-    "as-p2": 592,
-    "as-p1": 783
-  },
-  "totalImagePages": 2361,
-  "a2Paper3Existing": {
-    "items": 269,
-    "source": "question-bank/a2-paper3.json",
-    "answerCoverage": "question groups with provisional individual or chapter-level mark-scheme associations"
-  },
-  "totalHostedPracticeItems": 1405,
-  "newBankUniqueImagePages": 2361,
-  "markSchemeDisplayPolicy": "The player never falls back to a whole-topic or whole-chapter answer range. It displays only per-card matched images; full-paper cards may show the full paired mark scheme because the question card itself is the entire paper.",
-  "validatedCroppedMatches": [
+  "product": "doomCode",
+  "tagline": "Where practice becomes progress.",
+  "release": "final-candidate",
+  "total_practice_cards": 1282,
+  "banks": [
     {
-      "recordId": "ol-p1-006",
-      "questionRef": "M/J 24/P12/Q3",
-      "answerSourcePage": 66,
-      "crop": "question-bank/images/ol-p1-ms-ol-p1-006-q3.jpg"
+      "file": "o-level-p1.json",
+      "practice_cards": 245,
+      "with_question_specific_mark_scheme": 147,
+      "without_verified_mark_scheme": 98,
+      "question_image_segments": 503,
+      "mark_scheme_image_segments": 505
     },
     {
-      "recordId": "ol-p2-006",
-      "questionRefs": [
-        "M/J 24/P22/Q1",
-        "M/J 24/P22/Q3",
-        "M/J 24/P22/Q4/a"
-      ],
-      "answerSourcePage": 263,
-      "crops": [
-        "question-bank/images/ol-p2-ms-ol-p2-006-q1.jpg",
-        "question-bank/images/ol-p2-ms-ol-p2-006-q3.jpg",
-        "question-bank/images/ol-p2-ms-ol-p2-006-q4a.jpg"
-      ]
+      "file": "o-level-p2.json",
+      "practice_cards": 215,
+      "with_question_specific_mark_scheme": 175,
+      "without_verified_mark_scheme": 40,
+      "question_image_segments": 544,
+      "mark_scheme_image_segments": 453
     },
     {
-      "recordId": "as-p2-006",
-      "questionRefs": [
-        "M/J 23/P21/Q7/a",
-        "M/J 23/P23/Q7/a"
-      ],
-      "answerSourcePage": 9,
-      "crops": [
-        "question-bank/images/as-p2-ms-as-p2-006-p21-q7a.jpg",
-        "question-bank/images/as-p2-ms-as-p2-006-p23-q7a.jpg"
-      ]
+      "file": "as-paper1.json",
+      "practice_cards": 317,
+      "with_question_specific_mark_scheme": 106,
+      "without_verified_mark_scheme": 211,
+      "question_image_segments": 601,
+      "mark_scheme_image_segments": 171
+    },
+    {
+      "file": "as-paper2.json",
+      "practice_cards": 236,
+      "with_question_specific_mark_scheme": 140,
+      "without_verified_mark_scheme": 96,
+      "question_image_segments": 517,
+      "mark_scheme_image_segments": 393
+    },
+    {
+      "file": "a2-paper3.json",
+      "practice_cards": 269,
+      "with_question_specific_mark_scheme": 0,
+      "without_verified_mark_scheme": 269,
+      "question_image_segments": 515,
+      "mark_scheme_image_segments": 130
     }
   ],
-  "markSchemeCounts": {
-    "verifiedCroppedQuestionCards": 3,
-    "verifiedCroppedAnswerSegments": 6,
-    "asPaper1ExactFullPaperPairs": 17,
-    "a2Paper3ExistingProvisionalQuestionPageAssociations": 120,
-    "cardsWithNoDisplayedQuestionSpecificScheme": 1265
-  }
+  "mark_scheme_policy": "Only exact question-specific answer crops are revealed. Unmatched questions show an unavailable message instead of a whole-topic or neighbouring answer.",
+  "notes": [
+    "O Level / IGCSE Paper 1 pre-answered questions identified in the supplied topical scans have been excluded.",
+    "AS Paper 1 topical pages without a reliable printed paper/question reference are kept as clearly labelled topical practice cards and do not receive guessed mark schemes.",
+    "AS Paper 2 topical pages without a reliable exam reference are kept as individual source-page cards without guessed mark schemes.",
+    "A2 Paper 3 mark-scheme pairings remain provisional and are labelled accordingly."
+  ]
 }

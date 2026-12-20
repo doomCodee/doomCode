@@ -6,7 +6,7 @@
  DC.start=function(f,title){var list=DC.pool(f);if(!list.length){DC.toast('No questions match those settings.');return}
   list=f.order==='newest'?list.slice().sort(newest):f.order==='oldest'?list.slice().sort(newest).reverse():shuffle(list);
   var n=f.n==='all'?list.length:Math.min(+f.n||10,list.length);
-  S.d={f:f,title:title||'Drill',items:list.slice(0,n),cur:0,res:{},rev:{},secs:{},loaded:{},urls:[],paused:false,ended:false,last:Date.now(),t0:Date.now(),aid:'drill-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),flag:DC.flags(),warned:{},timer:f.timer||{mode:'none',mins:0}};
+  S.d={f:f,title:title||'Drill',items:list.slice(0,n),cur:0,res:{},rev:{},secs:{},loaded:{},urls:[],paused:false,ended:false,last:Date.now(),t0:Date.now(),aid:'drill-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),flag:DC.flags(),warned:{},timer:f.timer||{mode:'none',mins:0},priorResults:f.priorResults||{}};
   S.tab='play';DC.render()};
  function cleanup(){clearInterval(tickId);tickId=null;var D=S.d;if(D)D.urls.forEach(function(u){URL.revokeObjectURL(u)})}
  function saveAttempts(D){var A=DC.att(),ts=Date.now();D.items.forEach(function(q,i){if(D.res[i]===undefined)return;var row={id:q.id,t:q.topic,lv:q.lv,pp:q.paper,r:D.res[i],s:Math.round(D.secs[i]||0),ts:D.markTs&&D.markTs[i]||ts,aid:D.aid,qi:i,drill:D.title},at=A.findIndex(function(x){return x.aid===D.aid&&x.qi===i});if(at<0)A.push(row);else A[at]=row});DC.LS.set('dc2_att',A.slice(-4000))}
@@ -15,20 +15,36 @@
  function textQ(q){var kids=[],parts=q.q.split('```');parts.forEach(function(p,i){if(!p.trim())return;kids.push(i%2?h('pre',{text:p.trim()}):h('span',{text:p.trim()+'\n'}))});
   return h('div',{class:'qs'},kids,h('div',{class:'muted',text:'['+q.marks+(q.marks===1?' mark]':' marks]')}))}
  function textMs(q){return h('div',{},h('div',{class:'msl',text:'Mark scheme · max '+q.marks}),h('ul',{class:'mst'},q.ms.map(function(m){return h('li',{text:m})})))}
+ function preview(src,alt){
+  var im=h('img',{class:'qimg zoomable',src:src,alt:alt,loading:'lazy',tabindex:'0',role:'button','aria-label':alt+' — open larger view'});
+  function open(){
+   var scale=1,ov=h('div',{class:'image-viewer',role:'dialog','aria-modal':'true','aria-label':alt}),panel=h('div',{class:'image-viewer-panel'}),tools=h('div',{class:'image-viewer-tools'}),stage=h('div',{class:'image-viewer-stage'}),large=h('img',{src:src,alt:alt,class:'image-viewer-image'});
+   function apply(){large.style.transform='scale('+scale+')';large.style.cursor=scale>1?'zoom-out':'zoom-in'}
+   tools.append(h('b',{text:alt}),h('span',{class:'grow'}),h('button',{class:'btn sm',text:'−',title:'Zoom out',onclick:function(){scale=Math.max(.5,scale-.2);apply()}}),h('button',{class:'btn sm',text:'100%',title:'Reset zoom',onclick:function(){scale=1;apply()}}),h('button',{class:'btn sm',text:'+',title:'Zoom in',onclick:function(){scale=Math.min(3,scale+.2);apply()}}),h('button',{class:'btn sm',text:'Fullscreen',onclick:function(){if(panel.requestFullscreen)panel.requestFullscreen().catch(function(){})}}),h('button',{class:'btn sm bad',text:'Close',onclick:close}));
+   stage.append(large);panel.append(tools,stage);ov.append(panel);document.body.append(ov);apply();
+   function key(e){if(e.key==='Escape')close();if(e.key==='+'||e.key==='='){scale=Math.min(3,scale+.2);apply()}if(e.key==='-'){scale=Math.max(.5,scale-.2);apply()}}
+   function close(){ov.remove();document.removeEventListener('keydown',key);if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}
+   ov.addEventListener('click',function(e){if(e.target===ov)close()});large.addEventListener('click',function(){scale=scale>1?1:1.5;apply()});document.addEventListener('keydown',key);
+  }
+  im.addEventListener('click',open);im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});return im;
+ }
+ function resultName(v){return v===1?'Correct':v===.5?'Partially correct':v===0?'Incorrect':''}
+
  function card(q,i){var D=S.d,c=h('div',{class:'qc',id:'c'+i}),fl=h('button',{class:'btn sm',title:'Flag this question to revisit (F)','aria-label':'Flag question',onclick:function(){toggleFlag(i)},text:D.flag[q.id]?'★ Flagged':'☆ Flag'}),msbtn=h('button',{class:'btn sm go ms-toggle',id:'msbtn'+i,onclick:function(){toggleMs(i)},text:'Reveal mark scheme'});
   c.append(h('div',{class:'qh'},h('b',{text:q.questionLabel||('Question '+(i+1))}),h('span',{class:'bdg'+(q.sample?' s':''),text:q.sample?'Sample':q.code}),h('span',{class:'bdg o',text:topicLabel(q.topic)}),
-   q.year?h('span',{class:'muted',text:SERIES[q.series]+' '+q.year}):null,h('span',{class:'grow'}),msbtn,fl),
-   h('div',{class:'qb'},h('div',{class:'qs muted',text:'Loading question…'})),h('div',{class:'msw hid'}),markPanel(i));return c}
+   q.year?h('span',{class:'muted',text:SERIES[q.series]+' '+q.year}):null,h('span',{class:'grow'}),msbtn,fl));
+  var prior=D.priorResults&&D.priorResults[q.id];if(prior!==undefined&&prior!==null)c.append(h('div',{class:'prior-result',text:'Previous attempt: '+resultName(prior)}));
+  c.append(h('div',{class:'qb'},h('div',{class:'qs muted',text:'Loading question…'})),h('div',{class:'msw hid'}),markPanel(i));return c}
  function load(i){var D=S.d;if(!D||i<0||i>=D.items.length||D.loaded[i])return;D.loaded[i]=1;var q=D.items[i],box=$('#c'+i+' .qb'),ms=$('#c'+i+' .msw');
   if(q.kind==='text'){box.textContent='';box.append(textQ(q));ms.append(textMs(q));return}
   if(q.kind==='hosted'){
-   box.textContent='';(q.qImages||[]).forEach(function(src,k){box.append(h('img',{class:'qimg',src:src,alt:'Question '+(i+1)+' page '+(k+1),loading:'lazy'}))});
+   box.textContent='';(q.qImages||[]).forEach(function(src,k){box.append(preview(src,'Question '+(i+1)+' page '+(k+1)))});
    if(!(q.qImages||[]).length)box.textContent='Question image unavailable.';
    var own=q.msImages||[];
    if(own.length){
     ms.append(h('div',{class:'msl',text:q.msLabel||'Matched mark scheme'}));
     if(q.markSchemeNote)ms.append(h('p',{class:'muted',text:q.markSchemeNote}));
-    own.forEach(function(src,k){ms.append(h('img',{class:'qimg',src:src,alt:'Matched mark scheme segment '+(k+1),loading:'lazy'}))});
+    own.forEach(function(src,k){ms.append(preview(src,'Matched mark scheme segment '+(k+1)))});
    } else {
     ms.append(h('div',{class:'msl',text:q.msLabel||'No question-specific mark scheme available'}),
      h('p',{class:'muted',text:q.markSchemeNote||'A verified answer match is not available for this question. No unrelated topic or chapter marking pages are shown.'}));
@@ -36,8 +52,8 @@
    return
   }
   DB.imgs(q.id).then(function(r){if(S.d!==D)return;var u1=URL.createObjectURL(r.q),u2=URL.createObjectURL(r.ms);D.urls.push(u1,u2);
-   box.textContent='';box.append(h('img',{class:'qimg',src:u1,alt:'Question '+(i+1)+', '+q.code}));
-   ms.append(h('div',{class:'msl',text:'Mark scheme'}),h('img',{class:'qimg',src:u2,alt:'Mark scheme for question '+(i+1)}))})
+   box.textContent='';box.append(preview(u1,'Question '+(i+1)+', '+q.code));
+   ms.append(h('div',{class:'msl',text:'Mark scheme'}),preview(u2,'Mark scheme for question '+(i+1)))})
   .catch(function(){box.textContent='Could not load this question. Please refresh the page and try again.'})}
  function toggleFlag(i){var D=S.d,q=D.items[i];if(D.flag[q.id])delete D.flag[q.id];else D.flag[q.id]=1;DC.LS.set('dc2_flag',D.flag);
   $('#c'+i+' .qh .btn').textContent=D.flag[q.id]?'★ Flagged':'☆ Flag'}
@@ -59,8 +75,11 @@
  function finish(){var D=S.d;if(!D||D.ended)return;D.ended=true;cleanupTimer();saveAttempts(D);
   var got=0,n=D.items.length,secs=0,miss=[],byT={};D.items.forEach(function(q,i){var r=D.res[i];secs+=D.secs[i]||0;if(r!==undefined){got+=r;if(r<1)miss.push(q.id)}
    var b=byT[q.topic]||(byT[q.topic]={n:0,g:0});if(r!==undefined){b.n++;b.g+=r}});
-  var H=DC.LS.get('dc2_hist',[]);H.push({ts:Date.now(),title:D.title,n:n,got:got,secs:Math.round(secs)});DC.LS.set('dc2_hist',H.slice(-100));
-  S.sum={title:D.title,f:D.f,items:D.items,res:D.res,secs:D.secs,got:got,n:n,total:Math.round(secs),miss:miss,byT:byT};cleanup();S.d=null;S.tab='sum';DC.render()}
+  /* Keep a compact question-by-question snapshot so Analytics can reopen a completed drill. */
+  var savedItems=D.items.map(function(q,i){return{id:q.id,label:q.questionLabel||('Question '+(i+1)),code:q.code||'',topic:q.topic,lv:q.lv,paper:q.paper,result:D.res[i]===undefined?null:D.res[i],secs:Math.round(D.secs[i]||0)}});
+  var history={aid:D.aid,ts:Date.now(),title:D.title,n:n,got:got,secs:Math.round(secs),items:savedItems,ids:savedItems.map(function(q){return q.id})};
+  var H=DC.LS.get('dc2_hist',[]);H.push(history);DC.LS.set('dc2_hist',H.slice(-100));
+  S.sum={aid:D.aid,title:D.title,f:D.f,items:D.items,res:D.res,secs:D.secs,got:got,n:n,total:Math.round(secs),miss:miss,byT:byT};cleanup();S.d=null;S.tab='sum';DC.render()}
  function cleanupTimer(){clearInterval(tickId);tickId=null}
  function exit(){var D=S.d;if(!Object.keys(D.res).length&&!Object.keys(D.rev).length){cleanup();S.d=null;DC.go('practice');return}
   DC.ask('Leave this drill?','Your marked questions will be saved to Analytics.',[{t:'Keep going'},{t:'Save and leave',cls:'go',f:function(){D.ended=true;saveAttempts(D);cleanup();S.d=null;DC.go('practice')}}])}

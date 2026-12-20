@@ -7,43 +7,53 @@
  var NOTIMER={mode:'none',mins:0};
  /* ---------- Welcome ---------- */
  V.practice=function(root){
-  root.append(h('section',{class:'welcome-hero'},
-   h('div',{class:'welcome-kicker',text:'CAMBRIDGE COMPUTER SCIENCE PRACTICE'}),
-   h('h2',{text:'Welcome to doomCode'}),
-   h('p',{class:'welcome-lead',text:'Stop scrolling. Start coding. Build a habit of solving questions, checking your work and learning from every attempt.'}),
-   h('div',{class:'welcome-actions'},
-    h('button',{class:'btn go',text:'Create your first drill →',onclick:function(){DC.go('drill')}}),
-    h('button',{class:'btn',text:'View Analytics',onclick:function(){DC.go('analytics')}}))));
-  root.append(h('div',{class:'welcome-availability'},h('span',{class:'availability-dot'}),h('div',{},h('b',{text:'Question bank available now'}),h('p',{class:'muted',text:'This release includes 1,405 hosted practice items across O Level / IGCSE Papers 1–2 and AS/A Level Papers 1–3. The scanned topical books are presented as page-based practice cards with their topic answer sections attached. They are not yet split into every individual printed question. AS Paper 1 also includes full exam papers, with 17 exact paper-code/session mark-scheme pairs.'}))));
-  root.append(h('h3',{class:'welcome-section-title',text:'What you can do here'}));
-  var features=[
-   ['Custom drills','Choose your level, paper, topics, question count, exam sessions and timer. Save favourite drill presets.'],
-   ['Question practice','Work through hosted question pages in a focused scrolling feed. Move between questions or use keyboard shortcuts.'],
-   ['Mark schemes and self-marking','Attempt each question first, reveal its matched mark scheme when available, then record Correct, Partially correct or Incorrect.'],
-   ['Progress analytics','See your overall results, time spent, weakest topics and recent drill history.'],
-   ['Retry and revisit','Flag questions for later or build a drill from questions you missed or have not attempted.'],
-   ['Private by design','Your marks, flags and saved drills stay in this browser. There are no accounts.']
+  var counts=[
+   ['O Level / IGCSE · Paper 1',DC.pool({lv:'o',papers:[1]}).length],
+   ['O Level / IGCSE · Paper 2',DC.pool({lv:'o',papers:[2]}).length],
+   ['AS Level · Paper 1',DC.pool({lv:'a',papers:[1]}).length],
+   ['AS Level · Paper 2',DC.pool({lv:'a',papers:[2]}).length],
+   ['A2 Level · Paper 3',DC.pool({lv:'a',papers:[3]}).length]
   ];
-  root.append(h('div',{class:'welcome-grid'},features.map(function(f,i){return h('article',{class:'welcome-card'},h('div',{class:'welcome-card-no',text:'0'+(i+1)}),h('h3',{text:f[0]}),h('p',{text:f[1]}))})));
-  root.append(h('h3',{class:'welcome-section-title',text:'How to get started'}),h('div',{class:'welcome-steps'},
-   h('div',{},h('b',{text:'1. Build a drill'}),h('p',{text:'Open Create Drill, choose O Level / IGCSE or AS/A Level, select a paper and topics, then set your question count.'})),
-   h('div',{},h('b',{text:'2. Attempt the question'}),h('p',{text:'Solve it on paper or in your editor before looking at the marking points.'})),
-   h('div',{},h('b',{text:'3. Reveal and mark'}),h('p',{text:'Reveal the mark scheme and select Correct, Partially correct or Incorrect. Your choice saves automatically.'})),
-   h('div',{},h('b',{text:'4. Improve with Analytics'}),h('p',{text:'Use your topic breakdown to decide what to practise next, then retry missed questions.'}))));
-  root.append(h('div',{class:'welcome-bottom'},h('div',{},h('b',{text:'Ready to begin?'}),h('p',{class:'muted',text:'Your first drill takes just a few clicks.'})),h('button',{class:'btn go',text:'Open Create Drill →',onclick:function(){DC.go('drill')}}),h('button',{class:'btn',text:'How doomCode works',onclick:function(){DC.go('about')}})));
+  var total=counts.reduce(function(a,x){return a+x[1]},0);
+  root.append(h('section',{class:'welcome-hero'},
+   h('div',{class:'welcome-brand-row'},h('img',{class:'welcome-logo',src:'assets/doomcode-logo-small.png',alt:'doomCode logo'}),
+    h('div',{},h('div',{class:'welcome-kicker',text:'CAMBRIDGE COMPUTER SCIENCE'}),
+     h('h2',{text:'Welcome to doomCode'}),
+     h('p',{class:'welcome-tagline',text:'Where practice becomes progress.'}),
+     h('p',{class:'welcome-lead',text:'Build a focused drill, work through real questions, check the mark scheme and track your progress.'}),
+     h('div',{class:'welcome-actions'},
+      h('button',{class:'btn go',text:'Create a drill  →',onclick:function(){DC.go('drill')}}),
+      h('button',{class:'btn',text:'View Analytics',onclick:function(){DC.go('analytics')}}))))));
+  root.append(h('section',{class:'welcome-bank-strip'},
+   h('div',{},h('b',{text:total.toLocaleString()+' practice cards'}),h('span',{class:'muted',text:' across five question banks'})),
+   h('div',{class:'bank-counts'},counts.map(function(x){return h('span',{class:'bank-count',text:x[0]+' · '+x[1]})}))));
+  root.append(h('h3',{class:'welcome-section-title',text:'Your study workspace'}));
+  var features=[
+   ['01','Create focused drills','Choose your level, paper, topics, question count and optional timer.'],
+   ['02','Practise one question at a time','Use the question feed, move between questions and zoom in on diagrams or small text.'],
+   ['03','Check and self-mark','Reveal the available question-specific mark scheme, then record Correct, Partially correct or Incorrect.'],
+   ['04','Review your progress','Explore completed drills, reopen individual questions and retry a full set or one question.']
+  ];
+  root.append(h('div',{class:'welcome-grid'},features.map(function(f){return h('article',{class:'welcome-card'},h('div',{class:'welcome-card-no',text:f[0]}),h('h3',{text:f[1]}),h('p',{text:f[2]}))})));
+  root.append(h('h3',{class:'welcome-section-title',text:'Getting started'}),h('div',{class:'welcome-steps'},
+   h('div',{},h('b',{text:'1. Choose your paper'}),h('p',{text:'Open Create Drill and select O Level / IGCSE or A Level, then choose a paper.'})),
+   h('div',{},h('b',{text:'2. Pick your topics'}),h('p',{text:'Select one topic or combine several. Set the number of questions and your pace.'})),
+   h('div',{},h('b',{text:'3. Attempt, reveal and mark'}),h('p',{text:'Try the question first, reveal its mark scheme, then record how you did.'})),
+   h('div',{},h('b',{text:'4. Review and improve'}),h('p',{text:'Use Analytics to revisit a completed drill or retry a single question.'}))));
+  root.append(h('div',{class:'welcome-bottom'},h('div',{},h('b',{text:'Ready when you are.'}),h('p',{class:'muted',text:'Your next practice session starts with one click.'})),h('button',{class:'btn go',text:'Start practising  →',onclick:function(){DC.go('drill')}})));
  };
  /* ---------- Create Drill ---------- */
- var DEF={lv:'a',papers:[],topics:[],years:[],series:[],n:10,order:'random',pool:'all',tm:'none',mins:6};
+ var DEF={lv:'a',papers:[],topics:[],n:10,order:'random',pool:'all',tm:'none',mins:6};
  function form(){
   if(!S.f){var saved=DC.LS.get('dc2_form',{});S.f=Object.assign({},DEF,saved)}
   if(!Array.isArray(S.f.papers))S.f.papers=[];if(!Array.isArray(S.f.topics))S.f.topics=[];
-  if(!Array.isArray(S.f.years))S.f.years=[];if(!Array.isArray(S.f.series))S.f.series=[];
+  S.f.years=[];S.f.series=[];DC.LS.set('dc2_form',S.f);
   if(S.f.lv!=='o'&&S.f.lv!=='a')S.f.lv='a';
   /* A stale O Level preference can otherwise open an empty builder while only A2 P3 is loaded. */
   if(!DC.pool({lv:S.f.lv}).length&&DC.pool({lv:'a'}).length)S.f.lv='a';
   return S.f
  }
- function toF(f){return{lv:f.lv,papers:(f.papers||[]).slice(),topics:(f.topics||[]).slice(),years:(f.years||[]).slice(),series:(f.series||[]).slice(),n:f.n||10,order:f.order||'random',pool:f.pool||'all',timer:{mode:f.tm||'none',mins:+f.mins||6}}}
+ function toF(f){return{lv:f.lv,papers:(f.papers||[]).slice(),topics:(f.topics||[]).slice(),n:f.n||10,order:f.order||'random',pool:f.pool||'all',timer:{mode:f.tm||'none',mins:+f.mins||6}}}
  function tog(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1)}
  function save(){DC.LS.set('dc2_form',S.f);DC.rerender()}
  function sel(opts,val,fn,label){var s=h('select',{'aria-label':label,onchange:function(){fn(s.value)}},opts.map(function(o){return h('option',{value:o[0],selected:String(o[0])===String(val),text:o[1]})}));return s}
@@ -61,10 +71,8 @@
   var tops=Object.keys(TOP).filter(function(t){return TOP[t][1]===f.lv&&(!f.papers.length||f.papers.indexOf(TOP[t][2])>-1)});
   var g3=h('fieldset',{class:'gb'},h('legend',{text:'STEP 3 · Choose topics'}),h('div',{class:'row'},tops.map(function(t){var n=lvQ.filter(function(q){return q.topic===t}).length;
    return chip(topicLabel(t)+' ('+n+')',f.topics.indexOf(t)>-1,function(){tog(S.f.topics,t);save()},!n)}),h('button',{class:'btn sm',text:'Clear topics',onclick:function(){S.f.topics=[];save()}})));
-  var yrs=[],ser=[];lvQ.forEach(function(q){if(q.year&&yrs.indexOf(q.year)<0)yrs.push(q.year);if(q.series&&ser.indexOf(q.series)<0)ser.push(q.series)});yrs.sort(function(a,b){return b-a});
-  var g4=h('fieldset',{class:'gb'},h('legend',{text:'STEP 4 · Filter by year or session'}),yrs.length?h('div',{class:'row'},yrs.map(function(y){return chip(String(y),f.years.indexOf(y)>-1,function(){tog(S.f.years,y);save()})}),h('span',{class:'muted',text:'|'}),ser.map(function(s){return chip(SERIES[s],f.series.indexOf(s)>-1,function(){tog(S.f.series,s);save()})})):h('span',{class:'muted',text:'Year and session filters appear when exam-session metadata is available.'}));
   var tmEl=f.tm==='none'?null:field(f.tm==='q'?'Minutes per question':'Minutes for the whole drill',h('input',{type:'number',min:'1',max:'300',value:f.mins,style:'width:90px',onchange:function(e){S.f.mins=+e.target.value||6;DC.LS.set('dc2_form',S.f);upd()}}));
-  var g5=h('fieldset',{class:'gb'},h('legend',{text:'STEP 5 · Set your drill preferences'}),h('div',{class:'row',style:'gap:14px;align-items:flex-end'},
+  var g5=h('fieldset',{class:'gb'},h('legend',{text:'STEP 4 · Set your drill preferences'}),h('div',{class:'row',style:'gap:14px;align-items:flex-end'},
    field('How many practice cards',sel([[5,'5'],[10,'10'],[15,'15'],[20,'20'],[30,'30'],[50,'50'],['all','All matching']],f.n,function(v){S.f.n=v==='all'?'all':+v;DC.LS.set('dc2_form',S.f);upd()},'Number of questions')),
    field('Order',sel([['random','Random'],['newest','Newest first'],['oldest','Oldest first']],f.order,function(v){S.f.order=v;DC.LS.set('dc2_form',S.f)},'Order')),
    field('Questions from',sel([['all','Everything'],['unseen','Not done yet'],['missed','Ones I missed or only half got'],['flagged','Flagged']],f.pool,function(v){S.f.pool=v;DC.LS.set('dc2_form',S.f);upd()},'Question pool')),
@@ -75,47 +83,79 @@
   var $=DC.$;
   var foot=h('div',{class:'drill-actions'},h('div',{class:'drill-match'},cnt,h('span',{class:'muted',text:'The matching question count updates as you change filters.'})),h('div',{class:'drill-action-buttons'},h('button',{class:'btn',text:'Save as preset',onclick:function(){nameBox(function(nm){var L=DC.LS.get('dc2_presets',[]);L.push({name:nm,f:JSON.parse(JSON.stringify(S.f))});DC.LS.set('dc2_presets',L);DC.toast('Saved “'+nm+'”');DC.rerender()})}}),
    h('button',{class:'btn go',id:'go',text:'Start drill ▶',onclick:function(){DC.start(toF(S.f),'Custom drill')}})));
-  root.append(g1,g2,g3,g4,g5,foot);
+  root.append(g1,g2,g3,g5,foot);
   var pre=DC.LS.get('dc2_presets',[]);root.append(h('h3',{text:'My drills'}));
   if(!pre.length)root.append(h('p',{class:'muted',text:'Saved drills appear here so you can run them again in one click.'}));
   pre.forEach(function(p,i){root.append(h('div',{class:'br',style:'grid-template-columns:1fr auto auto'},h('div',{},h('b',{text:p.name}),h('div',{class:'muted',text:(p.f.lv==='o'?'O Level / IGCSE':'A Level')+' · '+(p.f.topics.length?p.f.topics.length+' topics':'all topics')+' · '+(p.f.n==='all'?'all':p.f.n)+' questions'+(p.f.tm!=='none'?' · timed':'')})),
    h('button',{class:'btn sm go',text:'Start',onclick:function(){DC.start(toF(Object.assign({},DEF,p.f)),p.name)}}),h('button',{class:'btn sm',text:'Delete',onclick:function(){pre.splice(i,1);DC.LS.set('dc2_presets',pre);DC.rerender()}})))});
   upd()};
  /* ---------- Analytics ---------- */
- V.analytics=function(root){var A=DC.att().filter(function(a){return a.r!=null}),H=DC.LS.get('dc2_hist',[]);
-  root.append(h('h2',{text:'Analytics'}),h('p',{class:'sub',text:'Your self-marked attempts are saved automatically. Partially correct counts as half credit in your progress score.'}));
-  if(!A.length){root.append(h('div',{class:'note',text:'No data yet. Mark a question after revealing its mark scheme and your results will appear here automatically.'}),h('button',{class:'btn go',text:'Start a drill',onclick:function(){DC.go('practice')}}));return}
-  var sum=0,secs=0,days={},correct=0,partial=0,incorrect=0;A.forEach(function(a){sum+=a.r;secs+=a.s||0;days[new Date(a.ts).toLocaleDateString('en-CA')]=1;if(a.r===1)correct++;else if(a.r===.5)partial++;else if(a.r===0)incorrect++});
-  var streak=0,d=new Date();if(!days[d.toLocaleDateString('en-CA')])d=new Date(Date.now()-864e5);while(days[d.toLocaleDateString('en-CA')]){streak++;d=new Date(d.getTime()-864e5)}
-  root.append(h('div',{class:'tiles'},tile(A.length,'Questions marked'),tile(Math.round(100*sum/A.length)+'%','Self-rating average'),tile(correct,'Correct'),tile(partial,'Partially correct'),tile(incorrect,'Incorrect'),tile(Math.round(secs/60)+' min','Time on questions'),tile(streak,'Day streak'),tile(H.length,'Drills finished')));
-  function group(keyf){var m={};A.forEach(function(a){var k=keyf(a),b=m[k]||(m[k]={n:0,g:0});b.n++;b.g+=a.r});return Object.keys(m).map(function(k){return{k:k,n:m[k].n,p:Math.round(100*m[k].g/m[k].n)}}).sort(function(x,y){return x.p-y.p})}
-  root.append(h('h3',{text:'Topics, weakest first'}));
-  group(function(a){return a.t}).forEach(function(r){root.append(h('div',{class:'br'},h('b',{text:topicLabel(r.k)}),meter(r.p),h('span',{class:'muted',text:r.p+'% · '+r.n+' marked'}),
-   h('button',{class:'btn sm go',text:'Drill',onclick:function(){DC.start({lv:TOP[r.k][1],topics:[r.k],n:10,order:'random',pool:'all',timer:NOTIMER},topicLabel(r.k))}})))});
-  root.append(h('h3',{text:'Papers'}));
-  group(function(a){return a.lv+':'+a.pp}).forEach(function(r){var s=r.k.split(':');root.append(h('div',{class:'br',style:'grid-template-columns:minmax(120px,260px) 1fr 90px'},h('b',{text:SYL[s[0]].papers[s[1]].name.replace(/ ·.*/,'')+' · '+SYL[s[0]].name}),meter(r.p),h('span',{class:'muted',text:r.p+'% · '+r.n})))});
-  root.append(h('h3',{text:'Recent drills'}));
-  root.append(h('table',{},h('tr',{},['Date','Drill','Score','Time'].map(function(x){return h('th',{text:x})})),H.slice(-8).reverse().map(function(x){return h('tr',{},h('td',{text:new Date(x.ts).toLocaleDateString()}),h('td',{text:x.title}),h('td',{text:x.got+' / '+x.n+' ('+Math.round(100*x.got/x.n)+'%)'}),h('td',{text:DC.fmt(x.secs)}))})));
-  root.append(h('p',{},h('button',{class:'btn bad sm',text:'Reset analytics',onclick:function(){DC.ask('Reset analytics?','This deletes your marks, drill history and flags on this device.',[{t:'Cancel'},{t:'Reset',cls:'bad',f:function(){['dc2_att','dc2_hist','dc2_flag'].forEach(function(k){localStorage.removeItem(k)});DC.rerender()}}])}})))};
+ V.analytics=function(root){
+  var A=DC.att().filter(function(a){return a.r!=null}),H=DC.LS.get('dc2_hist',[]);
+  root.append(h('div',{class:'section-heading'},h('div',{},h('h2',{text:'Analytics'}),h('p',{class:'sub',text:'Your practice history, performance and next steps.'})),
+   h('button',{class:'btn go',text:'Create a drill  →',onclick:function(){DC.go('drill')}})));
+  if(!A.length&&!H.length){root.append(h('div',{class:'empty-state'},h('div',{class:'empty-icon',text:'↗'}),h('h3',{text:'Your progress starts here'}),h('p',{class:'muted',text:'Complete a drill and mark your questions to see your results here.'}),h('button',{class:'btn go',text:'Create your first drill',onclick:function(){DC.go('drill')}})));return}
+  if(A.length){
+   var sum=0,secs=0,days={},correct=0,partial=0,incorrect=0;
+   A.forEach(function(a){sum+=a.r;secs+=a.s||0;days[new Date(a.ts).toLocaleDateString('en-CA')]=1;if(a.r===1)correct++;else if(a.r===.5)partial++;else if(a.r===0)incorrect++});
+   var streak=0,d=new Date();if(!days[d.toLocaleDateString('en-CA')])d=new Date(Date.now()-864e5);while(days[d.toLocaleDateString('en-CA')]){streak++;d=new Date(d.getTime()-864e5)}
+   root.append(h('div',{class:'tiles analytics-tiles'},tile(A.length,'Questions marked'),tile(Math.round(100*sum/A.length)+'%','Self-rating average'),tile(correct,'Correct'),tile(partial,'Partially correct'),tile(incorrect,'Incorrect'),tile(Math.round(secs/60)+' min','Practice time'),tile(streak,'Day streak'),tile(H.length,'Drills completed')));
+   function group(keyf){var m={};A.forEach(function(a){var k=keyf(a),b=m[k]||(m[k]={n:0,g:0});b.n++;b.g+=a.r});return Object.keys(m).map(function(k){return{k:k,n:m[k].n,p:Math.round(100*m[k].g/m[k].n)}}).sort(function(x,y){return x.p-y.p})}
+   root.append(h('h3',{text:'Topics to revisit'}));
+   var topics=group(function(a){return a.t});
+   if(topics.length)topics.forEach(function(r){var meta=TOP[r.k];root.append(h('div',{class:'analytics-row'},h('div',{},h('b',{text:topicLabel(r.k)}),h('span',{class:'muted',text:r.n+' marked'})),meter(r.p),h('strong',{text:r.p+'%'}),h('button',{class:'btn sm',text:'Practise',onclick:function(){DC.start({lv:meta?meta[1]:'a',topics:[r.k],n:10,order:'random',pool:'all',timer:NOTIMER},topicLabel(r.k))}})))});
+   else root.append(h('p',{class:'muted',text:'Topic results will appear after your next marked drill.'}));
+  }else root.append(h('div',{class:'note'},'Your completed drills are listed below. Mark questions to build your performance breakdown.'));
+  root.append(h('h3',{text:'Completed drills'}),h('p',{class:'sub',text:'Select a drill to open its question list. Retry the full drill or open any question on its own.'}));
+  var detail=h('section',{class:'history-review',id:'history-review'});
+  function startIds(ids,title,prior){
+   if(!ids||!ids.length){DC.toast('This saved drill has no available questions.');return}
+   DC.start({ids:ids.slice(),n:'all',order:'oldest',timer:NOTIMER,priorResults:prior||{}},title);
+  }
+  function resultMap(items){var m={};(items||[]).forEach(function(q){if(q.result!==undefined&&q.result!==null)m[q.id]=q.result});return m}
+  function openHistory(x){
+   detail.textContent='';
+   var items=Array.isArray(x.items)?x.items:[],ids=Array.isArray(x.ids)?x.ids:items.map(function(q){return q.id});
+   var prior=resultMap(items),RT={1:'Correct',.5:'Partially correct',0:'Incorrect'};
+   detail.append(h('div',{class:'history-detail-head'},h('div',{},h('h3',{text:x.title}),h('p',{class:'muted',text:new Date(x.ts).toLocaleString()+' · '+x.got+' / '+x.n+' points · '+DC.fmt(x.secs||0)})),
+    h('div',{class:'row'},h('button',{class:'btn go',text:'Redo entire drill ('+ids.length+')',disabled:!ids.length,onclick:function(){startIds(ids,x.title+' · redo',prior)}}),h('button',{class:'btn sm',text:'Close',onclick:function(){detail.textContent=''}}))));
+   if(!items.length){detail.append(h('div',{class:'note',text:'This older drill does not have a saved question list. New drills include question-by-question review.'}));return}
+   detail.append(h('div',{class:'history-question-list'},items.map(function(q,i){
+    var label=q.label||q.code||('Question '+(i+1)),r=q.result===undefined?null:q.result;
+    return h('button',{class:'history-question',type:'button',onclick:function(){var pr={};if(r!==null)pr[q.id]=r;startIds([q.id],'Retry · '+label,pr)}},
+     h('span',{class:'history-question-no',text:String(i+1).padStart(2,'0')}),
+     h('span',{class:'history-question-main'},h('b',{text:label}),h('span',{class:'muted',text:topicLabel(q.topic)+' · '+(q.code||('Paper '+q.paper))})),
+     h('span',{class:'history-question-result',text:r===null?'Not marked':RT[r]}),
+     h('span',{class:'history-question-action',text:'Review & retry  →'}));
+   })));
+  }
+  var rows=H.slice(-15).reverse();
+  if(!rows.length)root.append(h('p',{class:'muted',text:'Completed drills will appear here.'}));
+  else root.append(h('div',{class:'history-list'},rows.map(function(x){return h('article',{class:'history-card'},
+   h('div',{class:'history-card-main'},h('b',{text:x.title}),h('span',{class:'muted',text:new Date(x.ts).toLocaleString()})),
+   h('div',{class:'history-card-score'},h('strong',{text:x.got+' / '+x.n}),h('span',{class:'muted',text:Math.round(100*x.got/(x.n||1))+'%'})),
+   h('span',{class:'muted',text:DC.fmt(x.secs||0)}),h('button',{class:'btn sm go',text:'Review drill',onclick:function(){openHistory(x)}}))})),detail);
+  root.append(h('div',{class:'analytics-footer'},h('button',{class:'btn bad sm',text:'Reset analytics',onclick:function(){DC.ask('Reset analytics?','This clears practice marks, completed drills and flags saved in this browser.',[{t:'Cancel'},{t:'Reset',cls:'bad',f:function(){['dc2_att','dc2_hist','dc2_flag'].forEach(function(k){localStorage.removeItem(k)});DC.rerender()}}])}})));
+ };
  /* ---------- About ---------- */
- V.about=function(root){function sec(t,p){root.append(h('h3',{text:t}),h('p',{class:'sub',style:'max-width:760px',text:p}))}
-  root.append(h('h2',{text:'About doomCode'}));
-  sec('What it is','A free, no-account practice site for Cambridge O Level, IGCSE and A Level Computer Science. Like a drill bank, you choose topics, how many questions and whether to use a timer, work through real exam-style questions on paper, then reveal the mark scheme and mark yourself.');
-  sec('How to use it','1. Open Welcome and choose Create Drill. 2. Select a level, paper and any topics. 3. Attempt each question before revealing the mark scheme. 4. Mark it Correct, Partially correct or Incorrect, then use Analytics to find what to practise next.');
-  sec('Keyboard shortcuts','Right arrow or N: next question · Left arrow or P: previous · Space: show or hide the mark scheme · 1, 2, 3: Correct, Partially correct, Incorrect · F: flag a question.');
-  sec('Question bank status','This build includes 1,405 hosted practice items: O Level / IGCSE Paper 1 (306 page cards), Paper 2 (346 page cards), AS Paper 1 (128 topical groups plus 19 full papers), AS Paper 2 (323 topical page cards plus 14 selected past-paper extracts), and A2 Paper 3 Chapters 13–20 (269 question groups). The player now shows only answer blocks matched to the current card. Where a scanned workbook has only a topic-wide answer section and no verified individual match, it shows an unavailable message instead of the entire section. AS Paper 1 has 17 full exam papers paired with official mark schemes by exact paper code and session; two full papers have no matching scheme in the supplied source. Check the printed question number and paper code before marking.');
-  sec('Syllabus reference','Topics and paper structure follow the Cambridge O Level Computer Science 2210 and IGCSE Computer Science 0478 syllabuses for 2026 to 2028 (identical topics, so they share one track here), and the AS & A Level Computer Science 9618 syllabus for 2027 to 2029. Always check the current syllabus for your exam year.');
-  sec('Privacy','There are no accounts or trackers. Your marks and drill history are stored in this browser only. Clearing your browser data removes them.');
-  sec('Credits and disclaimer','Built by a student, for students. PDF reading uses Mozilla’s pdf.js (Apache 2.0). Not affiliated with or endorsed by Cambridge University Press & Assessment. The sample questions are original.');
-  if(DC.CONFIG.repo)root.append(h('p',{},h('a',{href:DC.CONFIG.repo,target:'_blank',rel:'noopener',text:'Report a problem or suggest a feature'})))};
+ V.about=function(root){
+  root.append(h('div',{class:'about-hero'},h('img',{src:'assets/doomcode-logo-small.png',alt:'doomCode logo'}),h('div',{},h('h2',{text:'About doomCode'}),h('p',{class:'about-tagline',text:'Where practice becomes progress.'}),h('p',{class:'sub',text:'A focused place to practise Cambridge Computer Science, learn from mark schemes and build confidence one question at a time.'}))));
+  root.append(h('div',{class:'about-grid'},
+   h('section',{class:'about-card'},h('h3',{text:'Practise with purpose'}),h('p',{text:'Choose a level, paper and topic, then build a drill that fits your study session. Work through questions at your own pace or use a timer.'})),
+   h('section',{class:'about-card'},h('h3',{text:'Learn from every attempt'}),h('p',{text:'Reveal the mark scheme after attempting a question. Mark your work as Correct, Partially correct or Incorrect to keep your progress up to date.'})),
+   h('section',{class:'about-card'},h('h3',{text:'Keep your progress close'}),h('p',{text:'Analytics keeps a record of completed drills and individual results on this browser, so you can return to a question whenever you need to.'})),
+   h('section',{class:'about-card'},h('h3',{text:'Keyboard shortcuts'}),h('p',{text:'Next: Right arrow or N · Previous: Left arrow or P · Reveal mark scheme: Space or Enter · Mark: 1 Correct, 2 Partial, 3 Incorrect · Flag: F.'}))),
+  h('div',{class:'about-note'},h('b',{text:'Your practice stays on this device.'}),h('p',{class:'muted',text:'Your drill history, marks and saved preferences are stored locally in this browser.'})));
+  if(DC.CONFIG.repo)root.append(h('p',{},h('a',{href:DC.CONFIG.repo,target:'_blank',rel:'noopener',text:'Send feedback'})));
+ };
  /* ---------- Drill summary ---------- */
  V.sum=function(root){var m=S.sum;if(!m){DC.go('practice');return}var pc=Math.round(100*m.got/m.n),RT={1:'Correct',.5:'Partially correct',0:'Incorrect'},correct=0,partial=0,incorrect=0;Object.keys(m.res).forEach(function(k){if(m.res[k]===1)correct++;else if(m.res[k]===.5)partial++;else if(m.res[k]===0)incorrect++});
   var tb=Object.keys(m.byT).filter(function(k){return m.byT[k].n});
   root.append(h('div',{class:'sum'},h('h2',{text:'Drill complete'}),h('p',{class:'sub',text:m.title}),
    h('div',{class:'tiles'},tile(m.got+' / '+m.n,'Self-rating score'),tile(pc+'%','Self-rating average'),tile(correct,'Correct'),tile(partial,'Partially correct'),tile(incorrect,'Incorrect'),tile(DC.fmt(m.total),'Total time'),tile(DC.fmt(m.total/m.n),'Per question')),
    tb.length?h('h3',{text:'By topic'}):null,tb.map(function(k){var b=m.byT[k],p=Math.round(100*b.g/b.n);return h('div',{class:'br',style:'grid-template-columns:minmax(120px,260px) 1fr 70px'},h('b',{text:topicLabel(k)}),meter(p),h('span',{class:'muted',text:p+'%'}))}),
-   h('h3',{text:'Questions'}),h('table',{},h('tr',{},['#','Question','Topic','Result'].map(function(x){return h('th',{text:x})})),m.items.map(function(q,i){return h('tr',{},h('td',{text:i+1}),h('td',{text:q.sample?'Sample':q.code}),h('td',{text:topicLabel(q.topic)}),h('td',{text:m.res[i]===undefined?'Not marked':RT[m.res[i]]}))})),
+   h('h3',{text:'Questions'}),h('p',{class:'sub',text:'Open any question to review its previous result and retry it on its own, or replay the full drill below.'}),h('table',{},h('tr',{},['#','Question','Topic','Result','Review'].map(function(x){return h('th',{text:x})})),m.items.map(function(q,i){return h('tr',{},h('td',{text:i+1}),h('td',{text:q.sample?'Sample':q.code}),h('td',{text:topicLabel(q.topic)}),h('td',{text:m.res[i]===undefined?'Not marked':RT[m.res[i]]}),h('td',{},h('button',{class:'btn sm go',text:'Review',onclick:function(){var pr={};if(m.res[i]!==undefined)pr[q.id]=m.res[i];DC.start({ids:[q.id],n:'all',order:'oldest',timer:NOTIMER,priorResults:pr},'Retry · '+(q.questionLabel||q.code||('Question '+(i+1))))}})))})),
    h('div',{class:'row',style:'margin-top:16px'},m.miss.length?h('button',{class:'btn go',text:'Retry the '+m.miss.length+' I missed',onclick:function(){DC.start({ids:m.miss,n:'all',order:'random',timer:NOCLOCK()},'Retry missed')}}):null,
-    h('button',{class:'btn',text:'Run this drill again',onclick:function(){DC.start(m.f,m.title)}}),h('button',{class:'btn',text:'Create a new drill',onclick:function(){DC.go('drill')}}),h('button',{class:'btn',text:'Analytics',onclick:function(){DC.go('analytics')}}),h('button',{class:'btn',text:'Welcome',onclick:function(){DC.go('practice')}}))))};
+    h('button',{class:'btn',text:'Redo entire drill',onclick:function(){var pr={};m.items.forEach(function(q,i){if(m.res[i]!==undefined)pr[q.id]=m.res[i]});DC.start({ids:m.items.map(function(q){return q.id}),n:'all',order:'oldest',timer:NOTIMER,priorResults:pr},m.title+' · redo')}}),h('button',{class:'btn',text:'Create a new drill',onclick:function(){DC.go('drill')}}),h('button',{class:'btn',text:'Analytics',onclick:function(){DC.go('analytics')}}),h('button',{class:'btn',text:'Welcome',onclick:function(){DC.go('practice')}}))))};
  function NOCLOCK(){return NOTIMER}
 })();
