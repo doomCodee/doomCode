@@ -1,29 +1,26 @@
-# doomCode expanded bank — test report
+# doomCode mark-scheme matching fix — test report
 
-## Content and asset checks
+## Changes
 
-- JSON parses successfully for all five bank files: A2 P3, O Level / IGCSE P1, O Level / IGCSE P2, AS P1 and AS P2.
-- 269 existing A2 P3 records retained; 306 O Level / IGCSE P1 cards; 346 O Level / IGCSE P2 cards; 147 AS P1 cards; and 337 AS P2 cards. Total: 1,405 hosted practice items.
-- All new-bank image paths resolve to local static assets: 479 O Level / IGCSE P1 pages, 507 O Level / IGCSE P2 pages, 783 AS P1 pages and 592 AS P2 pages (2,361 unique pages).
-- All question IDs are unique within each bank. All AS P1 full-paper records are separated by code/session; 17 have exact matching official mark schemes and 2 do not.
-- Bank manifest generated at `question-bank/bank-manifest.json`.
+- Removed the player’s topic/chapter fallback that collected all mark-scheme images from every question in the same topic.
+- The player now renders only `msImages` explicitly attached to the current record.
+- Cards without a verified mark-scheme association show an explicit unavailable message; no unrelated answer pages are substituted.
+- Added six cropped answer images for three checked page cards:
+  - O Level / IGCSE Paper 1: M/J 24/P12/Q3.
+  - O Level / IGCSE Paper 2: M/J 24/P22/Q1, Q3 and Q4/a.
+  - AS Paper 2: M/J 23/P21/Q7/a and M/J 23/P23/Q7/a.
+- AS Paper 1 full-paper cards continue to use exact full-paper pairs by syllabus code and session where supplied.
+- Existing A2 Paper 3 page associations remain; the chapter-wide fallback has been removed.
 
-## Application checks
+## Validation
 
-- `js/core.js`, `js/syllabus.js`, `js/player.js` and `js/views.js` pass Node syntax checks.
-- Loader fetches the five hosted JSON bank files automatically and merges them with any existing browser-imported records and optional sample questions.
-- O Level / IGCSE and AS topic IDs used in the bank are present in the syllabus map, including mixed past-paper topics.
-- Hosted card titles now use their source question/page label. Mark-scheme headings and notes use per-record metadata.
-- Missing AS P1 full-paper schemes are explicitly identified; the player does not substitute another AS P1 paper's scheme.
-- Welcome, Create Drill, Analytics, mark-scheme reveal and the three-way self-marking system are retained.
+- All five question-bank JSON files parse.
+- All question IDs are unique across the combined banks.
+- Every image path still referenced by the question-bank JSON exists.
+- All six cropped answer images exist and were visually inspected; each contains only the referenced answer block.
+- `js/player.js`, `js/core.js`, `js/syllabus.js` and `js/views.js` pass JavaScript syntax checks.
+- ZIP integrity check passed after packaging.
 
-## Content limitations
+## Coverage limitation
 
-- The O Level / IGCSE and AS Paper 2 source PDFs are scanned topical books. Their records are page-based cards, with the relevant topic/subtopic answer section attached; the answer pages are not manually matched to each individual printed question.
-- AS Paper 1 topical groups have topic-level answer-page references, not guaranteed question-by-question matches. Official full-paper pairs are matched by exact paper code and session where supplied.
-- Fourteen AS Paper 2 selected past-paper extracts do not have individual paper-specific mark schemes in the supplied source workbook.
-- Existing A2 P3 question/mark-scheme grouping remains provisional and is documented in `QUESTION-BANK-NOTES.md`.
-
-The static asset and syntax checks are automated. A production Cloudflare Pages deployment cannot be tested from this local package; verify the deployed website after uploading.
-- Package contains 3,024 files including 3,006 page images. Largest individual file is under 1 MiB, well below Cloudflare Pages' current 25 MiB per-file asset limit. The file count is below the current Free plan site limit of 20,000 assets. Use the Git-connected deployment rather than dashboard drag-and-drop, which has a 1,000-file limit. See Cloudflare Pages limits and Direct Upload documentation.
-- Interactive browser automation was not completed for this expanded-bank build because the execution environment blocked both local HTTP and file-URL navigation. Static data, asset-path, JavaScript syntax and ZIP checks passed; confirm the end-to-end drill flow after deployment.
+The remaining O Level / IGCSE and AS Paper 2 answer sections were source topic ranges, not per-question matches. Those ranges are intentionally no longer displayed until each question reference can be paired with and cropped from its answer block. AS Paper 1 topical records without exact matches are treated the same way. This avoids presenting a whole marking scheme as the answer to an individual question.

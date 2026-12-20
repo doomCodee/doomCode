@@ -24,11 +24,15 @@
   if(q.kind==='hosted'){
    box.textContent='';(q.qImages||[]).forEach(function(src,k){box.append(h('img',{class:'qimg',src:src,alt:'Question '+(i+1)+' page '+(k+1),loading:'lazy'}))});
    if(!(q.qImages||[]).length)box.textContent='Question image unavailable.';
-   var own=q.msImages||[],chapter=[];
-   if(!own.length&&!q.noFallbackMs){var seen={};S.bank.forEach(function(other){if(other.lv===q.lv&&other.paper===q.paper&&other.topic===q.topic)(other.msImages||[]).forEach(function(src){if(!seen[src]){seen[src]=1;chapter.push(src)}})})}
-   if(own.length){ms.append(h('div',{class:'msl',text:q.msLabel||'Mark scheme / answer pages'}),h('p',{class:'muted',text:q.markSchemeNote||'These pages were grouped from the scanned source. Check question references before relying on the pairing.'}));own.forEach(function(src,k){ms.append(h('img',{class:'qimg',src:src,alt:'Possible mark scheme page '+(k+1),loading:'lazy'}))})}
-   else if(chapter.length){ms.append(h('div',{class:'msl',text:'Chapter mark scheme pages'}),h('p',{class:'muted',text:'No individual mark scheme was matched to this question. These are the available marking pages for the same chapter, shown together rather than falsely paired.'}));chapter.forEach(function(src,k){ms.append(h('img',{class:'qimg',src:src,alt:'Chapter mark scheme page '+(k+1),loading:'lazy'}))})}
-   else ms.append(h('div',{class:'msl',text:q.msLabel||'No mark scheme pages found for this chapter.'}),q.markSchemeNote?h('p',{class:'muted',text:q.markSchemeNote}):null);
+   var own=q.msImages||[];
+   if(own.length){
+    ms.append(h('div',{class:'msl',text:q.msLabel||'Matched mark scheme'}));
+    if(q.markSchemeNote)ms.append(h('p',{class:'muted',text:q.markSchemeNote}));
+    own.forEach(function(src,k){ms.append(h('img',{class:'qimg',src:src,alt:'Matched mark scheme segment '+(k+1),loading:'lazy'}))});
+   } else {
+    ms.append(h('div',{class:'msl',text:q.msLabel||'No question-specific mark scheme available'}),
+     h('p',{class:'muted',text:q.markSchemeNote||'A verified answer match is not available for this question. No unrelated topic or chapter marking pages are shown.'}));
+   }
    return
   }
   DB.imgs(q.id).then(function(r){if(S.d!==D)return;var u1=URL.createObjectURL(r.q),u2=URL.createObjectURL(r.ms);D.urls.push(u1,u2);

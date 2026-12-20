@@ -38,3 +38,8 @@ Student attempts, flags, drill presets and analytics are stored locally in each 
 ## Deploying an expanded bank build
 
 Extract the ZIP and copy the **contents** of the extracted folder into the root of your GitHub repository. Do not commit the ZIP archive itself. Push through GitHub so the connected Cloudflare Pages Git deployment can publish the full asset set. This package contains about 3,024 site files; avoid the Cloudflare dashboard drag-and-drop uploader, which currently has a lower file-count limit than Git-connected/Wrangler deployments.
+
+
+## Mark-scheme matching behavior
+
+The question player displays only mark-scheme image segments explicitly linked to the current card. It no longer falls back to every answer page from the same topic or chapter. When no exact match is recorded, a clear message is shown instead of unrelated marking pages. Some scanned topical answer sections still need one-to-one reference matching and cropping; those are deliberately suppressed rather than misrepresented.
