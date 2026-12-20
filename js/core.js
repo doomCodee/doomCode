@@ -31,7 +31,7 @@ window.DC=(function(){
    if(p==='missed'&&!(last[q.id]!==undefined&&last[q.id]<1))return false;
    if(p==='flagged'&&!fl[q.id])return false;
    return true})};
- DC.loadBank=function(){return Promise.all([DB.metas().catch(function(){return[]}),fetch('question-bank/a2-paper3.json').then(function(r){if(!r.ok)throw Error('bank unavailable');return r.json()}).catch(function(){return[]})]).then(function(a){S.bank=a[0].concat(a[1]||[],S.sample?SAMPLE:[]);DC.status()})};
+ DC.loadBank=function(){var files=['a2-paper3.json','o-level-p1.json','o-level-p2.json','as-paper1.json','as-paper2.json'];return Promise.all([DB.metas().catch(function(){return[]})].concat(files.map(function(file){return fetch('question-bank/'+file).then(function(r){if(!r.ok)throw Error(file+' unavailable');return r.json()}).catch(function(err){console.warn('Could not load question bank:',file,err);return[]} )}))).then(function(a){S.bank=a[0].concat.apply(a[0],a.slice(1));if(S.sample)S.bank=S.bank.concat(SAMPLE);DC.status()})};
  DC.real=function(){return S.bank.filter(function(q){return!q.sample})};
  var TABS=[['practice','Welcome'],['drill','Create Drill'],['analytics','Analytics'],['about','About us']];
  DC.status=function(){var n=S.bank.length,r=DC.real().length;

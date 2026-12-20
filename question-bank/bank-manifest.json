@@ -1,0 +1,39 @@
+{
+  "oLevelIgcseP1": {
+    "items": 306,
+    "source": "RW CS P1 _ CHIRAGH.pdf",
+    "answerCoverage": "topic/subtopic answer-section pages attached; not exact individual-question pairings"
+  },
+  "oLevelIgcseP2": {
+    "items": 346,
+    "source": "RW CS P2 _ CHIRAGH.pdf",
+    "answerCoverage": "topic/subtopic answer-section pages attached; not exact individual-question pairings"
+  },
+  "asP1": {
+    "items": 147,
+    "source": "Paper 1 By MAK (1).pdf",
+    "pairedFullPapers": 17,
+    "unmatchedFullPapers": 2,
+    "topicalItems": 128,
+    "answerCoverage": "topic-level references on scanned topicals; exact code/session pairs on full exam sets where present"
+  },
+  "asP2": {
+    "items": 337,
+    "source": "Alevel CS P2 Read and write topicals 2023 (1).pdf",
+    "answerCoverage": "topic/subtopic answer-section pages attached; selected inserted paper extracts have no separate matching scheme in supplied source"
+  },
+  "imagePages": {
+    "ol-p1": 479,
+    "ol-p2": 507,
+    "as-p2": 592,
+    "as-p1": 783
+  },
+  "totalImagePages": 2361,
+  "a2Paper3Existing": {
+    "items": 269,
+    "source": "question-bank/a2-paper3.json",
+    "answerCoverage": "question groups with provisional individual or chapter-level mark-scheme associations"
+  },
+  "totalHostedPracticeItems": 1405,
+  "newBankUniqueImagePages": 2361
+}
