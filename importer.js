@@ -4,7 +4,7 @@
    To support another PDF layout, add a handler to HANDLERS. */
 window.IMP=(function(){
  var lib=null,CODE=/9618\/(\d{2})\/(SP|M\/J|O\/N|F\/M)\/(\d{2})(?:-Q(\d+))?/,TW=860;
- function pdfjs(){if(lib)return lib;var base=new URL('vendor/',document.baseURI).href;
+ function pdfjs(){if(lib)return lib;var base=new URL('./',document.baseURI).href;
   lib=import(base+'pdf.min.mjs').then(function(m){m.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';return m});return lib}
  function cv(w,h){var c=document.createElement('canvas');c.width=w;c.height=Math.max(1,h);return c}
  function redTop(d,W,y0,H){var need=W/2*0.55;for(var y=Math.max(0,Math.round(y0));y<H;y++){var c=0,r=y*W*4;for(var x=0;x<W;x+=2){var i=r+x*4;if(d[i]>170&&d[i+1]<90&&d[i+2]<90)c++}if(c>need)return y}return -1}
