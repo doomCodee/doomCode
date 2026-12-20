@@ -33,7 +33,7 @@ window.DC=(function(){
    return true})};
  DC.loadBank=function(){return Promise.all([DB.metas().catch(function(){return[]}),fetch('question-bank/a2-paper3.json').then(function(r){if(!r.ok)throw Error('bank unavailable');return r.json()}).catch(function(){return[]})]).then(function(a){S.bank=a[0].concat(a[1]||[],S.sample?SAMPLE:[]);DC.status()})};
  DC.real=function(){return S.bank.filter(function(q){return!q.sample})};
- var TABS=[['practice','Practice'],['drill','Create Drill'],['analytics','Analytics'],['about','About us']];
+ var TABS=[['practice','Welcome'],['drill','Create Drill'],['analytics','Analytics'],['about','About us']];
  DC.status=function(){var n=S.bank.length,r=DC.real().length;
   document.getElementById('status').textContent=(r?r+' preloaded questions':'Question bank loading')+(S.sample?' · '+SAMPLE.length+' sample questions':'')+' · Your data stays in this browser';
   document.getElementById('tcount').textContent=n+' questions'};

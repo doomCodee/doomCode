@@ -15,3 +15,10 @@
 
 ## Content scope
 This package retains the existing A2 Paper 3 question bank. It does not add the outstanding O Level / IGCSE or AS Paper 1–2 content. Question/mark-scheme pairings remain provisional where previously noted.
+
+## Welcome tab and usability polish
+- Renamed the main navigation tab from Practice to Welcome (the internal route key remains `practice` to preserve existing navigation and saved state compatibility).
+- Updated the Start menu label automatically through the shared tab definition.
+- Updated stale in-app references to Practice home / choosing topics in Practice.
+- Added responsive horizontal tab scrolling, clearer active-tab indication, consistent focus visibility, reduced-motion support, mobile touch sizing, and general layout safeguards.
+- Validation: JavaScript syntax and question-bank/image reference checks performed; no live browser automation performed.

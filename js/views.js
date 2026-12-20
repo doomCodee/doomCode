@@ -90,7 +90,7 @@
  /* ---------- Analytics ---------- */
  V.analytics=function(root){var A=DC.att().filter(function(a){return a.r!=null}),H=DC.LS.get('dc2_hist',[]);
   root.append(h('h2',{text:'Analytics'}),h('p',{class:'sub',text:'Based on the questions you marked yourself. Honest marking makes this useful.'}));
-  if(!A.length){root.append(h('div',{class:'note',text:'No data yet. Finish a drill and your results will appear here.'}),h('button',{class:'btn go',text:'Start practising',onclick:function(){DC.go('practice')}}));return}
+  if(!A.length){root.append(h('div',{class:'note',text:'No data yet. Finish a drill and your results will appear here.'}),h('button',{class:'btn go',text:'Create a drill',onclick:function(){DC.go('practice')}}));return}
   var sum=0,secs=0,days={};A.forEach(function(a){sum+=a.r;secs+=a.s||0;days[new Date(a.ts).toLocaleDateString('en-CA')]=1});
   var streak=0,d=new Date();if(!days[d.toLocaleDateString('en-CA')])d=new Date(Date.now()-864e5);while(days[d.toLocaleDateString('en-CA')]){streak++;d=new Date(d.getTime()-864e5)}
   root.append(h('div',{class:'tiles'},tile(A.length,'Questions marked'),tile(Math.round(100*sum/A.length)+'%','Marked right'),tile(Math.round(secs/60)+' min','Time on questions'),tile(streak,'Day streak'),tile(H.length,'Drills finished')));
@@ -107,7 +107,7 @@
  V.about=function(root){function sec(t,p){root.append(h('h3',{text:t}),h('p',{class:'sub',style:'max-width:760px',text:p}))}
   root.append(h('h2',{text:'About doomCode'}));
   sec('What it is','A free, no-account practice site for Cambridge O Level, IGCSE and A Level Computer Science. Like a drill bank, you choose topics, how many questions and whether to use a timer, work through real exam-style questions on paper, then reveal the mark scheme and mark yourself.');
-  sec('How to use it','1. Pick a topic in Practice, or build a custom set in Create Drill. 2. Read the question and write your answer on paper. 3. Show the mark scheme and mark yourself honestly. 4. Check Analytics to find your weakest topics, then drill those.');
+  sec('How to use it','1. Open Create Drill to choose your level, paper and topics. 2. Read the question and write your answer on paper. 3. Show the mark scheme and mark yourself honestly. 4. Check Analytics to find your weakest topics, then drill those.');
   sec('Keyboard shortcuts','Right arrow or N: next question · Left arrow or P: previous · Space: show or hide the mark scheme · 1, 2, 3: Got it, Partly, Missed · F: flag a question.');
   sec('Question bank status','The current public build has 269 A2 Paper 3 question groups from Chapters 13–20, stored as page images. Because the source books are scanned, some question and mark-scheme boundaries still need verification. O Level / IGCSE and AS question banks are not included in this build yet.');
   sec('Syllabus reference','Topics and paper structure follow the Cambridge O Level Computer Science 2210 and IGCSE Computer Science 0478 syllabuses for 2026 to 2028 (identical topics, so they share one track here), and the AS & A Level Computer Science 9618 syllabus for 2027 to 2029. Always check the current syllabus for your exam year.');
@@ -122,6 +122,6 @@
    tb.length?h('h3',{text:'By topic'}):null,tb.map(function(k){var b=m.byT[k],p=Math.round(100*b.g/b.n);return h('div',{class:'br',style:'grid-template-columns:minmax(120px,260px) 1fr 70px'},h('b',{text:topicLabel(k)}),meter(p),h('span',{class:'muted',text:p+'%'}))}),
    h('h3',{text:'Questions'}),h('table',{},h('tr',{},['#','Question','Topic','Result'].map(function(x){return h('th',{text:x})})),m.items.map(function(q,i){return h('tr',{},h('td',{text:i+1}),h('td',{text:q.sample?'Sample':q.code}),h('td',{text:topicLabel(q.topic)}),h('td',{text:m.res[i]===undefined?'Not marked':RT[m.res[i]]}))})),
    h('div',{class:'row',style:'margin-top:16px'},m.miss.length?h('button',{class:'btn go',text:'Retry the '+m.miss.length+' I missed',onclick:function(){DC.start({ids:m.miss,n:'all',order:'random',timer:NOCLOCK()},'Retry missed')}}):null,
-    h('button',{class:'btn',text:'Run this drill again',onclick:function(){DC.start(m.f,m.title)}}),h('button',{class:'btn',text:'Create a new drill',onclick:function(){DC.go('drill')}}),h('button',{class:'btn',text:'Analytics',onclick:function(){DC.go('analytics')}}),h('button',{class:'btn',text:'Practice home',onclick:function(){DC.go('practice')}}))))};
+    h('button',{class:'btn',text:'Run this drill again',onclick:function(){DC.start(m.f,m.title)}}),h('button',{class:'btn',text:'Create a new drill',onclick:function(){DC.go('drill')}}),h('button',{class:'btn',text:'Analytics',onclick:function(){DC.go('analytics')}}),h('button',{class:'btn',text:'Welcome home',onclick:function(){DC.go('practice')}}))))};
  function NOCLOCK(){return NOTIMER}
 })();

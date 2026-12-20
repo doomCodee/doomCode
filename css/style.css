@@ -34,3 +34,27 @@
 .welcome-copy{max-width:790px}.welcome-kicker{font-size:10px;letter-spacing:1.2px;font-weight:bold;color:#3976ad;margin-bottom:12px}.welcome-hero h2{font-size:clamp(27px,4vw,39px);margin:0 0 10px;color:#104b87}.welcome-lead{font-size:15px;line-height:1.7;color:#435b73;max-width:700px;margin:0 0 20px}.welcome-actions{gap:10px}.welcome-start{padding:11px 18px;font-size:14px}.welcome-stamp{min-width:190px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px;border:1px solid #b8cde0;border-radius:8px;background:#ffffffb8;text-align:center;color:#174f88}.welcome-stamp-icon{width:66px;height:66px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(#328ce0,#0755ad);border:2px solid #fff;box-shadow:0 2px 8px #003b7850;color:white;font:bold 23px Tahoma;text-shadow:1px 1px #00336e}.welcome-stamp span{font-size:11px;color:#647486}.welcome-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:25px 0 10px}.welcome-section-title h3{margin:0}.welcome-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.welcome-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:17px 17px 14px;border:1px solid #c5c3b7;border-radius:7px;background:linear-gradient(#fff,#f0efe8);box-shadow:0 1px 3px #1b2c4010}.welcome-number{font:bold 11px Consolas;color:#397db8;background:#e6f2fd;border:1px solid #c4d9eb;border-radius:4px;padding:4px 7px}.welcome-feature h4{font-size:14px;color:#164e8c;margin:12px 0 7px}.welcome-feature p{font-size:12px;line-height:1.55;color:#606b77;margin:0 0 12px}.welcome-link{margin-top:auto;padding:5px 0;border:0;background:none;color:#0759b5;font:bold 12px Tahoma;cursor:pointer}.welcome-link:hover{text-decoration:underline}.welcome-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:18px}.welcome-how,.welcome-status{padding:17px 19px;border:1px solid #c4c1b5;border-radius:7px;background:#f1f0e8}.welcome-how h3,.welcome-status h3{margin:0 0 12px}.welcome-how ol{padding-left:23px;margin:0}.welcome-how li{padding:0 0 10px 3px;color:#164e8c}.welcome-how li:last-child{padding-bottom:0}.welcome-how li b,.welcome-how li span{display:block}.welcome-how li span{font-size:12px;line-height:1.45;color:#65707b;margin-top:3px}.welcome-stat{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #c2d6e8;border-radius:5px;background:#edf6ff}.welcome-stat b{font:bold 23px Consolas;color:#14579d}.welcome-stat span{font-size:12px;color:#4d6378}.welcome-status p{font-size:12px;line-height:1.5;color:#65707b;margin:10px 0 12px}
 @media(max-width:900px){.welcome-features{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-stamp{min-width:155px}}
 @media(max-width:620px){.welcome-hero{align-items:flex-start;flex-direction:column}.welcome-stamp{width:100%;flex-direction:row;justify-content:flex-start;text-align:left}.welcome-stamp-icon{width:48px;height:48px;font-size:18px}.welcome-features,.welcome-bottom{grid-template-columns:1fr}.welcome-feature{min-height:0}.welcome-section-title{align-items:flex-start;flex-direction:column}}
+
+/* Site-wide usability polish */
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{line-height:1.45}
+.tabs{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.tab{white-space:nowrap;flex:0 0 auto;transition:background .14s ease,color .14s ease,box-shadow .14s ease}
+.tab[aria-selected="true"]{font-weight:bold;box-shadow:inset 0 -3px 0 #0759b5}
+button,select,input{font:inherit}
+button{touch-action:manipulation}
+button:disabled{cursor:not-allowed;opacity:.55}
+:focus-visible{outline:3px solid #f0a323;outline-offset:2px}
+.view{overflow-wrap:anywhere}
+.view img{max-width:100%;height:auto}
+.view button{min-height:34px}
+.status{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){
+ .tabs{padding:5px 7px;gap:3px}
+ .tab{padding:9px 11px;min-height:40px}
+ .status{font-size:10px;padding:6px 9px}
+ .welcome-hero{padding:22px 18px}
+ .welcome-actions{display:flex;flex-wrap:wrap}
+ .welcome-actions .btn{flex:1 1 180px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
