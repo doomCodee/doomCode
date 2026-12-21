@@ -231,9 +231,9 @@ window.topicalQuestions.push(...[{"id":"dp-2210-11-mj17-q1a","qualification":"O 
 // truth tables, trace tables, logic circuits or process diagrams.
 (function augmentMarkSchemeVisualAnswers(){
  const md=(headers,rows)=>{
-  const clean=value=>String(value??"").replace(/\\|/g,"/").replace(/\\r?\\n/g," ");
-  return "|"+headers.map(clean).join("|")+"|\\n|"+headers.map(()=> "---").join("|")+"|\\n"+
-   rows.map(row=>"|"+headers.map((_,i)=>clean(row[i])).join("|")+"|").join("\\n");
+  const clean=value=>String(value??"").replace(/\|/g,"/").replace(/\r?\n/g," ");
+  return "|"+headers.map(clean).join("|")+"|\n|"+headers.map(()=> "---").join("|")+"|\n"+
+   rows.map(row=>"|"+headers.map((_,i)=>clean(row[i])).join("|")+"|").join("\n");
  };
  const sections={};
  const add=(id,label,table)=>{(sections[id]??=[]).push({label,content:table});};
