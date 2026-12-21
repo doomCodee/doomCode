@@ -217,12 +217,6 @@ window.topicalQuestions.push(...[{"id":"dp-2210-11-mj17-q1a","qualification":"O 
 
 
 
-// Small source corrections discovered while restoring the missing paper layouts.
-(function correctTVQuestionWording(){
- const q=window.topicalQuestions.find(item=>item.id==='dp-2210-21-mj17-q7c');
- if(q){q.text='Use a query-by-example grid to list all TVs with a curved screen that have a built-in hard disk drive. Display only TVID, Price and ScreenSize, in ascending order of Price. [5]';q.markScheme='Use table TVSTOCK. Include TVID, ScreenSize, CurvedFlat, HDD and Price. Sort in ascending order of Price. Display only TVID, Price and ScreenSize. Criteria: CurvedFlat = "CV" and HDD = "YES". [5]';}
-})();
-
 // Correct the TV query wording without discarding its restored table.
 (function correctTVQuestionWording(){
  const q=window.topicalQuestions.find(item=>item.id==='dp-2210-21-mj17-q7c');
