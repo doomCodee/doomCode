@@ -113,7 +113,7 @@ function splitExamBlocks(value){
 function emphasizeExamLine(line){
  let safe=escapeHtml(line);
  // Bold Cambridge question/part labels at the beginning of a line.
- safe=safe.replace(/^((?:\d+\s*)?(?:\([a-h]\)(?:\([ivx]+\))?| \([ivx]+\))|\d+)(?=\s|[.):])/i,
+ safe=safe.replace(/^((?:(?:\d+\s*)?(?:\([a-h]\)(?:\([ivx]+\))?|\([ivx]+\))|\d+))(?=\s|[.):])/i,
   '<strong class="exam-part-label">$1</strong>');
  // Bold mark allocations wherever they occur.
  safe=safe.replace(/(\[\s*\d+\s*\])/g,'<strong class="exam-marks">$1</strong>');
