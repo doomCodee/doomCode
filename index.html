@@ -86,8 +86,8 @@
         <section class="builder-panel">
           <div class="builder-title"><span class="builder-icon">◷</span><div><h2>Drill mode</h2><p>Choose how you want to work through questions</p></div></div>
           <div class="choice-row">
-            <label class="choice-card"><input type="radio" name="mode" value="timed"><span class="fake-check"></span><span><strong>Timed mode</strong><small>Complete the drill against a timer. Review answers after submission.</small></span></label>
-            <label class="choice-card selected"><input type="radio" name="mode" value="practice" checked><span class="fake-check">✓</span><span><strong>Practice mode</strong><small>Work at your own pace and reveal explanations as you go.</small></span></label>
+            <label class="choice-card"><input type="radio" name="mode" value="timed"><span class="fake-check"></span><span><strong>Timed mode</strong><small>Move through questions at your own pace. Reveal each mark scheme when you are ready.</small></span></label>
+            <label class="choice-card selected"><input type="radio" name="mode" value="practice" checked><span class="fake-check">✓</span><span><strong>Practice mode</strong><small>Work at your own pace and reveal each mark scheme when you are ready.</small></span></label>
           </div>
         </section>
         <section class="builder-panel">
@@ -110,7 +110,7 @@
         <label class="field-label" for="drillName">Drill name</label><input id="drillName" class="text-input" type="text" placeholder="e.g. Binary & data practice">
         <p class="match-count" id="matchCount">Choose topics to see your drill setup.</p>
         <button class="btn btn-primary full-width" id="startDrill" disabled>Start drill →</button>
-        <p class="summary-note">Includes verified Cambridge past-paper questions. Written answers are self-marked against the matching mark scheme.</p>
+        <p class="summary-note">Each question has its matching mark scheme, hidden until you reveal it.</p>
       </aside>
     </div>
   </section>
@@ -118,7 +118,7 @@
   <!-- ACTIVE DRILL -->
   <section class="page wrap inner-page" id="page-attempt">
     <div class="attempt-head"><div><div class="eyebrow" id="attemptKicker">PRACTICE DRILL</div><h1 id="attemptTitle">Your drill</h1><p id="attemptProgress">Question 1 of 1</p></div><button class="btn btn-outline" id="finishDrill">Finish drill</button></div>
-    <div class="attempt-layout"><div class="attempt-card"><div class="attempt-meta"><span id="attemptTopic">TOPIC</span><span id="attemptDifficulty" class="difficulty">MEDIUM</span></div><h2 id="attemptQuestion">Question text</h2><div id="attemptAnswers" class="attempt-answers"></div><div id="answerFeedback" class="answer-feedback" aria-live="polite"></div><div class="attempt-controls"><button class="btn btn-outline" id="bookmarkQuestion">☆ Save question</button><button class="btn btn-primary" id="nextQuestion">Next question →</button></div></div><aside class="question-nav-card"><h3>Questions</h3><div id="questionNav" class="question-nav"></div><p class="muted-note">Select a number to move between questions.</p></aside></div>
+    <div class="attempt-layout"><div class="attempt-card"><div class="attempt-meta"><span id="attemptTopic">TOPIC</span><span id="attemptDifficulty" class="difficulty">MEDIUM</span></div><h2 id="attemptQuestion">Question text</h2><div id="attemptAnswers" class="attempt-answers"></div><div class="attempt-controls"><button class="btn btn-outline" id="bookmarkQuestion">☆ Save question</button><button class="btn btn-primary" id="nextQuestion">Next question →</button></div></div><aside class="question-nav-card"><h3>Questions</h3><div id="questionNav" class="question-nav"></div><p class="muted-note">Select a number to move between questions.</p></aside></div>
   </section>
 
   <!-- ANALYTICS -->
@@ -138,7 +138,7 @@
 
   <!-- REVIEW -->
   <section class="page wrap inner-page" id="page-review">
-    <div class="page-intro"><div class="eyebrow">LEARN FROM MISTAKES</div><h1>Review questions</h1><p>Questions you have saved or answered incorrectly will appear here.</p></div>
+    <div class="page-intro"><div class="eyebrow">LEARN FROM MISTAKES</div><h1>Review questions</h1><p>Questions you save during drills appear here with a revealable mark scheme.</p></div>
     <div id="reviewList" class="saved-list"></div>
   </section>
 </main>
