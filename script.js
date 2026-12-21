@@ -222,7 +222,7 @@ function formatQuestionHtml(value){
  return html.join('');
 }
 function formatMarkSchemeDiagram(line){
- const match=line.match(/^\\[\\[(FLOW|GATES|SHAPES)\\|([\\s\\S]+)\\]\\]$/);
+ const match=line.match(/^\[\[(FLOW|GATES|SHAPES)\|([\s\S]+)\]\]$/);
  if(!match)return "";
  const kind=match[1],items=match[2].split("|").map(item=>item.trim()).filter(Boolean);
  if(kind==="SHAPES"){
@@ -235,7 +235,7 @@ function formatMarkSchemeDiagram(line){
  return '<div class="exam-diagram-wrap '+(gate?'exam-gate-diagram':'exam-flow-diagram')+'" role="group" aria-label="'+(gate?'Logic gate connections':'Process diagram')+'"><div class="exam-diagram-track">'+items.map((item,index)=>{
   const parts=item.split("~");
   const main=parts[0]||"",detail=parts[1]||"",output=parts[2]||"";
-  return (index?'<span class="exam-diagram-arrow" aria-hidden="true">→</span>':'')+
+  return (!gate&&index?'<span class="exam-diagram-arrow" aria-hidden="true">→</span>':'')+
    '<div class="exam-diagram-step">'+(gate?'<span class="exam-diagram-kicker">GATE '+(index+1)+'</span>':'<span class="exam-diagram-kicker">STEP '+(index+1)+'</span>')+
    '<strong>'+escapeHtml(main)+'</strong>'+
    (detail?'<span>'+escapeHtml(detail)+'</span>':'')+
