@@ -92,7 +92,7 @@ function renderDrillTopics(){ $("#drillTopicList").innerHTML=topics.map(t=>`<lab
 renderDrillTopics();
 function selectedTopics(){return $$(".topic-select:checked").map(x=>Number(x.value))}
 function syncSelectAllButton(){
- const all=$(".topic-select"),button=$("#toggleAllTopics");
+ const all=$$(".topic-select"),button=$("#toggleAllTopics");
  if(button)button.textContent=all.length&&all.every(x=>x.checked)?"Deselect all":"Select all";
 }
 function updateSummary(){
@@ -110,7 +110,7 @@ function updateSummary(){
 $$('input[name="mode"]').forEach(x=>x.addEventListener("change",()=>{ $$('.choice-card').forEach(c=>{const i=c.querySelector("input");if(i?.name==="mode")c.classList.toggle("selected",i.checked)});updateSummary()}));
 
 $("#questionCount").addEventListener("change",updateSummary);
-$("#toggleAllTopics").addEventListener("click",()=>{const all=$(".topic-select"),select=all.some(x=>!x.checked);all.forEach(x=>x.checked=select);updateSummary()});
+$("#toggleAllTopics").addEventListener("click",()=>{const all=$$(".topic-select"),select=all.some(x=>!x.checked);all.forEach(x=>x.checked=select);updateSummary()});
 function selectTopic(id){$$(".topic-select").forEach(x=>x.checked=Number(x.value)===id);updateSummary();$("#page-create").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 updateSummary();
 
