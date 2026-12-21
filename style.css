@@ -322,3 +322,5 @@ body{font-size:18px;line-height:1.7}
  .alevel-attempt-toolbar{align-items:flex-start;flex-direction:column}
  .alevel-frame-wrap{height:72vh;min-height:560px}
 }
+
+#olevelAttemptView[hidden]{display:none!important}
