@@ -595,3 +595,108 @@ body{font-size:18px;line-height:1.7}
  .exam-table{font-size:.88rem}
  .exam-table th,.exam-table td{padding:8px 9px}
 }
+
+
+/* Rich answer-key tables and process diagrams */
+.exam-diagram-wrap{
+ margin:16px 0 22px;
+ padding:14px;
+ border:1px solid var(--border-color, #303744);
+ border-radius:12px;
+ background:rgba(127,127,127,.06);
+ max-width:100%;
+ overflow-x:auto;
+}
+.exam-diagram-track{
+ display:flex;
+ align-items:stretch;
+ gap:10px;
+ min-width:max-content;
+}
+.exam-diagram-step{
+ min-width:150px;
+ max-width:230px;
+ padding:13px 14px;
+ border:1px solid var(--border-color, #64748b);
+ border-radius:10px;
+ background:var(--card-bg, #171c25);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:5px;
+}
+.exam-diagram-step strong{
+ font-size:.96rem;
+ line-height:1.35;
+ color:var(--text-color, inherit);
+}
+.exam-diagram-step span:not(.exam-diagram-kicker){
+ font-size:.86rem;
+ line-height:1.4;
+ opacity:.88;
+}
+.exam-diagram-step small{
+ font-size:.78rem;
+ opacity:.72;
+}
+.exam-diagram-kicker{
+ font-size:.66rem!important;
+ letter-spacing:.09em;
+ font-weight:800;
+ opacity:.6!important;
+}
+.exam-diagram-arrow{
+ align-self:center;
+ font-size:1.35rem;
+ font-weight:800;
+ opacity:.65;
+}
+.exam-gate-diagram .exam-diagram-step{
+ border-color:rgba(99,102,241,.42);
+}
+.exam-gate-diagram .exam-diagram-step strong{
+ font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.exam-symbol-diagram{
+ display:flex;
+ flex-wrap:wrap;
+ gap:22px;
+ align-items:center;
+}
+.exam-symbol-item{
+ min-width:120px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.exam-symbol-shape{
+ width:58px;
+ height:42px;
+ display:grid;
+ place-items:center;
+ font-size:2rem;
+ line-height:1;
+ color:var(--accent-color, #7c9cff);
+}
+.exam-shape-parallelogram{
+ transform:skew(-18deg);
+ border:2px solid currentColor;
+ border-radius:3px;
+ font-size:0;
+}
+.exam-shape-diamond{
+ width:34px;
+ height:34px;
+ margin:4px 12px;
+ border:2px solid currentColor;
+ transform:rotate(45deg);
+ font-size:0;
+}
+.exam-shape-rectangle{
+ border:2px solid currentColor;
+ border-radius:4px;
+ font-size:0;
+}
+.exam-symbol-item strong{
+ font-size:.9rem;
+}
