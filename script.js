@@ -53,26 +53,45 @@ updateSummary();
 
 function startDrill(savedConfig){const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};let pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));if(!pool.length){toast("No questions match those settings yet.");return}const qs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(config.count,30));if(qs.length<config.count)toast(`Only ${qs.length} unique questions match this selection.`);currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};currentIndex=0;answers={};$("#attemptTitle").textContent=currentDrill.name;$("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";showPage("attempt");renderAttempt()}
 $("#startDrill").addEventListener("click",()=>startDrill());
+function formatMarkScheme(value){
+ return String(value||"Mark scheme not available for this question yet.")
+  .replace(/\r\n?/g,"\n")
+  .replace(/;\s*/g,";\n")
+  .replace(/\n{3,}/g,"\n\n")
+  .trim();
+}
+
 function renderAttempt(){
  const q=currentDrill.questions[currentIndex],topic=topics.find(t=>t.id===q.topic);
+ const alreadyRevealed=answers[currentIndex]===true;
  $("#attemptProgress").textContent=`Question ${currentIndex+1} of ${currentDrill.questions.length}`;
  $("#attemptTopic").textContent=(topic?topic.name:"Computer Science").toUpperCase()+" · "+(q.sub||"TOPICAL QUESTION").toUpperCase();
  $("#attemptDifficulty").textContent=(q.difficulty||"PAPER").toUpperCase();
  $("#attemptQuestion").textContent=q.text;
- $("#answerFeedback").textContent="";
- const sourceLinks=`<div class="source-links"><span>${escapeHtml(q.paper||q.sourceName||"Cambridge past paper")}</span>${q.sourceQuestion?`<a href="${q.sourceQuestion}" target="_blank" rel="noopener">Question paper ↗</a>`:""}${q.sourceMarkScheme?`<a href="${q.sourceMarkScheme}" target="_blank" rel="noopener">Source mark scheme ↗</a>`:""}</div>`;
- $("#attemptAnswers").innerHTML=`<div class="question-mark-area"><div class="question-mark-meta">${q.marks??"—"} marks</div><button class="btn btn-outline reveal-mark-scheme" type="button" id="revealMarkScheme">Reveal mark scheme <span>＋</span></button><div class="markscheme-panel readable-markscheme" id="markSchemePanel" hidden><div class="markscheme-heading">MARK SCHEME</div><pre class="markscheme-content">${escapeHtml(q.markScheme||"Mark scheme not available for this question yet.")}</pre></div>${sourceLinks}</div>`;
+ const sourceLinks=`<div class="source-links"><span>${escapeHtml(q.paper||q.sourceName||"Cambridge past paper")}</span>${q.sourceQuestion?`<a href="${escapeHtml(q.sourceQuestion)}" target="_blank" rel="noopener">Question paper ↗</a>`:""}${q.sourceMarkScheme?`<a href="${escapeHtml(q.sourceMarkScheme)}" target="_blank" rel="noopener">Source mark scheme ↗</a>`:""}</div>`;
+ $("#attemptAnswers").innerHTML=`<div class="question-mark-area">
+   <div class="question-mark-meta">${q.marks??"—"} marks</div>
+   <button class="btn btn-outline reveal-mark-scheme" type="button" id="revealMarkScheme" aria-expanded="${alreadyRevealed}">${alreadyRevealed?"Hide mark scheme":"Reveal mark scheme"} <span>${alreadyRevealed?"−":"＋"}</span></button>
+   <section class="markscheme-panel readable-markscheme" id="markSchemePanel" ${alreadyRevealed?"":"hidden"} aria-label="Mark scheme">
+     <div class="markscheme-heading">MARK SCHEME</div>
+     <pre class="markscheme-content">${escapeHtml(formatMarkScheme(q.markScheme))}</pre>
+   </section>
+   ${sourceLinks}
+ </div>`;
  $("#revealMarkScheme").addEventListener("click",()=>{
-   const panel=$("#markSchemePanel");panel.hidden=!panel.hidden;answers[currentIndex]=true;
-   $("#revealMarkScheme").innerHTML=panel.hidden?"Reveal mark scheme <span>＋</span>":"Hide mark scheme <span>−</span>";
-   const navButton=$(`[data-goto="${currentIndex}"]`);if(navButton)navButton.classList.add("answered");
+   const panel=$("#markSchemePanel");panel.hidden=!panel.hidden;
+   answers[currentIndex]=!panel.hidden;
+   const isOpen=!panel.hidden;
+   $("#revealMarkScheme").setAttribute("aria-expanded",String(isOpen));
+   $("#revealMarkScheme").innerHTML=isOpen?"Hide mark scheme <span>−</span>":"Reveal mark scheme <span>＋</span>";
+   const navButton=$(`[data-goto="${currentIndex}"]`);
+   if(navButton)navButton.classList.toggle("answered",isOpen);
  });
  $("#questionNav").innerHTML=currentDrill.questions.map((item,i)=>`<button class="${i===currentIndex?"current":""} ${answers[i]?"answered":""}" data-goto="${i}">${i+1}</button>`).join("");
  $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{currentIndex=Number(b.dataset.goto);renderAttempt()}));
  $("#nextQuestion").textContent=currentIndex===currentDrill.questions.length-1?"Finish drill →":"Next question →";
  const saved=state.saved.includes(q.id);$("#bookmarkQuestion").textContent=saved?"★ Saved":"☆ Save question";
 }
-$("#nextQuestion").addEventListener("click",()=>{if(currentIndex<currentDrill.questions.length-1){currentIndex++;renderAttempt()}else finishDrill()});
 $("#bookmarkQuestion").addEventListener("click",()=>{const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);saveState();renderAttempt();toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
 $("#finishDrill").addEventListener("click",finishDrill);
 function finishDrill(){
@@ -94,6 +113,37 @@ function renderAnalytics(){
  }).join("");
 }
 function renderDrills(){if(!state.drills.length){$("#myDrillsList").innerHTML='<div class="empty-state">No drills created yet. Build your first custom drill to see it here.</div>';return}$("#myDrillsList").innerHTML=state.drills.map((d,i)=>`<div class="saved-item"><div><strong>${escapeHtml(d.name)}</strong><small>${d.topics.length} topics · ${d.mode} mode · ${d.count} questions planned</small></div><button data-restart="${i}">Use this setup</button></div>`).join("");$$("[data-restart]").forEach(b=>b.addEventListener("click",()=>{const d=state.drills[Number(b.dataset.restart)];$$(".topic-select").forEach(x=>x.checked=d.topics.includes(Number(x.value)));$$(".difficulty-row input").forEach(x=>x.checked=d.difficulties.includes(x.value));$('input[name="mode"][value="'+d.mode+'"]').checked=true;$("#questionCount").value=d.count;$("#drillName").value=d.name;$$('.choice-card').forEach(c=>{const i=c.querySelector('input[name="mode"]');if(i)c.classList.toggle("selected",i.checked)});updateSummary();showPage("create")}))}
-function renderReview(){const qs=allQuestions.filter(q=>state.saved.includes(q.id));if(!qs.length){$("#reviewList").innerHTML='<div class="empty-state">No saved questions yet. Save a question during a drill or answer incorrectly to collect it here.</div>';return}$("#reviewList").innerHTML=qs.map(q=>`<div class="saved-item"><div><strong>${escapeHtml(q.text)}</strong><small>${topics.find(t=>t.id===q.topic).name} · ${q.difficulty}</small></div><button data-remove="${q.id}">Remove</button></div>`).join("");$$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.saved=state.saved.filter(x=>x!==b.dataset.remove);saveState();renderReview()}))}
+function renderReview(){
+ const qs=allQuestions.filter(q=>state.saved.includes(q.id));
+ if(!qs.length){
+  $("#reviewList").innerHTML='<div class="empty-state">No saved questions yet. Save a question during a drill to collect it here.</div>';
+  return;
+ }
+ $("#reviewList").innerHTML=qs.map(q=>{
+  const topic=topics.find(t=>t.id===q.topic);
+  return `<article class="saved-question-card">
+   <div class="saved-question-meta">${escapeHtml(q.paper||q.sourceName||"Cambridge past paper")} · ${escapeHtml(topic?topic.name:"Computer Science")} · ${q.marks??"—"} marks</div>
+   <pre class="saved-question-text">${escapeHtml(q.text)}</pre>
+   <button class="btn btn-outline review-reveal-button" type="button" data-review-reveal="${escapeHtml(q.id)}" aria-expanded="false">Reveal mark scheme <span>＋</span></button>
+   <section class="markscheme-panel readable-markscheme review-mark-panel" data-review-panel="${escapeHtml(q.id)}" hidden>
+    <div class="markscheme-heading">MARK SCHEME</div>
+    <pre class="markscheme-content">${escapeHtml(formatMarkScheme(q.markScheme))}</pre>
+   </section>
+   <div class="saved-question-actions"><button class="small-outline" type="button" data-remove="${escapeHtml(q.id)}">Remove from saved</button>${q.sourceQuestion?`<a href="${escapeHtml(q.sourceQuestion)}" target="_blank" rel="noopener">Question paper ↗</a>`:""}</div>
+  </article>`;
+ }).join("");
+ $$("[data-review-reveal]").forEach(button=>button.addEventListener("click",()=>{
+  const id=button.dataset.reviewReveal,panel=$(`[data-review-panel="${id}"]`);
+  panel.hidden=!panel.hidden;
+  const open=!panel.hidden;
+  button.setAttribute("aria-expanded",String(open));
+  button.innerHTML=open?"Hide mark scheme <span>−</span>":"Reveal mark scheme <span>＋</span>";
+ }));
+ $$("[data-remove]").forEach(button=>button.addEventListener("click",()=>{
+  state.saved=state.saved.filter(id=>id!==button.dataset.remove);
+  saveState();
+  renderReview();
+ }));
+}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("#skillSearch").addEventListener("input",()=>{const v=$("#skillSearch").value.toLowerCase();$("#skillTopicGrid").innerHTML=topics.filter(t=>(t.name+" "+t.sub.join(" ")).toLowerCase().includes(v)).map(topicCard).join("")});
