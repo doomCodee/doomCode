@@ -57,7 +57,7 @@ function updateSummary(){
   $("#startDrill").textContent="Start drill →";
 }
 $$('input[name="mode"]').forEach(x=>x.addEventListener("change",()=>{ $$('.choice-card').forEach(c=>{const i=c.querySelector("input");if(i?.name==="mode")c.classList.toggle("selected",i.checked)});updateSummary()}));
-$(".difficulty-row input").forEach(x=>x.addEventListener("change",updateSummary));
+$$(".difficulty-row input").forEach(x=>x.addEventListener("change",updateSummary));
 
 $("#questionCount").addEventListener("change",updateSummary);
 $("#toggleAllTopics").addEventListener("click",()=>{const all=$$(".topic-select"),select=all.some(x=>!x.checked);all.forEach(x=>x.checked=select);$("#toggleAllTopics").textContent=select?"Deselect all":"Select all";updateSummary()});
