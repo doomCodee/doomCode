@@ -81,7 +81,7 @@
         <section class="builder-panel" id="standardModePanel">
           <div class="builder-title"><span class="builder-icon">◷</span><div><h2>Drill mode</h2><p>Choose how you want to work through questions</p></div></div>
           <div class="choice-row">
-            <label class="choice-card"><input type="radio" name="mode" value="timed"><span class="fake-check"></span><span><strong>Timed mode</strong><small>Move through questions at your own pace. Reveal each mark scheme when you are ready.</small></span></label>
+            <label class="choice-card"><input type="radio" name="mode" value="timed"><span class="fake-check"></span><span><strong>Timed mode</strong><small>Set a time limit. The drill finishes when the time runs out.</small></span></label>
             <label class="choice-card selected"><input type="radio" name="mode" value="practice" checked><span class="fake-check">✓</span><span><strong>Practice mode</strong><small>Work at your own pace and reveal each mark scheme when you are ready.</small></span></label>
           </div>
         </section>
@@ -96,17 +96,18 @@
         <h2>Drill summary</h2>
         <dl><div id="summaryModeRow"><dt>Mode</dt><dd id="summaryMode">Practice</dd></div><div><dt>Topics</dt><dd id="summaryTopics">0 selected</dd></div></dl>
         <div id="standardDrillFields"><label class="field-label" for="questionCount">Number of questions</label><input id="questionCount" class="number-input" type="number" min="1" max="30" value="10">
-        <label class="field-label" for="drillName">Drill name</label><input id="drillName" class="text-input" type="text" placeholder="e.g. Binary & data practice"></div>
+        <div id="timeSetting" hidden><label class="field-label" for="timeLimit">Time limit (minutes)</label><input id="timeLimit" class="number-input" type="number" min="1" max="180" value="10"></div>
+        <label class="field-label" for="drillName">Drill name</label><input id="drillName" class="text-input" type="text" maxlength="40" placeholder="e.g. Binary & data practice"></div>
         <p class="match-count" id="matchCount">Choose topics to see your drill setup.</p>
         <button class="btn btn-primary full-width" id="startDrill" disabled>Start drill →</button>
-        <p class="summary-note">Each question has its matching mark scheme, hidden until you reveal it.</p>
+        <p class="summary-note">Each question has its matching mark scheme, hidden until you reveal it. Drill setups are saved in a cookie on this device.</p>
       </aside>
     </div>
   </section>
 
   <!-- ACTIVE DRILL -->
   <section class="page wrap inner-page" id="page-attempt">
-    <div class="attempt-head"><div><div class="eyebrow" id="attemptKicker">PRACTICE DRILL</div><h1 id="attemptTitle">Your drill</h1><p id="attemptProgress">Question 1 of 1</p></div><button class="btn btn-outline" id="finishDrill">Finish drill</button></div>
+    <div class="attempt-head"><div><div class="eyebrow" id="attemptKicker">PRACTICE DRILL</div><h1 id="attemptTitle">Your drill</h1><p id="attemptProgress">Question 1 of 1</p><p id="timer" role="timer" hidden></p></div><button class="btn btn-outline" id="finishDrill">Finish drill</button></div>
     <div class="attempt-layout" id="olevelAttemptView"><div class="attempt-card"><div class="attempt-meta"><span id="attemptTopic">TOPIC</span></div><h2 id="attemptQuestion">Question text</h2><div id="attemptAnswers" class="attempt-answers"></div><div class="attempt-controls"><button class="btn btn-outline" id="bookmarkQuestion">☆ Save question</button><button class="btn btn-primary" id="nextQuestion">Next question →</button></div></div><aside class="question-nav-card"><h3>Questions</h3><div id="questionNav" class="question-nav"></div><p class="muted-note">Select a number to move between questions.</p></aside></div>
   </section>
 
@@ -132,6 +133,7 @@
   </section>
 </main>
 <footer class="site-footer"><div class="wrap"><span class="footer-brand">doom<span>Code</span></span><span>Independent practice for Cambridge IGCSE CS (0478) &amp; O Level CS (2210)</span><span>Independent revision project</span></div></footer>
+<button class="btn btn-primary" type="button" id="resumeDrill" data-page="attempt" hidden>Resume drill</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="question-bank.js"></script>
 <script src="script.js"></script>

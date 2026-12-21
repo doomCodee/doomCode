@@ -714,3 +714,12 @@ body{font-size:18px;line-height:1.7}
  .exam-diagram-step{min-width:128px;max-width:185px;padding:11px 12px}
  .exam-symbol-item{min-width:105px}
 }
+
+[hidden]{display:none!important}
+#resumeDrill{position:fixed;right:16px;bottom:16px;z-index:30}
+#timer{font-weight:700;color:var(--orange2);margin-top:6px}
+.btn:active:not(:disabled){transform:scale(.97)}
+.bar-track span{animation:grow .6s ease-out;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:760px){.drill-summary{order:0}}
+@media(prefers-reduced-motion:reduce){.bar-track span{animation:none}.btn:active{transform:none}}
