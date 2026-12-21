@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual"; window.addEventListener("pageshow", () => window.scrollTo(0, 0));</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="doomCode — O Level and IGCSE Computer Science topical practice, drills and progress tracking.">
-  <title>doomCode — Computer Science practice</title>
+  <meta name="description" content="doomCode is an independent topical practice site for Cambridge IGCSE Computer Science (0478) and Cambridge O Level Computer Science (2210), with questions, mark schemes and study drills.">
+  <meta name="theme-color" content="#0b2119">
+  <title>doomCode — Cambridge IGCSE &amp; O Level Computer Science</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +15,8 @@
 <body>
 <header class="site-header">
   <a class="brand" href="#" data-page="home" aria-label="doomCode home"><span class="brand-mark">d<span>.</span></span><span>doom<span class="brand-accent">Code</span></span></a>
-  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open navigation">☰</button>
-  <nav class="main-nav" id="mainNav">
+  <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
     <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
     <button class="nav-link" data-page="analytics">▥ <span>Analytics</span></button>
     <button class="nav-link" data-page="skills">⌁ <span>Skill Practice</span></button>
@@ -31,9 +32,9 @@
   <section class="page active-page" id="page-home">
     <section class="hero wrap">
       <div class="hero-copy">
-        <div class="eyebrow-pill"><span>✦</span> YOUR COMPUTER SCIENCE PRACTICE SPACE</div>
+        <div class="eyebrow-pill"><span>✦</span> CAMBRIDGE IGCSE &amp; O LEVEL COMPUTER SCIENCE</div>
         <h1>Get better at CS.<br><em>One question at a time.</em></h1>
-        <p class="hero-lead">Topical questions, focused drills and clear progress tracking for Cambridge O Level / IGCSE Computer Science.</p>
+        <p class="hero-lead">Practise Cambridge IGCSE Computer Science (0478) and Cambridge O Level Computer Science (2210) with topic-based questions, matching mark schemes and focused drills.</p>
         <div class="hero-tags"><span>O LEVEL / IGCSE</span><span>2210 · 0478</span><span>TOPICAL PRACTICE</span></div>
         <div class="hero-actions"><button class="btn btn-primary" data-page="create">Create a drill <span>→</span></button><a class="btn btn-outline" href="#question-bank" data-scroll-bank>Browse topics <span>↘</span></a></div>
         <p class="fine-print">No clutter. Just focused Computer Science practice.</p>
@@ -53,7 +54,7 @@
     </section>
 
     <section class="wrap bank-section" id="question-bank">
-      <div class="section-heading"><div><div class="eyebrow">THE SYLLABUS</div><h2>Question bank</h2><p>Choose a topic and start practising the concepts that matter.</p></div><span class="syllabus-pill">CAMBRIDGE · 2210 / 0478</span></div>
+      <div class="section-heading"><div><div class="eyebrow">CAMBRIDGE COMPUTER SCIENCE</div><h2>Question bank</h2><p>Explore topical written questions mapped to the Cambridge IGCSE (0478) and O Level (2210) Computer Science syllabuses.</p></div><span class="syllabus-pill">CAMBRIDGE · 2210 / 0478</span></div>
       <div class="topic-grid" id="homeTopicGrid"></div>
     </section>
     <section class="wrap lower-strip">
@@ -64,7 +65,7 @@
 
   <!-- SKILLS -->
   <section class="page wrap inner-page" id="page-skills">
-    <div class="page-intro"><div class="eyebrow">TOPICAL PRACTICE</div><h1>Skill practice</h1><p>Pick a syllabus topic, then narrow your practice to a specific subtopic.</p></div>
+    <div class="page-intro"><div class="eyebrow">CAMBRIDGE IGCSE / O LEVEL CS</div><h1>Skill practice</h1><p>Choose a topic from Cambridge Computer Science syllabuses 0478 or 2210, then narrow your practice to a subtopic.</p></div>
     <div class="filter-row"><input id="skillSearch" class="search-input" type="search" placeholder="Search topics or subtopics…" aria-label="Search topics"><span class="syllabus-pill">O LEVEL / IGCSE · 2210 / 0478</span></div>
     <div class="topic-grid" id="skillTopicGrid"></div>
   </section>
@@ -112,7 +113,7 @@
   <section class="page wrap inner-page" id="page-analytics">
     <div class="page-intro"><div class="eyebrow">YOUR PROGRESS</div><h1>Analytics</h1><p>A simple overview of your practice activity on this device.</p></div>
     <div class="analytics-stats" id="analyticsStats"></div>
-    <section class="builder-panel analytics-panel"><div class="builder-title"><div><h2>Topic performance</h2><p>Based on completed drills in this browser.</p></div></div><div id="analyticsTopics" class="analytics-topic-list"></div></section>
+    <section class="builder-panel analytics-panel"><div class="builder-title"><div><h2>Mark-scheme review by topic</h2><p>Shows the share of attempted questions where you opened the matching mark scheme.</p></div></div><div id="analyticsTopics" class="analytics-topic-list"></div></section>
     <p class="summary-note">Analytics are stored locally in this browser for this prototype. A database and student accounts can be added in a later stage.</p>
   </section>
 
@@ -129,7 +130,7 @@
     <div id="reviewList" class="saved-list"></div>
   </section>
 </main>
-<footer class="site-footer"><div class="wrap"><span class="footer-brand">doom<span>Code</span></span><span>Cambridge Computer Science practice</span><span>Prototype · 2026</span></div></footer>
+<footer class="site-footer"><div class="wrap"><span class="footer-brand">doom<span>Code</span></span><span>Independent practice for Cambridge IGCSE CS (0478) &amp; O Level CS (2210)</span><span>Independent revision project</span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="question-bank.js"></script>
 <script src="script.js"></script>
