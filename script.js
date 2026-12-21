@@ -53,10 +53,27 @@ updateSummary();
 
 function startDrill(savedConfig){const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};let pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));if(!pool.length){toast("No questions match those settings yet.");return}const qs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(config.count,30));if(qs.length<config.count)toast(`Only ${qs.length} unique questions match this selection.`);currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};currentIndex=0;answers={};$("#attemptTitle").textContent=currentDrill.name;$("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";showPage("attempt");renderAttempt()}
 $("#startDrill").addEventListener("click",()=>startDrill());
+function formatQuestionText(value){
+ return String(value||"")
+  .replace(/\r\n?/g,"\n")
+  // Put each Cambridge sub-question on its own clearly separated paragraph.
+  .replace(/([^\n])\s+(\([a-h]\)(?:\([ivx]+\))?)(?=\s)/gi,"$1\n\n$2")
+  .replace(/([^\n])\s+(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\))(?=\s)/g,"$1\n\n$2")
+  .replace(/\n(?=(?:\([a-h]\)|\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)))/g,"\n\n")
+  .replace(/\n{3,}/g,"\n\n")
+  .trim();
+}
+
 function formatMarkScheme(value){
  return String(value||"Mark scheme not available for this question yet.")
   .replace(/\r\n?/g,"\n")
-  .replace(/;\s*/g,";\n")
+  // Split separate marking points so they are not buried in one paragraph.
+  .replace(/;\s*/g,";\n  • ")
+  // Give each part its own visual section.
+  .replace(/([^\n])\s+(\([a-h]\)(?:\([ivx]+\))?)(?=\s)/gi,"$1\n\n$2")
+  .replace(/([^\n])\s+(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\))(?=\s)/g,"$1\n\n$2")
+  .replace(/\n(?=(?:\([a-h]\)|\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)))/g,"\n\n")
+  .replace(/\n(?=Example(?: pseudocode)?\s*:)/gi,"\n\n")
   .replace(/\n{3,}/g,"\n\n")
   .trim();
 }
@@ -67,7 +84,7 @@ function renderAttempt(){
  $("#attemptProgress").textContent=`Question ${currentIndex+1} of ${currentDrill.questions.length}`;
  $("#attemptTopic").textContent=(topic?topic.name:"Computer Science").toUpperCase()+" · "+(q.sub||"TOPICAL QUESTION").toUpperCase();
  $("#attemptDifficulty").textContent=(q.difficulty||"PAPER").toUpperCase();
- $("#attemptQuestion").textContent=q.text;
+ $("#attemptQuestion").textContent=formatQuestionText(q.text);
  const sourceLinks=`<div class="source-links"><span>${escapeHtml(q.paper||q.sourceName||"Cambridge past paper")}</span>${q.sourceQuestion?`<a href="${escapeHtml(q.sourceQuestion)}" target="_blank" rel="noopener">Question paper ↗</a>`:""}${q.sourceMarkScheme?`<a href="${escapeHtml(q.sourceMarkScheme)}" target="_blank" rel="noopener">Source mark scheme ↗</a>`:""}</div>`;
  $("#attemptAnswers").innerHTML=`<div class="question-mark-area">
    <div class="question-mark-meta">${q.marks??"—"} marks</div>
@@ -123,7 +140,7 @@ function renderReview(){
   const topic=topics.find(t=>t.id===q.topic);
   return `<article class="saved-question-card">
    <div class="saved-question-meta">${escapeHtml(q.paper||q.sourceName||"Cambridge past paper")} · ${escapeHtml(topic?topic.name:"Computer Science")} · ${q.marks??"—"} marks</div>
-   <pre class="saved-question-text">${escapeHtml(q.text)}</pre>
+   <pre class="saved-question-text">${escapeHtml(formatQuestionText(q.text))}</pre>
    <button class="btn btn-outline review-reveal-button" type="button" data-review-reveal="${escapeHtml(q.id)}" aria-expanded="false">Reveal mark scheme <span>＋</span></button>
    <section class="markscheme-panel readable-markscheme review-mark-panel" data-review-panel="${escapeHtml(q.id)}" hidden>
     <div class="markscheme-heading">MARK SCHEME</div>
