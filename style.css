@@ -300,3 +300,46 @@ body{font-size:18px;line-height:1.7}
 @media(max-width:480px){.analytics-stats{grid-template-columns:1fr}.self-marking-controls{align-items:stretch}.save-earned-mark{flex:1}.mark-entry-feedback{font-size:13px}}
 
 
+
+/* Gentle motion for page changes and interactive surfaces */
+.page.active-page{animation:page-enter .28s cubic-bezier(.2,.7,.25,1) both}
+@keyframes page-enter{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.topic-card,.choice-card,.topic-check-card,.saved-question-card,.attempt-card,.question-nav-card,
+.btn,.small-outline,.question-nav button,.review-reveal-button{
+ transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease,opacity .2s ease;
+}
+.topic-card:hover,.choice-card:hover,.topic-check-card:hover{transform:translateY(-2px)}
+.btn:hover,.small-outline:hover,.question-nav button:hover,.review-reveal-button:hover{transform:translateY(-1px)}
+.markscheme-panel:not([hidden]){animation:panel-reveal .24s ease both}
+@keyframes panel-reveal{
+ from{opacity:0;transform:translateY(-5px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* Question text scaled down by 15% from the previous desktop/tablet/mobile sizes */
+#attemptQuestion{font-size:21.25px}
+.saved-question-text{font-size:17px}
+.question-body p{font-size:16.15px}
+@media(max-width:760px){
+ #attemptQuestion{font-size:18.7px}
+ .saved-question-text{font-size:16.15px}
+ .question-body p{font-size:15.3px}
+}
+@media(max-width:480px){
+ #attemptQuestion{font-size:17.85px}
+ .saved-question-text{font-size:15.3px}
+}
+
+/* Keep motion comfortable for visitors who request reduced motion */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+}
