@@ -549,3 +549,49 @@ body{font-size:18px;line-height:1.7}
  .topic-card{animation:none!important}
  .eyebrow-pill span{animation:none!important}
 }
+
+
+/* Cambridge-style tables embedded in question text */
+.exam-table-wrap{
+ width:100%;
+ max-width:100%;
+ overflow-x:auto;
+ margin:16px 0 22px;
+ border:1px solid #d1d5db;
+ border-radius:10px;
+ background:#fff;
+ -webkit-overflow-scrolling:touch;
+}
+.exam-table{
+ width:100%;
+ min-width:460px;
+ border-collapse:collapse;
+ color:#111827;
+ font:500 .96rem/1.5 "DM Sans",Arial,sans-serif;
+}
+.exam-table th,
+.exam-table td{
+ border:1px solid #d1d5db;
+ padding:10px 12px;
+ text-align:left;
+ vertical-align:top;
+}
+.exam-table th{
+ background:#eef2f7;
+ color:#111827;
+ font-weight:800;
+ white-space:normal;
+}
+.exam-table td{
+ min-width:58px;
+ height:38px;
+}
+.exam-table tr:nth-child(even) td{background:#fafbfc}
+.exam-table-wrap:focus-visible{
+ outline:3px solid rgba(37,99,235,.3);
+ outline-offset:3px;
+}
+@media(max-width:600px){
+ .exam-table{font-size:.88rem}
+ .exam-table th,.exam-table td{padding:8px 9px}
+}
