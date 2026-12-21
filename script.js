@@ -189,8 +189,8 @@ function populateAlevelTopics(){
 }
 $$('input[name="mode"]').forEach(x=>x.addEventListener("change",()=>{ $$('.choice-card').forEach(c=>{const i=c.querySelector("input");if(i?.name==="mode")c.classList.toggle("selected",i.checked)});updateSummary()}));
 $(".difficulty-row input").forEach(x=>x.addEventListener("change",updateSummary));
-$('input[name="qualification"]').forEach(x=>x.addEventListener("change",()=>{
- $('.qualification-choice-row .choice-card').forEach(card=>{
+$$('input[name="qualification"]').forEach(x=>x.addEventListener("change",()=>{
+ $$('.qualification-choice-row .choice-card').forEach(card=>{
   const input=card.querySelector('input[name="qualification"]');
   card.classList.toggle("selected",!!input&&input.checked);
  });
