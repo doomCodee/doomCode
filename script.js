@@ -115,7 +115,7 @@ function formatQuestionHtml(value){
  }).join("");
 }
 function formatMarkSchemeHtml(value){
- return splitExamBlocks(value||"Mark scheme not available for this question yet.").map(line=>{
+ return splitExamBlocks(value||"Mark scheme not available for this question yet.").flatMap(line=>line.split(/;\s*/).filter(Boolean)).map(line=>{
   const safe=escapeHtml(line)
    .replace(/(\\[(?:\\d+)\\])/g,'<strong class="exam-marks">$1</strong>')
    .replace(/^(\\([a-h]\\)(?:\\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\\))?)/i,'<strong class="exam-part-label">$1</strong>')
