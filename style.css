@@ -300,27 +300,3 @@ body{font-size:18px;line-height:1.7}
 @media(max-width:480px){.analytics-stats{grid-template-columns:1fr}.self-marking-controls{align-items:stretch}.save-earned-mark{flex:1}.mark-entry-feedback{font-size:13px}}
 
 
-/* Create Drill qualification chooser and in-app 9618 source view */
-.qualification-choice-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-.qualification-choice-row .choice-card{min-height:96px}
-.alevel-drill-options{display:grid;gap:10px}
-.alevel-drill-options[hidden]{display:none!important}
-.alevel-select{display:block;width:100%;max-width:100%;background:#f0f3ef;color:#17251d}
-#summaryModeRow[hidden],#summaryDifficultyRow[hidden]{display:none!important}
-#standardDrillFields[hidden],#standardModePanel[hidden],#standardTopicsPanel[hidden],#standardDifficultyPanel[hidden]{display:none!important}
-.alevel-attempt-view{display:grid;gap:14px}
-.alevel-attempt-view[hidden]{display:none!important}
-.alevel-attempt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.alevel-attempt-toolbar strong{font:700 17px/1.4 "Space Grotesk",sans-serif;color:var(--text)}
-.alevel-attempt-toolbar p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
-.alevel-frame-wrap{height:78vh;min-height:660px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
-.alevel-frame-wrap iframe{width:100%;height:100%;border:0;background:#fff}
-.alevel-embed-note{margin:0;padding:12px 15px;color:var(--muted);font-size:13px;line-height:1.6}
-.alevel-embed-note a{color:var(--green);text-decoration:underline}
-@media(max-width:760px){
- .qualification-choice-row{grid-template-columns:1fr}
- .alevel-attempt-toolbar{align-items:flex-start;flex-direction:column}
- .alevel-frame-wrap{height:72vh;min-height:560px}
-}
-
-#olevelAttemptView[hidden]{display:none!important}
