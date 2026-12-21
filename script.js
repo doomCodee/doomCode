@@ -52,27 +52,23 @@ $("#startDrill").addEventListener("click",()=>startDrill());
 function renderAttempt(){
  const q=currentDrill.questions[currentIndex],topic=topics.find(t=>t.id===q.topic);
  $("#attemptProgress").textContent=`Question ${currentIndex+1} of ${currentDrill.questions.length}`;
- $("#attemptTopic").textContent=topic.name.toUpperCase()+" · "+q.sub.toUpperCase();
- $("#attemptDifficulty").textContent=q.difficulty.toUpperCase();
+ $("#attemptTopic").textContent=(topic?topic.name:"Computer Science").toUpperCase()+" · "+(q.sub||"TOPICAL QUESTION").toUpperCase();
+ $("#attemptDifficulty").textContent=(q.difficulty||"PAPER").toUpperCase();
  $("#attemptQuestion").textContent=q.text;
  $("#answerFeedback").textContent="";
- if(q.type==="written"){
-   $("#attemptAnswers").innerHTML=`<div class="written-question"><label class="field-label" for="writtenResponse">Your answer</label><textarea id="writtenResponse" class="written-response" placeholder="Write your answer here…">${escapeHtml(answers[currentIndex]||"")}</textarea><div class="markscheme-actions"><button class="btn btn-outline" type="button" id="revealMarkScheme">Show mark scheme</button><span>${q.marks} marks available</span></div><div class="markscheme-panel" id="markSchemePanel" hidden><strong>Official mark scheme</strong><p>${escapeHtml(q.markScheme)}</p></div><label class="field-label" for="writtenScore">Your score after checking the mark scheme (out of ${q.marks})</label><input id="writtenScore" class="number-input written-score" type="number" min="0" max="${q.marks}" step="1" placeholder="Marks awarded" value="${writtenScores[currentIndex]??""}"><div class="source-links"><span>${escapeHtml(q.paper)}</span><a href="${q.sourceQuestion}" target="_blank" rel="noopener">Question paper ↗</a><a href="${q.sourceMarkScheme}" target="_blank" rel="noopener">Source mark scheme ↗</a></div></div>`;
-   $("#revealMarkScheme").addEventListener("click",()=>{const panel=$("#markSchemePanel");panel.hidden=!panel.hidden;$("#revealMarkScheme").textContent=panel.hidden?"Show mark scheme":"Hide mark scheme"});
-   $("#writtenResponse").addEventListener("input",e=>{answers[currentIndex]=e.target.value});
-   $("#writtenScore").addEventListener("input",e=>{writtenScores[currentIndex]=e.target.value===""?undefined:Math.min(q.marks,Math.max(0,Number(e.target.value)))});
- } else {
-   $("#attemptAnswers").innerHTML=q.options.map((a,i)=>`<button class="answer-option ${answers[currentIndex]===i?"selected":""}" data-answer="${i}"><b>${"ABCD"[i]}.</b> ${a}</button>`).join("");
-   if(answers[currentIndex]!==undefined)showFeedback(q,answers[currentIndex]);
-   $("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answers[currentIndex]=Number(b.dataset.answer);renderAttempt()}));
- }
- $("#questionNav").innerHTML=currentDrill.questions.map((q,i)=>`<button class="${i===currentIndex?"current":""} ${answers[i]!==undefined?"answered":""}" data-goto="${i}">${i+1}</button>`).join("");
- $("[data-goto]").forEach(b=>b.addEventListener("click",()=>{currentIndex=Number(b.dataset.goto);renderAttempt()}));
+ const sourceLinks=`<div class="source-links"><span>${escapeHtml(q.paper||q.sourceName||"Cambridge past paper")}</span>${q.sourceQuestion?`<a href="${q.sourceQuestion}" target="_blank" rel="noopener">Question paper ↗</a>`:""}${q.sourceMarkScheme?`<a href="${q.sourceMarkScheme}" target="_blank" rel="noopener">Source mark scheme ↗</a>`:""}</div>`;
+ $("#attemptAnswers").innerHTML=`<div class="question-mark-area"><div class="question-mark-meta">${q.marks??"—"} marks</div><button class="btn btn-outline reveal-mark-scheme" type="button" id="revealMarkScheme">Reveal mark scheme <span>＋</span></button><div class="markscheme-panel readable-markscheme" id="markSchemePanel" hidden><div class="markscheme-heading">MARK SCHEME</div><pre class="markscheme-content">${escapeHtml(q.markScheme||"Mark scheme not available for this question yet.")}</pre></div>${sourceLinks}</div>`;
+ $("#revealMarkScheme").addEventListener("click",()=>{
+   const panel=$("#markSchemePanel");panel.hidden=!panel.hidden;answers[currentIndex]=true;
+   $("#revealMarkScheme").innerHTML=panel.hidden?"Reveal mark scheme <span>＋</span>":"Hide mark scheme <span>−</span>";
+   const navButton=$(`[data-goto="${currentIndex}"]`);if(navButton)navButton.classList.add("answered");
+ });
+ $("#questionNav").innerHTML=currentDrill.questions.map((item,i)=>`<button class="${i===currentIndex?"current":""} ${answers[i]?"answered":""}" data-goto="${i}">${i+1}</button>`).join("");
+ $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{currentIndex=Number(b.dataset.goto);renderAttempt()}));
  $("#nextQuestion").textContent=currentIndex===currentDrill.questions.length-1?"Finish drill →":"Next question →";
  const saved=state.saved.includes(q.id);$("#bookmarkQuestion").textContent=saved?"★ Saved":"☆ Save question";
 }
-function showFeedback(q,answer){const correct=answer===q.answer;$("#answerFeedback").textContent=(correct?"Correct. ":"Not quite. ")+q.explanation;$$("[data-answer]").forEach((b,i)=>{b.classList.toggle("correct",i===q.answer);if(i===answer&&!correct)b.classList.add("incorrect")})}
-$("#nextQuestion").addEventListener("click",()=>{const q=currentDrill.questions[currentIndex];if(q.type==="written"){const response=$("#writtenResponse").value.trim(),score=$("#writtenScore").value;if(!response){toast("Write your answer before continuing.");return}if(score===""){toast("Reveal the mark scheme and enter your self-awarded mark first.");return}answers[currentIndex]=response;writtenScores[currentIndex]=Math.min(q.marks,Math.max(0,Number(score)));}else if(answers[currentIndex]===undefined){toast("Choose an answer first.");return}if(currentIndex<currentDrill.questions.length-1){currentIndex++;renderAttempt()}else finishDrill()});
+$("#nextQuestion").addEventListener("click",()=>{if(currentIndex<currentDrill.questions.length-1){currentIndex++;renderAttempt()}else finishDrill()});
 $("#bookmarkQuestion").addEventListener("click",()=>{const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);saveState();renderAttempt();toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
 $("#finishDrill").addEventListener("click",finishDrill);
 function finishDrill(){
