@@ -708,3 +708,9 @@ body{font-size:18px;line-height:1.7}
  font-size:0;
  background:transparent;
 }
+
+@media(max-width:600px){
+ .exam-diagram-wrap{padding:10px}
+ .exam-diagram-step{min-width:128px;max-width:185px;padding:11px 12px}
+ .exam-symbol-item{min-width:105px}
+}
