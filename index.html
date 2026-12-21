@@ -87,19 +87,12 @@
           <div class="builder-title between"><div class="title-inline"><span class="builder-icon">⌕</span><div><h2>Select topics</h2><p>Select one or more syllabus topics or individual subtopics.</p></div></div><button class="small-outline" id="toggleAllTopics">Select all</button></div>
           <div id="drillTopicList" class="drill-topic-list"></div>
         </section>
-        <section class="builder-panel" id="standardDifficultyPanel">
-          <div class="builder-title"><span class="builder-icon">▽</span><div><h2>Difficulty</h2><p>Choose the difficulty mix for your drill.</p></div></div>
-          <div class="difficulty-row">
-            <label class="check-choice"><input type="checkbox" value="Easy" checked><span class="check-box">✓</span> Easy</label>
-            <label class="check-choice"><input type="checkbox" value="Medium" checked><span class="check-box">✓</span> Medium</label>
-            <label class="check-choice"><input type="checkbox" value="Hard" checked><span class="check-box">✓</span> Hard</label>
-          </div>
-        </section>
+
 
       </div>
       <aside class="drill-summary">
         <h2>Drill summary</h2>
-        <dl><div id="summaryModeRow"><dt>Mode</dt><dd id="summaryMode">Practice</dd></div><div><dt>Topics</dt><dd id="summaryTopics">0 selected</dd></div><div id="summaryDifficultyRow"><dt>Difficulty</dt><dd id="summaryDifficulty">3 selected</dd></div></dl>
+        <dl><div id="summaryModeRow"><dt>Mode</dt><dd id="summaryMode">Practice</dd></div><div><dt>Topics</dt><dd id="summaryTopics">0 selected</dd></div></dl>
         <div id="standardDrillFields"><label class="field-label" for="questionCount">Number of questions</label><input id="questionCount" class="number-input" type="number" min="1" max="30" value="10">
         <label class="field-label" for="drillName">Drill name</label><input id="drillName" class="text-input" type="text" placeholder="e.g. Binary & data practice"></div>
         <p class="match-count" id="matchCount">Choose topics to see your drill setup.</p>
@@ -112,7 +105,7 @@
   <!-- ACTIVE DRILL -->
   <section class="page wrap inner-page" id="page-attempt">
     <div class="attempt-head"><div><div class="eyebrow" id="attemptKicker">PRACTICE DRILL</div><h1 id="attemptTitle">Your drill</h1><p id="attemptProgress">Question 1 of 1</p></div><button class="btn btn-outline" id="finishDrill">Finish drill</button></div>
-    <div class="attempt-layout" id="olevelAttemptView"><div class="attempt-card"><div class="attempt-meta"><span id="attemptTopic">TOPIC</span><span id="attemptDifficulty" class="difficulty">MEDIUM</span></div><h2 id="attemptQuestion">Question text</h2><div id="attemptAnswers" class="attempt-answers"></div><div class="attempt-controls"><button class="btn btn-outline" id="bookmarkQuestion">☆ Save question</button><button class="btn btn-primary" id="nextQuestion">Next question →</button></div></div><aside class="question-nav-card"><h3>Questions</h3><div id="questionNav" class="question-nav"></div><p class="muted-note">Select a number to move between questions.</p></aside></div>
+    <div class="attempt-layout" id="olevelAttemptView"><div class="attempt-card"><div class="attempt-meta"><span id="attemptTopic">TOPIC</span></div><h2 id="attemptQuestion">Question text</h2><div id="attemptAnswers" class="attempt-answers"></div><div class="attempt-controls"><button class="btn btn-outline" id="bookmarkQuestion">☆ Save question</button><button class="btn btn-primary" id="nextQuestion">Next question →</button></div></div><aside class="question-nav-card"><h3>Questions</h3><div id="questionNav" class="question-nav"></div><p class="muted-note">Select a number to move between questions.</p></aside></div>
   </section>
 
   <!-- ANALYTICS -->
