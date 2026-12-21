@@ -189,10 +189,37 @@ function emphasizeExamLine(line){
   '<strong class="exam-section-label">$1:</strong>');
  return safe;
 }
+function examTableCells(line){
+ return line.trim().replace(/^\\|/,"").replace(/\\|$/,"").split("|").map(cell=>cell.trim());
+}
+function isExamTableRow(line){
+ const trimmed=line.trim();
+ return trimmed.startsWith("|")&&trimmed.endsWith("|")&&trimmed.split("|").length>=3;
+}
+function formatExamTable(lines){
+ const rows=lines.map(examTableCells);
+ const isDivider=rows.length>1&&rows[1].every(cell=>/^:?-{3,}:?$/.test(cell));
+ const headers=rows[0];
+ const body=isDivider?rows.slice(2):rows.slice(1);
+ const headHtml=headers.map(cell=>'<th scope="col">'+(cell?escapeHtml(cell):'&nbsp;')+'</th>').join("");
+ const bodyHtml=body.map(row=>{
+  const cells=headers.map((_,i)=>'<td>'+(row[i]?escapeHtml(row[i]):'&nbsp;')+'</td>').join("");
+  return '<tr>'+cells+'</tr>';
+ }).join("");
+ return '<div class="exam-table-wrap" role="region" aria-label="Question table" tabindex="0"><table class="exam-table"><thead><tr>'+headHtml+'</tr></thead><tbody>'+bodyHtml+'</tbody></table></div>';
+}
 function formatQuestionHtml(value){
- return splitExamBlocks(value).map(line=>
-  '<p class="exam-paragraph">'+emphasizeExamLine(line)+'</p>'
- ).join("");
+ const blocks=splitExamBlocks(value),html=[];
+ for(let i=0;i<blocks.length;i++){
+  if(isExamTableRow(blocks[i])){
+   const tableRows=[];
+   while(i<blocks.length&&isExamTableRow(blocks[i]))tableRows.push(blocks[i++]);
+   i--;
+   if(tableRows.length>1){html.push(formatExamTable(tableRows));continue;}
+  }
+  html.push('<p class="exam-paragraph">'+emphasizeExamLine(blocks[i])+'</p>');
+ }
+ return html.join("");
 }
 function formatMarkSchemeHtml(value){
  return splitExamBlocks(value||"Mark scheme not available for this question yet.")
