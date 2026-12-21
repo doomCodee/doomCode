@@ -343,3 +343,83 @@ body{font-size:18px;line-height:1.7}
   scroll-behavior:auto!important;
  }
 }
+
+
+/* Cambridge exam-sheet treatment: question and mark-scheme content only */
+#attemptQuestion,
+.saved-question-text,
+.question-body{
+ background:#fff;
+ color:#111827;
+ border:1px solid #e5e7eb;
+ border-radius:12px;
+ padding:26px;
+ box-shadow:0 8px 24px rgba(0,0,0,.12);
+ font-family:"DM Sans",Arial,sans-serif;
+ line-height:1.65;
+ max-width:75ch;
+ overflow-wrap:anywhere;
+}
+#attemptQuestion{
+ display:block;
+ width:100%;
+ font-size:1.12rem;
+ font-weight:500;
+ margin:22px 0 28px;
+}
+.saved-question-text{
+ display:block;
+ width:100%;
+ font-size:1rem;
+ margin:0;
+}
+.question-body{padding:24px;margin:20px 0}
+.question-body p{color:#111827;max-width:75ch;line-height:1.65}
+.exam-content .exam-paragraph,
+#attemptQuestion .exam-paragraph,
+.saved-question-text .exam-paragraph{
+ color:#111827;
+ font:500 1em/1.65 "DM Sans",Arial,sans-serif;
+ max-width:75ch;
+ margin:0 0 14px;
+ white-space:normal;
+}
+.exam-content .exam-paragraph:last-child,
+#attemptQuestion .exam-paragraph:last-child,
+.saved-question-text .exam-paragraph:last-child{margin-bottom:0}
+.exam-marks{font-weight:800;white-space:nowrap;margin-left:5px}
+.exam-part-label{font-weight:800;margin-right:5px}
+.exam-bullet{font-weight:800;margin-right:5px}
+.markscheme-panel,
+.markscheme-panel.readable-markscheme{
+ background:#fff;
+ color:#111827;
+ border:1px solid #e5e7eb;
+ border-radius:12px;
+ padding:26px;
+ margin-top:14px;
+ box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.markscheme-heading{
+ color:#1f513c;
+ border-bottom:1px solid #e5e7eb;
+}
+.markscheme-content,
+.markscheme-content.exam-content{
+ display:block;
+ color:#111827;
+ background:transparent;
+ font:500 1rem/1.65 "DM Sans",Arial,sans-serif;
+ max-width:75ch;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ margin:0;
+}
+@media(max-width:760px){
+ #attemptQuestion,.saved-question-text,.question-body{padding:20px}
+ .markscheme-panel,.markscheme-panel.readable-markscheme{padding:20px}
+}
+@media(max-width:480px){
+ #attemptQuestion,.saved-question-text,.question-body{padding:17px}
+ .markscheme-panel,.markscheme-panel.readable-markscheme{padding:17px}
+}
