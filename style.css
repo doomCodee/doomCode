@@ -443,3 +443,67 @@ body{font-size:18px;line-height:1.7}
 .saved-question-text .exam-paragraph:last-child,
 .markscheme-content .exam-paragraph:last-child{margin-bottom:0}
 .exam-part-label,.exam-marks,.exam-section-label{font-weight:700}
+
+/* Single custom controls for Difficulty and Drill mode */
+.difficulty-row .check-choice{
+ position:relative;
+}
+.difficulty-row .check-choice input,
+.choice-card input[type="radio"]{
+ position:absolute;
+ width:1px;
+ height:1px;
+ padding:0;
+ margin:-1px;
+ overflow:hidden;
+ clip:rect(0,0,0,0);
+ white-space:nowrap;
+ border:0;
+ opacity:0;
+ appearance:none;
+ -webkit-appearance:none;
+}
+.difficulty-row .check-choice .check-box{
+ width:21px;
+ height:21px;
+ flex:none;
+ display:grid;
+ place-items:center;
+ border:1px solid #a8c4ae;
+ border-radius:4px;
+ background:#e8f1e9;
+ color:transparent;
+ font-size:14px;
+ line-height:1;
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.difficulty-row .check-choice input:checked + .check-box{
+ background:var(--orange);
+ border-color:var(--orange);
+ color:#fff;
+}
+.difficulty-row .check-choice input:focus-visible + .check-box{
+ outline:3px solid #ffb27f;
+ outline-offset:3px;
+}
+.choice-card .fake-check{
+ position:relative;
+ width:21px;
+ height:21px;
+ flex:none;
+ border:1px solid #a8c4ae;
+ border-radius:5px;
+ background:#e8f1e9;
+ color:transparent;
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.choice-card.selected .fake-check,
+.choice-card input[type="radio"]:checked + .fake-check{
+ background:var(--orange);
+ border-color:var(--orange);
+ color:#fff;
+}
+.choice-card input[type="radio"]:focus-visible + .fake-check{
+ outline:3px solid #ffb27f;
+ outline-offset:3px;
+}
