@@ -19,6 +19,7 @@ let state = loadState();
 let currentDrill = null;
 let currentIndex = 0;
 let answers = {};
+let earnedMarks = {};
 
 function loadState(){try{return JSON.parse(localStorage.getItem(storeKey))||{attempts:[],saved:[],drills:[]}}catch{return {attempts:[],saved:[],drills:[]}}}
 function saveState(){localStorage.setItem(storeKey,JSON.stringify(state))}
@@ -51,8 +52,31 @@ $("#toggleAllTopics").addEventListener("click",()=>{const all=$$(".topic-select"
 function selectTopic(id){$$(".topic-select").forEach(x=>x.checked=Number(x.value)===id);updateSummary();$("#page-create").scrollIntoView({behavior:"smooth"})}
 updateSummary();
 
-function startDrill(savedConfig){const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};let pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));if(!pool.length){toast("No questions match those settings yet.");return}const qs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(config.count,30));if(qs.length<config.count)toast(`Only ${qs.length} unique questions match this selection.`);currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};currentIndex=0;answers={};$("#attemptTitle").textContent=currentDrill.name;$("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";showPage("attempt");renderAttempt()}
+function startDrill(savedConfig){
+ const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};
+ const pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));
+ if(!pool.length){toast("No questions match those settings yet.");return}
+ const qs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(config.count,30));
+ if(qs.length<config.count)toast("Only "+qs.length+" unique questions match this selection.");
+ currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};
+ currentIndex=0;answers={};earnedMarks={};
+ $("#attemptTitle").textContent=currentDrill.name;
+ $("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";
+ showPage("attempt");renderAttempt();
+}
 $("#startDrill").addEventListener("click",()=>startDrill());
+function saveCurrentMark(){
+ const field=$("#earnedMarks");
+ if(!field||!currentDrill)return true;
+ const q=currentDrill.questions[currentIndex],total=Math.max(0,Number(q.marks)||0),raw=field.value.trim(),feedback=$("#markEntryFeedback");
+ if(raw===""){delete earnedMarks[currentIndex];field.removeAttribute("aria-invalid");feedback.classList.remove("mark-entry-error");feedback.textContent="No mark entered for this question.";return true;}
+ const value=Number(raw);
+ if(!Number.isInteger(value)){field.setAttribute("aria-invalid","true");feedback.textContent="Enter a whole number of marks.";feedback.classList.add("mark-entry-error");field.focus();return false;}
+ if(value<0||value>total){field.setAttribute("aria-invalid","true");feedback.textContent="Your mark must be between 0 and "+total+".";feedback.classList.add("mark-entry-error");field.focus();return false;}
+ earnedMarks[currentIndex]=value;field.removeAttribute("aria-invalid");feedback.classList.remove("mark-entry-error");feedback.textContent="Saved mark: "+value+" / "+total;
+ const nav=$("[data-goto=\""+currentIndex+"\"]");if(nav)nav.classList.add("marked");
+ return true;
+}
 function formatQuestionText(value){
  return String(value||"")
   .replace(/\r\n?/g,"\n")
@@ -80,51 +104,55 @@ function formatMarkScheme(value){
 
 function renderAttempt(){
  const q=currentDrill.questions[currentIndex],topic=topics.find(t=>t.id===q.topic);
- const alreadyRevealed=answers[currentIndex]===true;
+ const alreadyRevealed=answers[currentIndex]===true,total=Math.max(0,Number(q.marks)||0);
+ const hasMark=Object.prototype.hasOwnProperty.call(earnedMarks,currentIndex),savedMark=hasMark?earnedMarks[currentIndex]:"";
  $("#attemptProgress").textContent=`Question ${currentIndex+1} of ${currentDrill.questions.length}`;
  $("#attemptTopic").textContent=(topic?topic.name:"Computer Science").toUpperCase()+" · "+(q.sub||"TOPICAL QUESTION").toUpperCase();
  $("#attemptDifficulty").textContent=(q.difficulty||"PAPER").toUpperCase();
  $("#attemptQuestion").textContent=formatQuestionText(q.text);
  const sourceLinks=`<div class="source-links"><span>${escapeHtml(q.paper||q.sourceName||"Cambridge past paper")}</span>${q.sourceQuestion?`<a href="${escapeHtml(q.sourceQuestion)}" target="_blank" rel="noopener">Question paper ↗</a>`:""}${q.sourceMarkScheme?`<a href="${escapeHtml(q.sourceMarkScheme)}" target="_blank" rel="noopener">Source mark scheme ↗</a>`:""}</div>`;
  $("#attemptAnswers").innerHTML=`<div class="question-mark-area">
-   <div class="question-mark-meta">${q.marks??"—"} marks</div>
-   <button class="btn btn-outline reveal-mark-scheme" type="button" id="revealMarkScheme" aria-expanded="${alreadyRevealed}">${alreadyRevealed?"Hide mark scheme":"Reveal mark scheme"} <span>${alreadyRevealed?"−":"＋"}</span></button>
-   <section class="markscheme-panel readable-markscheme" id="markSchemePanel" ${alreadyRevealed?"":"hidden"} aria-label="Mark scheme">
-     <div class="markscheme-heading">MARK SCHEME</div>
-     <pre class="markscheme-content">${escapeHtml(formatMarkScheme(q.markScheme))}</pre>
+   <div class="question-mark-meta">${total} marks available</div>
+   <section class="self-marking-panel" aria-label="Mark your answer">
+    <label class="self-marking-label" for="earnedMarks">Mark your answer</label>
+    <div class="self-marking-controls"><input id="earnedMarks" class="earned-marks-input" type="number" inputmode="numeric" min="0" max="${total}" step="1" value="${savedMark}" placeholder="0" aria-describedby="markEntryFeedback"><span class="earned-marks-total">/ ${total}</span><button class="btn btn-primary save-earned-mark" type="button" id="saveEarnedMark">Save mark</button></div>
+    <p class="mark-entry-feedback" id="markEntryFeedback" role="status">${hasMark?`Saved mark: ${savedMark} / ${total}`:`Enter a whole number from 0 to ${total}. Leave blank to skip marking.`}</p>
    </section>
+   <button class="btn btn-outline reveal-mark-scheme" type="button" id="revealMarkScheme" aria-expanded="${alreadyRevealed}">${alreadyRevealed?"Hide mark scheme":"Reveal mark scheme"} <span>${alreadyRevealed?"−":"＋"}</span></button>
+   <section class="markscheme-panel readable-markscheme" id="markSchemePanel" ${alreadyRevealed?"":"hidden"} aria-label="Mark scheme"><div class="markscheme-heading">MARK SCHEME</div><pre class="markscheme-content">${escapeHtml(formatMarkScheme(q.markScheme))}</pre></section>
    ${sourceLinks}
  </div>`;
- $("#revealMarkScheme").addEventListener("click",()=>{
-   const panel=$("#markSchemePanel");panel.hidden=!panel.hidden;
-   answers[currentIndex]=!panel.hidden;
-   const isOpen=!panel.hidden;
-   $("#revealMarkScheme").setAttribute("aria-expanded",String(isOpen));
-   $("#revealMarkScheme").innerHTML=isOpen?"Hide mark scheme <span>−</span>":"Reveal mark scheme <span>＋</span>";
-   const navButton=$(`[data-goto="${currentIndex}"]`);
-   if(navButton)navButton.classList.toggle("answered",isOpen);
- });
- $("#questionNav").innerHTML=currentDrill.questions.map((item,i)=>`<button class="${i===currentIndex?"current":""} ${answers[i]?"answered":""}" data-goto="${i}">${i+1}</button>`).join("");
- $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{currentIndex=Number(b.dataset.goto);renderAttempt()}));
+ $("#earnedMarks").addEventListener("input",()=>{$("#earnedMarks").removeAttribute("aria-invalid");$("#markEntryFeedback").classList.remove("mark-entry-error");$("#markEntryFeedback").textContent="Enter a whole number from 0 to "+total+".";});
+ $("#saveEarnedMark").addEventListener("click",()=>{if(saveCurrentMark())toast(Object.prototype.hasOwnProperty.call(earnedMarks,currentIndex)?"Mark saved":"Mark cleared");});
+ $("#revealMarkScheme").addEventListener("click",()=>{const panel=$("#markSchemePanel");panel.hidden=!panel.hidden;answers[currentIndex]=!panel.hidden;const isOpen=!panel.hidden;$("#revealMarkScheme").setAttribute("aria-expanded",String(isOpen));$("#revealMarkScheme").innerHTML=isOpen?"Hide mark scheme <span>−</span>":"Reveal mark scheme <span>＋</span>";const nav=$("[data-goto=\""+currentIndex+"\"]");if(nav)nav.classList.toggle("answered",isOpen);});
+ $("#questionNav").innerHTML=currentDrill.questions.map((item,i)=>`<button class="${i===currentIndex?"current":""} ${answers[i]?"answered":""} ${Object.prototype.hasOwnProperty.call(earnedMarks,i)?"marked":""}" data-goto="${i}">${i+1}</button>`).join("");
+ $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{if(!saveCurrentMark())return;currentIndex=Number(b.dataset.goto);renderAttempt();}));
  $("#nextQuestion").textContent=currentIndex===currentDrill.questions.length-1?"Finish drill →":"Next question →";
  const saved=state.saved.includes(q.id);$("#bookmarkQuestion").textContent=saved?"★ Saved":"☆ Save question";
 }
-$("#bookmarkQuestion").addEventListener("click",()=>{const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);saveState();renderAttempt();toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
+$("#bookmarkQuestion").addEventListener("click",()=>{if(!saveCurrentMark())return;const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);saveState();renderAttempt();toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
+$("#nextQuestion").addEventListener("click",()=>{if(currentIndex===currentDrill.questions.length-1){finishDrill();return;}if(!saveCurrentMark())return;currentIndex++;renderAttempt();});
 $("#finishDrill").addEventListener("click",finishDrill);
 function finishDrill(){
- if(!currentDrill)return;
+ if(!currentDrill||!saveCurrentMark())return;
  const total=currentDrill.questions.length,revealed=currentDrill.questions.filter((q,i)=>answers[i]===true).length;
- const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,revealed,date:new Date().toISOString(),answers:currentDrill.questions.map((q,i)=>({id:q.id,revealed:answers[i]===true}))};
+ const answerRecords=currentDrill.questions.map((q,i)=>({id:q.id,revealed:answers[i]===true,awarded:Object.prototype.hasOwnProperty.call(earnedMarks,i)?earnedMarks[i]:null,maxMarks:Math.max(0,Number(q.marks)||0)}));
+ const marked=answerRecords.filter(a=>a.awarded!==null),marksAwarded=marked.reduce((n,a)=>n+a.awarded,0),maxMarks=marked.reduce((n,a)=>n+a.maxMarks,0);
+ const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,revealed,marked:marked.length,marksAwarded,maxMarks,date:new Date().toISOString(),answers:answerRecords};
  state.attempts.unshift(record);
  state.drills.unshift({name:currentDrill.name,topics:currentDrill.topics,difficulties:currentDrill.difficulties,mode:currentDrill.mode,count:currentDrill.count});
- saveState();currentDrill=null;toast(`Drill complete: ${revealed}/${total} mark schemes revealed`);showPage("analytics");
+ saveState();currentDrill=null;earnedMarks={};
+ toast(marked.length?"Drill complete: "+marksAwarded+" / "+maxMarks+" marks recorded":"Drill complete: "+revealed+" / "+total+" mark schemes revealed");showPage("analytics");
 }
 function renderAnalytics(){
  const attempted=state.attempts.reduce((n,a)=>n+a.total,0),revealed=state.attempts.reduce((n,a)=>n+(a.revealed||0),0);
- $("#analyticsStats").innerHTML=[["Questions reviewed",attempted],["Mark schemes revealed",revealed],["Completed drills",state.attempts.length]].map(x=>`<div class="analytics-stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
+ const marked=state.attempts.flatMap(a=>a.answers||[]).filter(a=>Number.isFinite(a.awarded)&&Number.isFinite(a.maxMarks));
+ const marksAwarded=marked.reduce((n,a)=>n+a.awarded,0),maxMarks=marked.reduce((n,a)=>n+a.maxMarks,0);
+ const markDisplay=marked.length?marksAwarded+" / "+maxMarks:"—";
+ $("#analyticsStats").innerHTML=[["Questions reviewed",attempted],["Mark schemes revealed",revealed],["Completed drills",state.attempts.length],["Marks awarded",markDisplay]].map(x=>`<div class="analytics-stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
  $("#analyticsTopics").innerHTML=topics.map(t=>{
    const qs=allQuestions.filter(q=>q.topic===t.id);let tries=0,opens=0;
-   state.attempts.forEach(a=>(a.answers||[]).forEach(ans=>{if(qs.some(q=>q.id===ans.id)){tries++;if(ans.revealed)opens++}}));
+   state.attempts.forEach(a=>(a.answers||[]).forEach(ans=>{if(qs.some(q=>q.id===ans.id)){tries++;if(ans.revealed)opens++;}}));
    const pct=tries?Math.round(opens/tries*100):0;
    return `<div class="analytics-topic"><span>${t.name}</span><div class="bar-track"><span style="width:${pct}%"></span></div><b>${tries?pct+"%":"—"}</b></div>`;
  }).join("");
