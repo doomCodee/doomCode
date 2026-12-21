@@ -11,6 +11,115 @@ const topics = [
  {id:10,name:"Boolean logic",sub:["Logic gates and symbols","Logic expressions","Truth tables and logic circuits"],desc:"Logic gates, truth tables, expressions and circuits."}
 ];
 
+const alevelTopicsByPaper = {
+  "1": [
+    {
+      "id": 1,
+      "name": "Information representation",
+      "slug": "information-representation"
+    },
+    {
+      "id": 2,
+      "name": "Communication and networks",
+      "slug": "networks"
+    },
+    {
+      "id": 3,
+      "name": "Hardware and logic gates",
+      "slug": "hardware"
+    },
+    {
+      "id": 4,
+      "name": "Processor fundamentals and assembly language",
+      "slug": "processor-fundamentals"
+    },
+    {
+      "id": 5,
+      "name": "System software",
+      "slug": "system-software"
+    },
+    {
+      "id": 6,
+      "name": "Security, privacy and data integrity",
+      "slug": "security-integrity"
+    },
+    {
+      "id": 7,
+      "name": "Ethics and ownership",
+      "slug": "ethics-ownership"
+    },
+    {
+      "id": 8,
+      "name": "Databases and SQL",
+      "slug": "databases"
+    }
+  ],
+  "2": [
+    {
+      "id": 9,
+      "name": "Algorithm design and problem-solving",
+      "slug": "algorithm-design"
+    },
+    {
+      "id": 10,
+      "name": "Data types, records, arrays and ADTs",
+      "slug": "data-types-structures"
+    },
+    {
+      "id": 11,
+      "name": "Programming",
+      "slug": "programming"
+    },
+    {
+      "id": 12,
+      "name": "Software development and testing",
+      "slug": "software-development"
+    }
+  ],
+  "3": [
+    {
+      "id": 13,
+      "name": "Data representation: user-defined types, files and floating point",
+      "slug": "data-representation-a2"
+    },
+    {
+      "id": 14,
+      "name": "Communication and internet technologies",
+      "slug": "protocols-switching"
+    },
+    {
+      "id": 15,
+      "name": "Hardware, Boolean algebra and virtual machines",
+      "slug": "hardware-virtual-machines"
+    },
+    {
+      "id": 16,
+      "name": "Operating systems and translation software",
+      "slug": "os-translation"
+    },
+    {
+      "id": 17,
+      "name": "Security and encryption",
+      "slug": "security-encryption"
+    },
+    {
+      "id": 18,
+      "name": "Artificial intelligence",
+      "slug": "artificial-intelligence"
+    },
+    {
+      "id": 19,
+      "name": "Computational thinking: searching, sorting, ADTs and recursion",
+      "slug": "computational-thinking"
+    },
+    {
+      "id": 20,
+      "name": "Further programming: paradigms, OOP, files and exceptions",
+      "slug": "further-programming"
+    }
+  ]
+};
+
 const allQuestions = (window.topicalQuestions || []).filter(q => q && q.type === "written" && !q.isMCQ);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -24,7 +133,7 @@ let earnedMarks = {};
 function loadState(){try{return JSON.parse(localStorage.getItem(storeKey))||{attempts:[],saved:[],drills:[]}}catch{return {attempts:[],saved:[],drills:[]}}}
 function saveState(){localStorage.setItem(storeKey,JSON.stringify(state))}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
-function pageName(id){return ({home:"Home",analytics:"Analytics",skills:"Skill Practice",create:"Create Drill",drills:"My Drills",review:"Review Questions",alevel:"AS & A Level",attempt:"Your Drill"})[id]||"Home"}
+function pageName(id){return ({home:"Home",analytics:"Analytics",skills:"Skill Practice",create:"Create Drill",drills:"My Drills",review:"Review Questions",attempt:"Your Drill"})[id]||"Home"}
 function showPage(id){$$(".page").forEach(p=>p.classList.remove("active-page"));const page=$("#page-"+id);if(page)page.classList.add("active-page");$$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("#mainNav").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});if(id==="analytics")renderAnalytics();if(id==="drills")renderDrills();if(id==="review")renderReview()}
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-page]");if(nav){e.preventDefault();showPage(nav.dataset.page)}const bank=e.target.closest("[data-scroll-bank]");if(bank){e.preventDefault();showPage("home");setTimeout(()=>$("#question-bank").scrollIntoView({behavior:"smooth"}),50)}});
 $("#mobileNavToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
@@ -44,15 +153,60 @@ function renderDrillTopics(){ $("#drillTopicList").innerHTML=topics.map(t=>`<lab
 renderDrillTopics();
 function selectedTopics(){return $$(".topic-select:checked").map(x=>Number(x.value))}
 function selectedDifficulties(){return $$(".difficulty-row input:checked").map(x=>x.value)}
-function updateSummary(){const selected=selectedTopics(),diff=selectedDifficulties();$("#summaryTopics").textContent=selected.length+" selected";$("#summaryDifficulty").textContent=diff.length+" selected";$("#summaryMode").textContent=$('input[name="mode"]:checked').value==="timed"?"Timed":"Practice";const count=Math.min(30,Math.max(1,Number($("#questionCount").value)||1));$("#questionCount").value=count;const available=allQuestions.filter(q=>selected.includes(q.topic)&&diff.includes(q.difficulty));$("#matchCount").textContent=selected.length?`${available.length} questions currently available for this selection`:"Choose at least one topic to configure your drill.";$("#startDrill").disabled=!selected.length||!diff.length||!available.length}
+function updateSummary(){
+ const qualification=$('input[name="qualification"]:checked')?.value||"olevel";
+ const isAlevel=qualification==="alevel";
+ ["#standardModePanel","#standardTopicsPanel","#standardDifficultyPanel","#standardDrillFields"].forEach(id=>{const el=$(id);if(el)el.hidden=isAlevel;});
+ $("#alevelDrillOptions").hidden=!isAlevel;
+ $("#summaryQualification").textContent=isAlevel?"AS & A Level · 9618":"O Level / IGCSE";
+ $("#summaryModeRow").hidden=isAlevel;
+ $("#summaryDifficultyRow").hidden=isAlevel;
+ $("#toggleAllTopics").disabled=isAlevel;
+ if(isAlevel){
+  const paper=$("#alevelPaper").value,items=alevelTopicsByPaper[paper]||[];
+  const selected=items.find(t=>t.slug===$("#alevelTopic").value)||items[0];
+  $("#summaryTopics").textContent=selected?selected.name:"Choose a topic";
+  $("#matchCount").textContent=selected?"Ready to load real Dynamic Papers questions for Paper "+paper+".":"Choose a paper and topic.";
+  $("#startDrill").disabled=!selected;
+  $("#startDrill").textContent="Load questions inside DoomCode →";
+  return;
+ }
+ const selected=selectedTopics(),diff=selectedDifficulties();
+ $("#summaryTopics").textContent=selected.length+" selected";
+ $("#summaryDifficulty").textContent=diff.length+" selected";
+ $("#summaryMode").textContent=$('input[name="mode"]:checked').value==="timed"?"Timed":"Practice";
+ const count=Math.min(30,Math.max(1,Number($("#questionCount").value)||1));
+ $("#questionCount").value=count;
+ const available=allQuestions.filter(q=>selected.includes(q.topic)&&diff.includes(q.difficulty));
+ $("#matchCount").textContent=selected.length?available.length+" questions currently available for this selection":"Choose at least one topic to configure your drill.";
+ $("#startDrill").disabled=!selected.length||!diff.length||!available.length;
+ $("#startDrill").textContent="Start drill →";
+}
+function populateAlevelTopics(){
+ const paper=$("#alevelPaper").value,items=alevelTopicsByPaper[paper]||[];
+ $("#alevelTopic").innerHTML=items.map(t=>'<option value="'+t.slug+'">'+t.id+'. '+t.name+'</option>').join("");
+ updateSummary();
+}
 $$('input[name="mode"]').forEach(x=>x.addEventListener("change",()=>{ $$('.choice-card').forEach(c=>{const i=c.querySelector("input");if(i?.name==="mode")c.classList.toggle("selected",i.checked)});updateSummary()}));
-$$(".difficulty-row input").forEach(x=>x.addEventListener("change",updateSummary));
+$(".difficulty-row input").forEach(x=>x.addEventListener("change",updateSummary));
+$('input[name="qualification"]').forEach(x=>x.addEventListener("change",()=>{
+ $('.qualification-choice-row .choice-card').forEach(card=>{
+  const input=card.querySelector('input[name="qualification"]');
+  card.classList.toggle("selected",!!input&&input.checked);
+ });
+ updateSummary();
+}));
+$("#alevelPaper").addEventListener("change",populateAlevelTopics);
+$("#alevelTopic").addEventListener("change",updateSummary);
+populateAlevelTopics();
 $("#questionCount").addEventListener("change",updateSummary);
 $("#toggleAllTopics").addEventListener("click",()=>{const all=$$(".topic-select"),select=all.some(x=>!x.checked);all.forEach(x=>x.checked=select);$("#toggleAllTopics").textContent=select?"Deselect all":"Select all";updateSummary()});
 function selectTopic(id){$$(".topic-select").forEach(x=>x.checked=Number(x.value)===id);updateSummary();$("#page-create").scrollIntoView({behavior:"smooth"})}
 updateSummary();
 
 function startDrill(savedConfig){
+ const qualification=$('input[name="qualification"]:checked')?.value||"olevel";
+ if(qualification==="alevel"){startAlevelQuestions();return;}
  const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};
  const pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));
  if(!pool.length){toast("No questions match those settings yet.");return}
@@ -60,11 +214,43 @@ function startDrill(savedConfig){
  if(qs.length<config.count)toast("Only "+qs.length+" unique questions match this selection.");
  currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};
  currentIndex=0;answers={};earnedMarks={};
+ $("#alevelAttemptView").hidden=true;
+ $("#olevelAttemptView").hidden=false;
+ $("#finishDrill").style.display="";
+ $("#attemptDifficulty").style.display="";
  $("#attemptTitle").textContent=currentDrill.name;
  $("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";
  showPage("attempt");renderAttempt();
 }
+function startAlevelQuestions(){
+ const paper=$("#alevelPaper").value;
+ const topic=(alevelTopicsByPaper[paper]||[]).find(t=>t.slug===$("#alevelTopic").value);
+ if(!topic){toast("Choose a valid AS/A Level topic.");return;}
+ const base="https://dynamicpapers.com/topical-questions/a-level-computer-science-9618/";
+ const url=base+topic.slug+"/?paper="+paper;
+ currentDrill=null;
+ $("#attemptTitle").textContent="AS & A Level · Paper "+paper;
+ $("#attemptKicker").textContent="CAMBRIDGE 9618 · "+(paper==="3"?"A2 LEVEL":"AS LEVEL");
+ $("#attemptProgress").textContent=topic.id+". "+topic.name+" · Dynamic Papers questions";
+ $("#attemptTopic").textContent=topic.name.toUpperCase();
+ $("#attemptDifficulty").style.display="none";
+ $("#finishDrill").style.display="none";
+ $("#olevelAttemptView").hidden=true;
+ $("#alevelAttemptView").hidden=false;
+ $("#alevelQuestionFrame").src=url;
+ $("#alevelSourceFallback").href=url;
+ $("#alevelAttemptDescription").textContent="Paper "+paper+" · "+topic.name+" · Real 9618 topical questions and mark schemes";
+ showPage("attempt");
+}
 $("#startDrill").addEventListener("click",()=>startDrill());
+$("#exitAlevelView").addEventListener("click",()=>{
+ $("#alevelQuestionFrame").removeAttribute("src");
+ $("#alevelAttemptView").hidden=true;
+ $("#olevelAttemptView").hidden=false;
+ $("#finishDrill").style.display="";
+ $("#attemptDifficulty").style.display="";
+ showPage("create");
+});
 function saveCurrentMark(){
  const field=$("#earnedMarks");
  if(!field||!currentDrill)return true;
