@@ -43,21 +43,18 @@ if(previewReveal)previewReveal.addEventListener("click",()=>{
 function renderDrillTopics(){ $("#drillTopicList").innerHTML=topics.map(t=>`<label class="topic-check-card"><input type="checkbox" class="topic-select" value="${t.id}"><span><strong>${t.id}. ${t.name}</strong><small>${t.sub.join(" · ")}</small></span></label>`).join("");$$(".topic-select").forEach(x=>x.addEventListener("change",updateSummary))}
 renderDrillTopics();
 function selectedTopics(){return $$(".topic-select:checked").map(x=>Number(x.value))}
-function selectedDifficulties(){return $$(".difficulty-row input:checked").map(x=>x.value)}
 function updateSummary(){
-  const selected=selectedTopics(),diff=selectedDifficulties();
+  const selected=selectedTopics();
   $("#summaryTopics").textContent=selected.length+" selected";
-  $("#summaryDifficulty").textContent=diff.length+" selected";
   $("#summaryMode").textContent=$('input[name="mode"]:checked').value==="timed"?"Timed":"Practice";
   const count=Math.min(30,Math.max(1,Number($("#questionCount").value)||1));
   $("#questionCount").value=count;
-  const available=allQuestions.filter(q=>selected.includes(q.topic)&&diff.includes(q.difficulty));
+  const available=allQuestions.filter(q=>selected.includes(q.topic));
   $("#matchCount").textContent=selected.length?available.length+" questions currently available for this selection":"Choose at least one topic to configure your drill.";
-  $("#startDrill").disabled=!selected.length||!diff.length||!available.length;
+  $("#startDrill").disabled=!selected.length||!available.length;
   $("#startDrill").textContent="Start drill →";
 }
 $$('input[name="mode"]').forEach(x=>x.addEventListener("change",()=>{ $$('.choice-card').forEach(c=>{const i=c.querySelector("input");if(i?.name==="mode")c.classList.toggle("selected",i.checked)});updateSummary()}));
-$$(".difficulty-row input").forEach(x=>x.addEventListener("change",updateSummary));
 
 $("#questionCount").addEventListener("change",updateSummary);
 $("#toggleAllTopics").addEventListener("click",()=>{const all=$$(".topic-select"),select=all.some(x=>!x.checked);all.forEach(x=>x.checked=select);$("#toggleAllTopics").textContent=select?"Deselect all":"Select all";updateSummary()});
@@ -65,8 +62,8 @@ function selectTopic(id){$$(".topic-select").forEach(x=>x.checked=Number(x.value
 updateSummary();
 
 function startDrill(savedConfig){
- const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};
- const pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));
+ const config=savedConfig||{topics:selectedTopics(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};
+ const pool=allQuestions.filter(q=>config.topics.includes(q.topic));
  if(!pool.length){toast("No questions match those settings yet.");return}
  const qs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(config.count,30));
  if(qs.length<config.count)toast("Only "+qs.length+" unique questions match this selection.");
@@ -75,8 +72,7 @@ function startDrill(savedConfig){
 
  $("#olevelAttemptView").hidden=false;
  $("#finishDrill").style.display="";
- $("#attemptDifficulty").style.display="";
- $("#attemptTitle").textContent=currentDrill.name;
+  $("#attemptTitle").textContent=currentDrill.name;
  $("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";
  showPage("attempt");renderAttempt();
 }
@@ -142,8 +138,7 @@ function renderAttempt(){
  const hasMark=Object.prototype.hasOwnProperty.call(earnedMarks,currentIndex),savedMark=hasMark?earnedMarks[currentIndex]:"";
  $("#attemptProgress").textContent=`Question ${currentIndex+1} of ${currentDrill.questions.length}`;
  $("#attemptTopic").textContent=(topic?topic.name:"Computer Science").toUpperCase()+" · "+(q.sub||"TOPICAL QUESTION").toUpperCase();
- $("#attemptDifficulty").textContent=(q.difficulty||"PAPER").toUpperCase();
- $("#attemptQuestion").innerHTML=formatQuestionHtml(q.text);
+  $("#attemptQuestion").innerHTML=formatQuestionHtml(q.text);
  $("#attemptAnswers").innerHTML=`<div class="question-mark-area">
    <div class="question-mark-meta">${total} marks available</div>
    <section class="self-marking-panel" aria-label="Mark your answer">
@@ -172,7 +167,7 @@ function finishDrill(){
  const marked=answerRecords.filter(a=>a.awarded!==null),marksAwarded=marked.reduce((n,a)=>n+a.awarded,0),maxMarks=marked.reduce((n,a)=>n+a.maxMarks,0);
  const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,revealed,marked:marked.length,marksAwarded,maxMarks,date:new Date().toISOString(),answers:answerRecords};
  state.attempts.unshift(record);
- state.drills.unshift({name:currentDrill.name,topics:currentDrill.topics,difficulties:currentDrill.difficulties,mode:currentDrill.mode,count:currentDrill.count});
+ state.drills.unshift({name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,count:currentDrill.count});
  saveState();currentDrill=null;earnedMarks={};
  toast(marked.length?"Drill complete: "+marksAwarded+" / "+maxMarks+" marks recorded":"Drill complete: "+revealed+" / "+total+" mark schemes revealed");showPage("analytics");
 }
@@ -189,7 +184,7 @@ function renderAnalytics(){
    return `<div class="analytics-topic"><span>${t.name}</span><div class="bar-track"><span style="width:${pct}%"></span></div><b>${tries?pct+"%":"—"}</b></div>`;
  }).join("");
 }
-function renderDrills(){if(!state.drills.length){$("#myDrillsList").innerHTML='<div class="empty-state">No drills created yet. Build your first custom drill to see it here.</div>';return}$("#myDrillsList").innerHTML=state.drills.map((d,i)=>`<div class="saved-item"><div><strong>${escapeHtml(d.name)}</strong><small>${d.topics.length} topics · ${d.mode} mode · ${d.count} questions planned</small></div><button data-restart="${i}">Use this setup</button></div>`).join("");$$("[data-restart]").forEach(b=>b.addEventListener("click",()=>{const d=state.drills[Number(b.dataset.restart)];$$(".topic-select").forEach(x=>x.checked=d.topics.includes(Number(x.value)));$$(".difficulty-row input").forEach(x=>x.checked=d.difficulties.includes(x.value));$('input[name="mode"][value="'+d.mode+'"]').checked=true;$("#questionCount").value=d.count;$("#drillName").value=d.name;$$('.choice-card').forEach(c=>{const i=c.querySelector('input[name="mode"]');if(i)c.classList.toggle("selected",i.checked)});updateSummary();showPage("create")}))}
+function renderDrills(){if(!state.drills.length){$("#myDrillsList").innerHTML='<div class="empty-state">No drills created yet. Build your first custom drill to see it here.</div>';return}$("#myDrillsList").innerHTML=state.drills.map((d,i)=>`<div class="saved-item"><div><strong>${escapeHtml(d.name)}</strong><small>${d.topics.length} topics · ${d.mode} mode · ${d.count} questions planned</small></div><button data-restart="${i}">Use this setup</button></div>`).join("");$$("[data-restart]").forEach(b=>b.addEventListener("click",()=>{const d=state.drills[Number(b.dataset.restart)];$$(".topic-select").forEach(x=>x.checked=d.topics.includes(Number(x.value)));$('input[name="mode"][value="'+d.mode+'"]').checked=true;$("#questionCount").value=d.count;$("#drillName").value=d.name;$$('.choice-card').forEach(c=>{const i=c.querySelector('input[name="mode"]');if(i)c.classList.toggle("selected",i.checked)});updateSummary();showPage("create")}))}
 function renderReview(){
  const qs=allQuestions.filter(q=>state.saved.includes(q.id));
  if(!qs.length){
