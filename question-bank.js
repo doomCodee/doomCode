@@ -936,3 +936,189 @@ window.topicalQuestions.push(...[{"id":"dp-2210-11-mj17-q1a","qualification":"O 
   });
  });
 })();
+
+
+(function completeRemainingVisualGuides(){
+ const map=new Map(window.topicalQuestions.map(q=>[q.id,q]));
+ const removeGateGuide=id=>{
+  const q=map.get(id);if(!q)return;
+  q.markScheme=q.markScheme.replace(/\\n\\nLogic-gate connection guide:\\n\\[\\[GATES\\|[^\\n]*\\]\\]/,"");
+ };
+ // Remove gate diagrams that do not match the actual drawing request and correct the gate chains.
+ removeGateGuide("dp-2210-23-on24-q3");
+ removeGateGuide("dp-2210-12-on22-q7b");
+ const replaceGateGuide=(id,items)=>{
+  const q=map.get(id);if(!q)return;
+  removeGateGuide(id);
+  q.markScheme+="\\n\\nLogic-gate connection guide:\\n[[GATES|"+items.join("|")+"]]";
+ };
+ replaceGateGuide("dp-2210-23-on24-q8",[
+  "NOT~Input: H~NH",
+  "NOT~Input: A~NA",
+  "AND~Inputs: T, NH~G1",
+  "AND~Inputs: G1, NA~W"
+ ]);
+ replaceGateGuide("dp-2210-23-on23-q6",[
+  "NOT~Input: A~NA",
+  "NOT~Input: B~NB",
+  "NOT~Input: C~NC",
+  "OR~Inputs: NA, NB~G1",
+  "OR~Inputs: G1, NC~X"
+ ]);
+ const addText=(id,text)=>{
+  const q=map.get(id);if(q&&!q.markScheme.includes(text))q.markScheme+="\\n\\n"+text;
+ };
+ addText("dp-2210-23-on24-q3",
+  "Logic-gate symbol matching table:\\n|Gate|Symbol description|\\n|---|---|\\n|AND|AND-shaped gate; no inversion bubble at the output.|\\n|NAND|AND-shaped gate with an inversion bubble at the output.|\\n|NOR|OR-shaped gate with an inversion bubble at the output.|\\n|XOR|OR-shaped gate with an extra curved line on the input side.|\\n|Unused symbol|OR gate without an inversion bubble or extra input curve.|");
+ addText("dp-2210-12-mj20-q4",
+  "Replacement gate symbols:\\n|Required replacement|Symbol description|\\n|---|---|\\n|NAND|AND-shaped gate with an inversion bubble at the output.|\\n|NOR|OR-shaped gate with an inversion bubble at the output.|");
+
+ const flows={
+  "dp-2210-22-mj26-q6":["Adjacent repeated-letter algorithm",[
+   "Start~Input a word",
+   "Initialise~Set Count to 0 and NumLetter to the first character position",
+   "Compare~Compare the current character with the next character",
+   "Decision~If the two adjacent characters match, increment Count",
+   "Loop~Advance NumLetter and repeat until the end of the word",
+   "Output~Display Count and ask whether another word should be processed"
+  ]],
+  "dp-2210-22-mj24-q9":["Descending bubble-sort process",[
+   "Start~Use the supplied array List[1:5]",
+   "Compare~Compare adjacent list elements",
+   "Decision~If the pair is in the wrong order, swap them",
+   "Pass~Continue through the array and repeat passes while swaps occur",
+   "Output~Display the descending array: 20, 17, 15, 9, 5"
+  ]],
+  "dp-2210-21-mj24-q6":["Median-finding process",[
+   "Input~Read the limit and the specified number of values into an array",
+   "Sort~Use bubble sort to arrange the values in ascending order",
+   "Find middle~Calculate the middle array position",
+   "Output~Display the value at the middle position (median = 60)"
+  ]],
+  "dp-2210-21-mj23-q7":["Linear-search process",[
+   "Input~Read the letter to search for",
+   "Initialise~Set Pointer to the first array position",
+   "Compare~Compare the stored letter with the input",
+   "Decision~If it matches, output the corresponding phonetic word",
+   "Loop~Otherwise increase Pointer and continue until found/end of array",
+   "Continue?~Ask whether another letter should be processed"
+  ]],
+  "dp-2210-22-mj23-q9":["Ascending bubble-sort process",[
+   "Start~Use X[1:5] = 10, 1, 5, 7, 11",
+   "Compare~Compare neighbouring values",
+   "Decision~Swap the pair if it is in the wrong order",
+   "Pass~Repeat passes until a pass makes no swaps",
+   "Output~Sorted array: 1, 5, 7, 10, 11"
+  ]],
+  "dp-2210-22-mj22-q4":["Temperature-checking process",[
+   "Input~Read a temperature",
+   "Decision~If input is −1, stop",
+   "Decision~If temperature is above 86, classify as Too Hot",
+   "Decision~If temperature is below 63, classify as Too Cold",
+   "Otherwise~Count it as a temperature that can be served",
+   "Repeat~Update the counters and read the next temperature"
+  ]],
+  "dp-2210-22-mj21-q4":["Password-checking process",[
+   "Input~Read the password twice",
+   "Length check~Reject if the password is shorter than eight characters",
+   "Match check~Reject if the two entries do not match",
+   "Output~Display Accept only when the length is valid and entries match",
+   "Stop check~An input of 999 terminates the process"
+  ]],
+  "dp-2210-21-mj21-q1c":["Preventing duplicate votes",[
+   "Input~Prompt for and read the unique voter number",
+   "Validate~Check that the number is in a valid format/range and belongs to a voter",
+   "Search~Look for the number in StudentNumbers[]",
+   "Decision~If found, display the already-voted message and block another vote",
+   "Otherwise~Store the voter number in the data structure",
+   "Continue~Allow the student to cast a vote; do not store the vote itself in this structure"
+  ]],
+  "dp-2210-21-mj21-q5":["Range-checking process",[
+   "Input~Read a value",
+   "Stop check~If the value is −1, terminate",
+   "Range check~Check whether the value is from 50 to 100 inclusive",
+   "Classify~50 and 100 are extreme; values between them are normal",
+   "Reject~Values outside the range are abnormal",
+   "Repeat~Process the next input"
+  ]],
+  "dp-2210-21-mj22-q4":["Pass/fail array flow",[
+   "Initialise~Set Count, PassCount and FailCount to their starting values",
+   "Input~Read Score",
+   "Decision~Is Score at least 50?",
+   "Pass branch~Store Score in Pass[PassCount] and increment PassCount",
+   "Fail branch~Store Score in Fail[FailCount] and increment FailCount",
+   "Loop~Increment Count and repeat until 60 results have been processed"
+  ]],
+  "dp-2210-21-mj22-q5":["Three-digit first/last digit test",[
+   "Input~Read the limit and then that number of values",
+   "Range check~Check whether each value is between 100 and 999",
+   "Extract~Find the first and last digits of an in-range value",
+   "Decision~If first digit equals last digit, output the value",
+   "Loop~Repeat until the limit number of values has been processed"
+  ]],
+  "dp-2210-22-on25-q5":["Code-store flow",[
+   "Input~Read a code",
+   "Length check~Check that it contains exactly four characters",
+   "Search~Check whether the code already appears in CodeStore[1:6]",
+   "Duplicate?~If found, display the already-used message",
+   "Space?~If a free element exists, store the code in the lowest available position",
+   "Full?~If no free element exists, display the code-store-full message"
+  ]],
+  "dp-2210-22-on24-q7":["Factorial algorithm",[
+   "Input~Read Value",
+   "Stop check~If Value is −1, terminate without output",
+   "Initialise~Set Answer to Value and Count to Value − 1",
+   "Loop~Multiply Answer by Count and decrement Count until 1",
+   "Output~Display Answer (120 for 5; 720 for 6)"
+  ]],
+  "dp-2210-22-on23-q6":["Grouped-total algorithm",[
+   "Input~Read the next value",
+   "Stop check~If value is −1, terminate",
+   "Group end~If value is 0, output the current total and average, then reset for the next group",
+   "Accumulate~Otherwise add the value to Total and increment Count",
+   "Repeat~Continue reading values until termination"
+  ]],
+  "dp-2210-23-on23-q8":["Batch quality-check algorithm",[
+   "Input~Read whether a part is accepted (Y) or rejected (N)",
+   "Count~Increment Accepted or Rejected",
+   "Stop condition~Continue until Accepted reaches 10",
+   "Calculate~Percentage rejected = Rejected ÷ Accepted × 100",
+   "Output~Display the rejection result/message"
+  ]],
+  "dp-2210-22-on21-q5":["Two-list totals algorithm",[
+   "Input~Read List number and Value",
+   "Stop check~If List is −1, terminate",
+   "List = 1~Add Value to List1 total",
+   "List = 2~Add Value to List2 total",
+   "Otherwise~Display Input Error and do not change either total",
+   "Output~Display both totals and identify the greater list"
+  ]],
+  "dp-2210-22-on20-q5":["Descending bubble-sort process",[
+   "Initialise~Use the starting Num[0:4] array",
+   "Compare~Compare Num[Count] with Num[Count + 1]",
+   "Decision~If the left value is smaller, swap the adjacent values",
+   "Pass~Repeat until a complete pass makes no swaps",
+   "Output~Final array: 56, 45, 30, 15, 12"
+  ]],
+  "dp-2210-23-on20-q4":["Divisibility-check process",[
+   "Input~Read Y and Z",
+   "Calculate~Use MOD to find the remainder when the larger value is divided by the smaller",
+   "Decision~If the remainder is 0, report Valid",
+   "Otherwise~Report Invalid",
+   "Repeat~Process the next pair of values"
+  ]],
+  "dp-2210-22-on19-q3a":["Rope-batch validation",[
+   "Input~Read each of the ten rope lengths",
+   "Range check~Check whether the length is strictly between 24.9 and 25.1",
+   "Reject counter~Increment Reject for a value outside the range",
+   "Repeat~Continue until all ten readings have been checked",
+   "Decision~Accept only if at most one reading was rejected"
+  ]]
+ };
+ Object.keys(flows).forEach(id=>{
+  const q=map.get(id);if(!q)return;
+  const [label,items]=flows[id];
+  const line="[[FLOW|"+items.join("|")+"]]";
+  if(!q.markScheme.includes(line))q.markScheme+="\\n\\n"+label+":\\n"+line;
+ });
+})();
