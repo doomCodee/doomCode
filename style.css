@@ -423,3 +423,23 @@ body{font-size:18px;line-height:1.7}
  #attemptQuestion,.saved-question-text,.question-body{padding:17px}
  .markscheme-panel,.markscheme-panel.readable-markscheme{padding:17px}
 }
+
+
+/* Safe line rendering and Cambridge typography, limited to question/mark cards */
+#attemptQuestion,
+.saved-question-text,
+.question-body,
+.markscheme-content{
+ white-space:pre-line;
+}
+#attemptQuestion .exam-paragraph,
+.saved-question-text .exam-paragraph,
+.markscheme-content .exam-paragraph{
+ margin:0 0 14px;
+ white-space:pre-line;
+ font-weight:500;
+}
+#attemptQuestion .exam-paragraph:last-child,
+.saved-question-text .exam-paragraph:last-child,
+.markscheme-content .exam-paragraph:last-child{margin-bottom:0}
+.exam-part-label,.exam-marks,.exam-section-label{font-weight:700}
