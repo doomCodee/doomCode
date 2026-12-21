@@ -51,9 +51,9 @@ function closeMobileNav(){
 }
 function showPage(id){
  const page=$("#page-"+id);if(!page)return;
- $(".page").forEach(p=>p.classList.remove("active-page"));
+ $$(".page").forEach(p=>p.classList.remove("active-page"));
  page.classList.add("active-page");
- $(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ $$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  closeMobileNav();
  window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
  if(id==="analytics")renderAnalytics();
@@ -88,9 +88,9 @@ if(previewReveal)previewReveal.addEventListener("click",()=>{
  previewReveal.innerHTML=panel.hidden?"Reveal mark scheme <span>＋</span>":"Hide mark scheme <span>−</span>";
 });
 
-function renderDrillTopics(){ $("#drillTopicList").innerHTML=topics.map(t=>`<label class="topic-check-card"><input type="checkbox" class="topic-select" value="${t.id}"><span><strong>${t.id}. ${t.name}</strong><small>${t.sub.join(" · ")}</small></span></label>`).join("");$$(".topic-select").forEach(x=>x.addEventListener("change",updateSummary))}
+function renderDrillTopics(){ $("#drillTopicList").innerHTML=topics.map(t=>`<label class="topic-check-card"><input type="checkbox" class="topic-select" value="${t.id}"><span><strong>${t.id}. ${t.name}</strong><small>${t.sub.join(" · ")}</small></span></label>`).join("");$$$(".topic-select").forEach(x=>x.addEventListener("change",updateSummary))}
 renderDrillTopics();
-function selectedTopics(){return $(".topic-select:checked").map(x=>Number(x.value))}
+function selectedTopics(){return $$(".topic-select:checked").map(x=>Number(x.value))}
 function syncSelectAllButton(){
  const all=$(".topic-select"),button=$("#toggleAllTopics");
  if(button)button.textContent=all.length&&all.every(x=>x.checked)?"Deselect all":"Select all";
@@ -111,7 +111,7 @@ $$('input[name="mode"]').forEach(x=>x.addEventListener("change",()=>{ $$('.choic
 
 $("#questionCount").addEventListener("change",updateSummary);
 $("#toggleAllTopics").addEventListener("click",()=>{const all=$(".topic-select"),select=all.some(x=>!x.checked);all.forEach(x=>x.checked=select);updateSummary()});
-function selectTopic(id){$(".topic-select").forEach(x=>x.checked=Number(x.value)===id);updateSummary();$("#page-create").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function selectTopic(id){$$(".topic-select").forEach(x=>x.checked=Number(x.value)===id);updateSummary();$("#page-create").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 updateSummary();
 
 function shuffleQuestions(items){
@@ -224,7 +224,7 @@ function renderAttempt(){
  $("#saveEarnedMark").addEventListener("click",()=>{if(saveCurrentMark())toast(Object.prototype.hasOwnProperty.call(earnedMarks,currentIndex)?"Mark saved":"Mark cleared");});
  $("#revealMarkScheme").addEventListener("click",()=>{const panel=$("#markSchemePanel");panel.hidden=!panel.hidden;answers[currentIndex]=!panel.hidden;const isOpen=!panel.hidden;$("#revealMarkScheme").setAttribute("aria-expanded",String(isOpen));$("#revealMarkScheme").innerHTML=isOpen?"Hide mark scheme <span>−</span>":"Reveal mark scheme <span>＋</span>";const nav=$("[data-goto=\""+currentIndex+"\"]");if(nav)nav.classList.toggle("answered",isOpen);});
  $("#questionNav").innerHTML=currentDrill.questions.map((item,i)=>`<button class="${i===currentIndex?"current":""} ${answers[i]?"answered":""} ${Object.prototype.hasOwnProperty.call(earnedMarks,i)?"marked":""}" data-goto="${i}">${i+1}</button>`).join("");
- $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{if(!saveCurrentMark())return;currentIndex=Number(b.dataset.goto);renderAttempt();}));
+ $$$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{if(!saveCurrentMark())return;currentIndex=Number(b.dataset.goto);renderAttempt();}));
  $("#nextQuestion").textContent=currentIndex===currentDrill.questions.length-1?"Finish drill →":"Next question →";
  const saved=state.saved.includes(q.id);$("#bookmarkQuestion").textContent=saved?"★ Saved":"☆ Save question";
 }
@@ -266,16 +266,16 @@ function renderDrills(){
   const count=Math.min(30,Math.max(1,Number(d.count)||10));
   return `<div class="saved-item"><div><strong>${escapeHtml(d.name||"Untitled drill")}</strong><small>${selected.length} topics · ${mode} mode · ${count} questions planned</small></div><button type="button" data-restart="${i}">Use this setup</button></div>`;
  }).join("");
- $("[data-restart]").forEach(b=>b.addEventListener("click",()=>{
+ $$("[data-restart]").forEach(b=>b.addEventListener("click",()=>{
   const d=drills[Number(b.dataset.restart)];if(!d)return;
   const selected=Array.isArray(d.topics)?d.topics.map(Number):[];
-  $(".topic-select").forEach(x=>x.checked=selected.includes(Number(x.value)));
+  $$(".topic-select").forEach(x=>x.checked=selected.includes(Number(x.value)));
   const mode=d.mode==="timed"?"timed":"practice";
   const modeInput=$('input[name="mode"][value="'+mode+'"]');
   if(modeInput)modeInput.checked=true;
   $("#questionCount").value=Math.min(30,Math.max(1,Number(d.count)||10));
   $("#drillName").value=String(d.name||"").slice(0,80);
-  $(".choice-card").forEach(c=>{const input=c.querySelector('input[name="mode"]');if(input)c.classList.toggle("selected",input.checked)});
+  $$(".choice-card").forEach(c=>{const input=c.querySelector('input[name="mode"]');if(input)c.classList.toggle("selected",input.checked)});
   updateSummary();showPage("create");
  }));
 }
@@ -298,14 +298,14 @@ function renderReview(){
    <div class="saved-question-actions"><button class="small-outline" type="button" data-remove="${escapeHtml(q.id)}">Remove from saved</button></div>
   </article>`;
  }).join("");
- $$("[data-review-reveal]").forEach(button=>button.addEventListener("click",()=>{
+ $$$("[data-review-reveal]").forEach(button=>button.addEventListener("click",()=>{
   const id=button.dataset.reviewReveal,panel=$(`[data-review-panel="${id}"]`);
   panel.hidden=!panel.hidden;
   const open=!panel.hidden;
   button.setAttribute("aria-expanded",String(open));
   button.innerHTML=open?"Hide mark scheme <span>−</span>":"Reveal mark scheme <span>＋</span>";
  }));
- $$("[data-remove]").forEach(button=>button.addEventListener("click",()=>{
+ $$$("[data-remove]").forEach(button=>button.addEventListener("click",()=>{
   state.saved=state.saved.filter(id=>id!==button.dataset.remove);
   saveState();
   renderReview();
