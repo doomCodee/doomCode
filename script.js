@@ -1,3 +1,5 @@
+// Put your email address between the quotes to receive question reports.
+const REPORT_EMAIL = "";
 const topics = [
  {id:1,name:"Data representation",sub:["Number systems","Text, sound and images","Data storage and compression"],desc:"Binary, hexadecimal, character sets, media representation and compression."},
  {id:2,name:"Data transmission",sub:["Types and methods of data transmission","Methods of error detection","Encryption"],desc:"Packets, transmission methods, error detection and encryption."},
@@ -21,9 +23,10 @@ let currentIndex = 0;
 let answers = {};
 let earnedMarks = {};
 let clock;
+let drafts={},flags={};
 const currentKey="doomcode-current";
-function persistDrill(){try{if(!currentDrill){localStorage.removeItem(currentKey);return;}localStorage.setItem(currentKey,JSON.stringify({drill:{...currentDrill,questions:currentDrill.questions.map(q=>q.id)},currentIndex,answers,earnedMarks}));}catch{}}
-function restoreDrill(){try{const s=JSON.parse(localStorage.getItem(currentKey));if(!s)return;const qs=s.drill.questions.map(id=>allQuestions.find(q=>q.id===id)).filter(Boolean);if(!qs.length||qs.length!==s.drill.questions.length)return;currentDrill={...s.drill,questions:qs};currentIndex=s.currentIndex;answers=s.answers;earnedMarks=s.earnedMarks;$("#attemptTitle").textContent=currentDrill.name;$("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";renderAttempt();startClock();}catch{currentDrill=null;}}
+function persistDrill(){try{if(!currentDrill){localStorage.removeItem(currentKey);return;}localStorage.setItem(currentKey,JSON.stringify({drill:{...currentDrill,questions:currentDrill.questions.map(q=>q.id)},currentIndex,answers,earnedMarks,drafts,flags}));}catch{}}
+function restoreDrill(){try{const s=JSON.parse(localStorage.getItem(currentKey));if(!s)return;const qs=s.drill.questions.map(id=>allQuestions.find(q=>q.id===id)).filter(Boolean);if(!qs.length||qs.length!==s.drill.questions.length)return;currentDrill={...s.drill,questions:qs};currentIndex=s.currentIndex;answers=s.answers;earnedMarks=s.earnedMarks;drafts=s.drafts||{};flags=s.flags||{};$("#attemptTitle").textContent=currentDrill.name;$("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";renderAttempt();startClock();}catch{currentDrill=null;}}
 function saveDrillCookie(){const list=state.drills.slice(0,10),pack=()=>encodeURIComponent(JSON.stringify(list));while(list.length&&pack().length>3800)list.pop();document.cookie="doomcode_drills="+pack()+"; max-age=7776000; path=/; SameSite=Lax";}
 function readDrillCookie(){const m=document.cookie.match(/(?:^|; )doomcode_drills=([^;]*)/);try{const d=m&&JSON.parse(decodeURIComponent(m[1]));return Array.isArray(d)?d.filter(x=>x&&typeof x==="object"):null;}catch{return null;}}
 state.drills=readDrillCookie()||state.drills;
@@ -60,13 +63,15 @@ function closeMobileNav(){
 function showPage(id,push=true){
  if(!$("#page-"+id)||(id==="attempt"&&!currentDrill))id="home";
  const page=$("#page-"+id);if(push&&location.hash!=="#"+id)history.pushState(null,"","#"+id);
- $("#resumeDrill").hidden=!currentDrill||id==="attempt";
+ $("#resumeDrill").hidden=!currentDrill||id==="attempt"||id==="home";
  $$(".page").forEach(p=>p.classList.remove("active-page"));
  page.classList.add("active-page");
- $$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ updateNav(id);
  closeMobileNav();
  window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
- if(id==="analytics")renderAnalytics();
+ if(id==="analytics"){renderAnalytics();renderWeak();}
+ if(id==="results")renderResults();
+ if(id==="home")renderHome();
  if(id==="drills")renderDrills();
  if(id==="review")renderReview();
 }
@@ -155,8 +160,9 @@ function startDrill(savedConfig){
  const qs=shuffleQuestions(pool).sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0)).slice(0,count);
  if(qs.length<count)toast("Only "+qs.length+" unique questions match this selection.");
  currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};
- currentIndex=0;answers={};earnedMarks={};
+ currentIndex=0;answers={};earnedMarks={};drafts={};flags={};
  const setup={name:config.name,topics:config.topics,mode:config.mode,count:config.count,minutes:config.minutes};
+ currentDrill.setupKey=JSON.stringify(setup);
  if(!raw.ids){state.drills=[setup,...state.drills.filter(d=>JSON.stringify(d)!==JSON.stringify(setup))];saveState();saveDrillCookie();}
 
  $("#olevelAttemptView").hidden=false;
@@ -167,10 +173,10 @@ function startDrill(savedConfig){
 }
 window.addEventListener("pagehide",()=>{if(currentDrill){saveCurrentMark();persistDrill();}});
 function startClock(){
- clearInterval(clock);$("#timer").hidden=currentDrill.mode!=="timed";
- if(currentDrill.mode!=="timed")return;
+ const running=currentDrill.mode==="timed"&&!currentDrill.review;clearInterval(clock);$("#timer").hidden=!running;
+ if(!running)return;
  const end=currentDrill.end||(currentDrill.end=Date.now()+currentDrill.minutes*60000);persistDrill();
- const tick=()=>{const t=Math.max(0,Math.ceil((end-Date.now())/1000));$("#timer").textContent="Time left "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");if(!t)finishDrill(true);};
+ const tick=()=>{const t=Math.max(0,Math.ceil((end-Date.now())/1000));$("#timer").textContent="Time left "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");$("#timer").classList.toggle("warn",t<=60);if(t===300||t===60)toast(t/60+(t===60?" minute left":" minutes left"));if(!t){showPage("attempt");finishDrill(true);}};
  clock=setInterval(tick,500);tick();
 }
 $("#startDrill").addEventListener("click",()=>startDrill());
@@ -312,7 +318,7 @@ function renderAttempt(){
  $("#questionNav").innerHTML=currentDrill.questions.map((item,i)=>`<button class="${i===currentIndex?"current":""} ${answers[i]?"answered":""} ${Object.prototype.hasOwnProperty.call(earnedMarks,i)?"marked":""}" data-goto="${i}">${i+1}</button>`).join("");
  $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{if(!saveCurrentMark())return;currentIndex=Number(b.dataset.goto);renderAttempt();}));
  $("#nextQuestion").textContent=currentIndex===currentDrill.questions.length-1?"Finish drill →":"Next question →";
- persistDrill();
+ enhanceAttempt(q);persistDrill();
  const saved=state.saved.includes(q.id);$("#bookmarkQuestion").textContent=saved?"★ Saved":"☆ Save question";
 }
 $("#bookmarkQuestion").addEventListener("click",()=>{if(!saveCurrentMark())return;const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);const persisted=saveState();renderAttempt();if(persisted)toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
@@ -320,14 +326,16 @@ $("#nextQuestion").addEventListener("click",()=>{if(currentIndex===currentDrill.
 $("#finishDrill").addEventListener("click",()=>finishDrill());
 function finishDrill(timeUp){
  if(!currentDrill||(!saveCurrentMark()&&timeUp!==true))return;
- clearInterval(clock);
+ if(timeUp!==true&&showCheck())return;
+ $("#finishCheck").hidden=true;clearInterval(clock);
+ if(currentDrill.mode==="timed"&&!currentDrill.review){currentDrill.review=true;currentDrill.doneAt=Math.min(Date.now(),currentDrill.end);currentIndex=0;$("#timer").hidden=true;renderAttempt();toast("Time to mark your answers. Press Finish drill when done.");return;}
  const total=currentDrill.questions.length,revealed=currentDrill.questions.filter((q,i)=>answers[i]===true).length;
- const answerRecords=currentDrill.questions.map((q,i)=>({id:q.id,revealed:answers[i]===true,awarded:Object.prototype.hasOwnProperty.call(earnedMarks,i)?earnedMarks[i]:null,maxMarks:Math.max(0,Number(q.marks)||0)}));
+ const answerRecords=currentDrill.questions.map((q,i)=>({id:q.id,revealed:answers[i]===true,awarded:Object.prototype.hasOwnProperty.call(earnedMarks,i)?earnedMarks[i]:null,typed:(drafts[i]||[]).filter(v=>v&&v.trim()).join("\n"),maxMarks:Math.max(0,Number(q.marks)||0)}));
  const marked=answerRecords.filter(a=>a.awarded!==null),marksAwarded=marked.reduce((n,a)=>n+a.awarded,0),maxMarks=marked.reduce((n,a)=>n+a.maxMarks,0);
- const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,revealed,marked:marked.length,marksAwarded,maxMarks,date:new Date().toISOString(),answers:answerRecords};
- state.attempts.unshift(record);
+ const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,revealed,marked:marked.length,marksAwarded,maxMarks,date:new Date().toISOString(),answers:answerRecords,setupKey:currentDrill.setupKey,seconds:Math.round(((currentDrill.doneAt||Date.now())-currentDrill.started)/1000)};
+ state.attempts.unshift(record);state.attempts.slice(20).forEach(a=>(a.answers||[]).forEach(x=>delete x.typed));resultIndex=0;
  const persisted=saveState();currentDrill=null;earnedMarks={};persistDrill();
- toast(persisted?(marked.length?"Drill complete: "+marksAwarded+" / "+maxMarks+" marks recorded":"Drill complete: "+revealed+" / "+total+" mark schemes revealed"):"Drill finished, but this browser could not save the result.");showPage("analytics");
+ toast(persisted?(marked.length?"Drill complete: "+marksAwarded+" / "+maxMarks+" marks recorded":"Drill complete: "+revealed+" / "+total+" mark schemes revealed"):"Drill finished, but this browser could not save the result.");showPage("results");
 }
 function renderAnalytics(){
  const attempts=Array.isArray(state.attempts)?state.attempts:[];
@@ -344,26 +352,66 @@ function renderAnalytics(){
    return `<div class="analytics-topic"><span>${t.name}</span><div class="bar-track"><span style="width:${pct}%"></span></div><b>${max?pct+"%":"—"}</b></div>`;
  }).join("");
 }
+function subtopicScores(records){
+ const map={};
+ records.forEach(r=>{const q=allQuestions.find(x=>x.id===r.id);if(!q||!Number.isFinite(r.awarded))return;const k=q.topic+"|"+q.sub,s=map[k]||(map[k]={topic:q.topic,sub:q.sub,got:0,max:0});s.got+=r.awarded;s.max+=r.maxMarks;});
+ return Object.values(map).map(s=>({...s,pct:s.max?Math.round(s.got/s.max*100):0})).sort((a,b)=>a.pct-b.pct);
+}
+function scoreRow(s){return `<div class="analytics-topic"><span>${escapeHtml(s.sub)}</span><div class="bar-track"><span style="width:${s.pct}%"></span></div><b>${s.pct}%</b></div>`;}
+let resultIndex=0;
+function renderResults(){
+ const a=state.attempts[resultIndex]||state.attempts[0],box=$("#resultsBody");
+ if(!a){box.innerHTML='<div class="empty-state">Finish a drill to see its results here.</div>';return;}
+ const marked=a.answers.filter(r=>Number.isFinite(r.awarded)),lost=a.answers.filter(r=>Number.isFinite(r.awarded)&&r.awarded<r.maxMarks);
+ const got=marked.reduce((n,r)=>n+r.awarded,0),max=marked.reduce((n,r)=>n+r.maxMarks,0);
+ const time=s=>Number.isFinite(s)?Math.floor(s/60)+"m "+Math.round(s%60)+"s":"—";
+ const stats=[["Score",max?got+" / "+max:"—"],["Percentage",max?Math.round(got/max*100)+"%":"—"],["Unmarked questions",a.answers.length-marked.length],["Time taken",time(a.seconds)],["Average per question",time(a.seconds/a.answers.length)]];
+ const lostHtml=a.answers.map(r=>{const q=allQuestions.find(x=>x.id===r.id);if(!q)return "";return `<article class="saved-question-card"><div class="saved-question-meta">${escapeHtml(q.sub)} · ${Number.isFinite(r.awarded)?r.awarded+" / "+r.maxMarks+" marks":"Not marked"}</div><div class="saved-question-text exam-content">${formatQuestionHtml(q.text)}</div><p class="your-answer"><b>Your answer</b><br>${escapeHtml(r.typed||"No answer saved")}</p><details><summary>Show mark scheme</summary><div class="exam-content">${formatMarkSchemeHtml(q.markScheme)}</div></details><button class="small-outline" type="button" data-report="${escapeHtml(q.id)}">Report a problem</button></article>`;}).join("");
+ const picker=`<select id="resultPicker" class="search-input" aria-label="Choose a past drill">${state.attempts.map((x,i)=>`<option value="${i}" ${x===a?"selected":""}>${escapeHtml(x.name)}, ${new Date(x.date).toLocaleString()}</option>`).join("")}</select>`;
+ box.innerHTML=picker+`<div class="analytics-stats">${stats.map(x=>`<div class="analytics-stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("")}</div>`
+  +(marked.length?`<section class="builder-panel analytics-panel"><h2>By subtopic</h2><div class="analytics-topic-list">${subtopicScores(a.answers).map(scoreRow).join("")}</div></section>`:'<div class="empty-state">No questions were marked, so there is no score to break down.</div>')
+  +(lost.length?'<button class="btn btn-primary" type="button" id="retryLost">Retry questions where you lost marks</button>':"")+`<h2>Your answers</h2><div class="saved-list">${lostHtml}</div>`;
+ $("#resultPicker").addEventListener("change",e=>{resultIndex=Number(e.target.value);renderResults();});
+ $("#retryLost")?.addEventListener("click",()=>practise(lost.map(r=>r.id),"Retry lost marks"));
+}
+function practise(ids,name){
+ const qs=allQuestions.filter(q=>ids.includes(q.id));
+ startDrill({ids,topics:qs.map(q=>q.topic),mode:"practice",count:Math.min(30,qs.length),name});
+}
+function renderWeak(){
+ const weak=subtopicScores(state.attempts.flatMap(a=>a.answers||[])).filter(s=>s.max>=10).slice(0,3);
+ $("#weakList").innerHTML=weak.length?weak.map((s,i)=>scoreRow(s)+`<button class="small-outline" type="button" data-weak="${i}">Practise this subtopic</button>`).join(""):'<p class="muted-note">Mark at least 10 marks in a subtopic to see it here.</p>';
+ $$("[data-weak]").forEach(b=>b.addEventListener("click",()=>{const s=weak[Number(b.dataset.weak)];practise(allQuestions.filter(q=>q.topic===s.topic&&q.sub===s.sub).map(q=>q.id),s.sub);}));
+}
+function setupKey(d){return JSON.stringify({name:d.name,topics:d.topics,mode:d.mode,count:d.count,minutes:d.minutes});}
+function setupStats(d){
+ const runs=state.attempts.filter(a=>a.setupKey?a.setupKey===setupKey(d):a.name===d.name&&a.mode===d.mode&&String(a.topics)===String(d.topics));
+ if(!runs.length)return "Not finished yet";
+ const pcts=runs.filter(a=>a.maxMarks).map(a=>Math.round(a.marksAwarded/a.maxMarks*100));
+ const last=runs[0].maxMarks?pcts[0]+"%":"unmarked";
+ return "Last score: "+last+(pcts.length?" · Best: "+Math.max(...pcts)+"%":"")+" · Finished "+runs.length+(runs.length===1?" time":" times")+" · "+new Date(runs[0].date).toLocaleDateString();
+}
+function saveDrills(){saveState();saveDrillCookie();renderDrills();}
 function renderDrills(){
- const drills=Array.isArray(state.drills)?state.drills:[];
- if(!drills.length){$("#myDrillsList").innerHTML='<div class="empty-state">No drills created yet. Build your first custom drill to see it here.</div>';return;}
- $("#myDrillsList").innerHTML=drills.map((d,i)=>{
-  const selected=Array.isArray(d.topics)?d.topics.map(Number):[];
-  const mode=d.mode==="timed"?"timed":"practice";
-  const count=Math.min(30,Math.max(1,Number(d.count)||10));
-  return `<div class="saved-item"><div><strong>${escapeHtml(d.name||"Untitled drill")}</strong><small>${selected.length} topics · ${mode} mode${mode==="timed"?" ("+timeLimit(d.minutes||10)+" min)":""} · ${count} questions planned</small></div><button type="button" data-restart="${i}">Use this setup</button></div>`;
- }).join("");
- $$("[data-restart]").forEach(b=>b.addEventListener("click",()=>{
-  const d=drills[Number(b.dataset.restart)];if(!d)return;
-  const selected=Array.isArray(d.topics)?d.topics.map(Number):[];
-  $$(".topic-select").forEach(x=>x.checked=selected.includes(Number(x.value)));
-  const mode=d.mode==="timed"?"timed":"practice";
-  const modeInput=$('input[name="mode"][value="'+mode+'"]');
-  if(modeInput)modeInput.checked=true;
-  $("#questionCount").value=Math.min(30,Math.max(1,Number(d.count)||10));
-  $("#timeLimit").value=timeLimit(d.minutes||10);
-  $("#drillName").value=String(d.name||"").slice(0,80);
+ const drills=state.drills,box=$("#myDrillsList");
+ let top="";
+ if(currentDrill){const left=currentDrill.end?Math.max(0,Math.ceil((currentDrill.end-Date.now())/60000)):null;top=`<div class="saved-item continue-item"><div><strong>Unfinished: ${escapeHtml(currentDrill.name)}</strong><small>Question ${currentIndex+1} of ${currentDrill.questions.length}${currentDrill.mode==="timed"&&left!==null?" · about "+left+" min left":""}</small></div><button type="button" data-page="attempt">Continue</button></div>`;}
+ box.innerHTML=top+(drills.length?drills.map((d,i)=>`<div class="saved-item"><div><strong>${escapeHtml(d.name||"Untitled drill")}</strong><small>${(d.topics||[]).length} topics · ${d.mode==="timed"?"timed ("+timeLimit(d.minutes||10)+" min)":"practice"} · ${Number(d.count)||10} questions</small><small>${setupStats(d)}</small></div><div class="drill-actions"><button type="button" data-drill="start" data-i="${i}">Start now</button><button type="button" data-drill="edit" data-i="${i}">Edit</button><button type="button" data-drill="rename" data-i="${i}">Rename</button><button type="button" data-drill="delete" data-i="${i}">Delete</button></div></div>`).join(""):'<div class="empty-state">No saved drills yet. Create one and it will appear here.</div>');
+ $$("[data-drill]").forEach(b=>b.addEventListener("click",()=>{
+  const i=Number(b.dataset.i),d=state.drills[i],action=b.dataset.drill;if(!d)return;
+  if(action==="start")return startDrill(d);
+  if(action==="delete"){if(confirm('Delete "'+d.name+'"? Your past scores are kept.')){state.drills.splice(i,1);saveDrills();}return;}
+  if(action==="rename"){
+   const name=(prompt("New name for this drill",d.name)||"").trim().slice(0,40);if(!name)return;
+   const old=setupKey(d),runs=state.attempts.filter(a=>a.setupKey===old||(!a.setupKey&&a.name===d.name&&a.mode===d.mode&&String(a.topics)===String(d.topics)));
+   d.name=name;runs.forEach(a=>{a.name=name;a.setupKey=setupKey(d);});
+   if(currentDrill?.setupKey===old){currentDrill.name=name;currentDrill.setupKey=setupKey(d);$("#attemptTitle").textContent=name;persistDrill();}
+   return saveDrills();
+  }
+  $$(".topic-select").forEach(x=>x.checked=(d.topics||[]).includes(Number(x.value)));
+  const mode=d.mode==="timed"?"timed":"practice";$('input[name="mode"][value="'+mode+'"]').checked=true;
   $$(".choice-card").forEach(c=>{const input=c.querySelector('input[name="mode"]');if(input)c.classList.toggle("selected",input.checked)});
+  $("#questionCount").value=Number(d.count)||10;$("#timeLimit").value=timeLimit(d.minutes||10);$("#drillName").value=d.name||"";
   updateSummary();showPage("create");
  }));
 }
@@ -403,5 +451,87 @@ function renderReview(){
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("#skillSearch").addEventListener("input",()=>{const v=$("#skillSearch").value.toLowerCase();$("#skillTopicGrid").innerHTML=topics.filter(t=>(t.name+" "+t.sub.join(" ")).toLowerCase().includes(v)).map(topicCard).join("")||'<div class="empty-state">No topics match that search.</div>'});
 window.addEventListener("popstate",()=>showPage(location.hash.slice(1)||"home",false));
+function hasAnswer(i){return (drafts[i]||[]).some(v=>v&&v.trim());}
+function enhanceAttempt(q){
+ const box=$("#attemptQuestion"),locked=currentDrill.mode==="timed"&&!currentDrill.review,values=drafts[currentIndex]||(drafts[currentIndex]=[]);
+ const code=/pseudocode|program code|SQL|algorithm/i.test(q.text),segments=[];let part=[];
+ splitExamBlocks(q.text).forEach(line=>{part.push(line);if(/\[\s*\d+\s*\]/.test(line)){segments.push(part);part=[];}});
+ if(part.length)segments.push(part);
+ const answerable=segments.filter(p=>/\[\s*\d+\s*\]/.test(p.join(" ")));
+ box.innerHTML="";
+ segments.forEach((p,n)=>{
+  const div=document.createElement("div");div.innerHTML=formatQuestionHtml(p.join("\n"));box.append(div);
+  const cells=[...div.querySelectorAll("td")].filter(td=>!td.textContent.trim());
+  cells.forEach(td=>{td.innerHTML='<input class="answer-field cell-input" aria-label="Table answer">';});
+  if(!cells.length&&(answerable.includes(p)||(!answerable.length&&n===segments.length-1))){
+   const marks=Number((p.join(" ").match(/\[\s*(\d+)\s*\]/)||[])[1])||Number(q.marks)||2;
+   const area=document.createElement("textarea");area.className="answer-field"+(code?" code-answer":"");area.rows=Math.min(10,Math.max(code?5:2,marks+1));area.placeholder="Type your answer";area.setAttribute("aria-label","Your answer");area.spellcheck=!code;div.append(area);
+  }
+ });
+ const reveal=$("#revealMarkScheme"),lock=()=>{reveal.disabled=!currentDrill.review&&!answers[currentIndex]&&!hasAnswer(currentIndex);reveal.title=reveal.disabled?"Type an answer first":"";};
+ box.querySelectorAll(".answer-field").forEach((f,k)=>{f.value=values[k]||"";f.readOnly=!!currentDrill.review;
+  f.addEventListener("input",()=>{values[k]=f.value;lock();persistDrill();});
+  if(code)f.addEventListener("keydown",e=>{if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();f.setRangeText("    ",f.selectionStart,f.selectionEnd,"end");f.dispatchEvent(new Event("input"));}});
+ });
+ lock();
+ $("#saveEarnedMark").hidden=true;$("#earnedMarks").addEventListener("input",saveCurrentMark);
+ if(locked){reveal.hidden=true;$(".self-marking-panel").hidden=true;$("#markSchemePanel").hidden=true;}
+ $("#flagQuestion").textContent=flags[currentIndex]?"Flagged for later":"Come back later";
+ $$("[data-goto]").forEach(b=>b.classList.toggle("flagged",!!flags[b.dataset.goto]));
+ $("#finishCheck").hidden=true;
+}
+function showCheck(){
+ const timedRun=currentDrill.mode==="timed"&&!currentDrill.review;
+ const rows=currentDrill.questions.map((q,i)=>{const why=[];if(!hasAnswer(i))why.push("unanswered");if(!timedRun&&!(i in earnedMarks))why.push("unmarked");if(flags[i])why.push("flagged");return why.length?`<button type="button" class="small-outline" data-jump="${i}">Question ${i+1}: ${why.join(", ")}</button>`:"";}).join("");
+ if(!rows)return false;
+ const box=$("#finishCheck");box.hidden=false;box.innerHTML=`<h2>Before you finish</h2><div class="check-list">${rows}</div><button type="button" class="btn btn-primary" id="finishAnyway">Finish anyway</button>`;
+ $$("[data-jump]").forEach(b=>b.addEventListener("click",()=>{currentIndex=Number(b.dataset.jump);renderAttempt();}));
+ $("#finishAnyway").addEventListener("click",()=>finishDrill(true));
+ box.scrollIntoView?.({block:"nearest"});return true;
+}
+$("#flagQuestion").addEventListener("click",()=>{flags[currentIndex]=!flags[currentIndex];saveCurrentMark();renderAttempt();});
+document.addEventListener("keydown",e=>{
+ if(!currentDrill||!$("#page-attempt").classList.contains("active-page")||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ const go=n=>{if(n>=0&&n<currentDrill.questions.length&&saveCurrentMark()){currentIndex=n;renderAttempt();}};
+ if(e.key==="ArrowRight")go(currentIndex+1);
+ if(e.key==="ArrowLeft")go(currentIndex-1);
+ if(e.key.toLowerCase()==="r"&&!$("#revealMarkScheme").hidden)$("#revealMarkScheme").click();
+ if(e.key.toLowerCase()==="f")$("#flagQuestion").click();
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-report],#reportQuestion");if(!b)return;
+ const id=b.dataset.report||currentDrill?.questions[currentIndex].id,q=allQuestions.find(x=>x.id===id);if(!q)return;
+ const text="Question: "+q.id+"\nPaper: "+q.paper+"\nProblem: ";
+ if(REPORT_EMAIL)location.href="mailto:"+REPORT_EMAIL+"?subject="+encodeURIComponent("doomCode question report")+"&body="+encodeURIComponent(text);
+ else prompt("Copy this and send it to your teacher or the site owner:",q.id+" | "+q.paper);
+});
+$("#exportData").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="doomcode-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+function readBackup(text){
+ const d=JSON.parse(text);if(!d||![d.attempts,d.saved,d.drills].every(Array.isArray))throw new Error("bad file");
+ const num=v=>v===null||v===undefined?null:Number(v)||0;
+ return {attempts:d.attempts.filter(a=>a&&Array.isArray(a.answers)).map(a=>({...a,total:num(a.total),revealed:num(a.revealed),marksAwarded:num(a.marksAwarded),maxMarks:num(a.maxMarks),answers:a.answers.filter(Boolean).map(x=>({...x,awarded:num(x.awarded),maxMarks:num(x.maxMarks)}))})),saved:d.saved.filter(x=>typeof x==="string"),drills:d.drills.filter(x=>x&&Array.isArray(x.topics))};
+}
+$("#importData").addEventListener("change",async e=>{
+ const file=e.target.files[0];e.target.value="";if(!file)return;
+ try{const data=readBackup(await file.text());if(!confirm("Replace the progress in this browser with the backup?"))return;state=data;resultIndex=0;saveState();saveDrillCookie();renderAnalytics();renderWeak();toast("Progress restored");}
+ catch{toast("That file isn't a doomCode backup.");}
+});
+function updateNav(id){
+ const groups={skills:[["skills","Topics"],["create","Build a drill"]],drills:[["drills","Saved drills"],["results","Past results"]],analytics:[["analytics","Overview"],["review","Saved questions"]]};
+ const tab=Object.keys(groups).find(k=>groups[k].some(x=>x[0]===id))||id;
+ $$(".nav-link").forEach(b=>{const on=b.dataset.page===tab;b.classList.toggle("active",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");});
+ document.body.classList.toggle("in-drill",id==="attempt");
+ $$(".sub-tabs").forEach(n=>n.remove());
+ if(groups[tab])$("#page-"+id).insertAdjacentHTML("afterbegin",'<nav class="sub-tabs" aria-label="Section">'+groups[tab].map(x=>`<button type="button" data-page="${x[0]}" class="${x[0]===id?"active":""}">${x[1]}</button>`).join("")+"</nav>");
+ const name={home:"Home",skills:"Practise",create:"Build a drill",drills:"My Drills",results:"Past results",analytics:"Progress",review:"Saved questions",attempt:"Drill"}[id];
+ document.title=name+" | doomCode";
+}
+function renderHome(){
+ const box=$("#homeProgress");let html="";
+ if(currentDrill)html+=`<div class="saved-item continue-item"><div><strong>Continue: ${escapeHtml(currentDrill.name)}</strong><small>Question ${currentIndex+1} of ${currentDrill.questions.length}</small></div><button type="button" data-page="attempt">Continue</button></div>`;
+ const weak=subtopicScores(state.attempts.flatMap(a=>a.answers||[])).filter(x=>x.max>=10).slice(0,3);
+ if(weak.length)html+=`<section class="builder-panel"><h2>Work on these next</h2><div class="analytics-topic-list">${weak.map(scoreRow).join("")}</div><p><button type="button" class="btn btn-primary" data-page="analytics">See your progress</button></p></section>`;
+ box.innerHTML=html;box.hidden=!html;
+}
 restoreDrill();
 showPage(location.hash.slice(1)||"home",false);
