@@ -18,9 +18,6 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 @media(max-width:760px){.wrap{width:calc(100% - 34px)}.site-header{height:60px;padding:0 17px;justify-content:space-between}.mobile-nav-toggle{display:block}.main-nav{display:none;position:absolute;top:59px;left:0;right:0;height:auto;background:var(--nav);padding:8px 16px 14px;border-bottom:1px solid var(--line);grid-template-columns:repeat(2,1fr)}.main-nav.open{display:grid}.nav-link{height:40px;border:0;justify-content:flex-start}.nav-link.active{color:var(--orange2)}.hero{grid-template-columns:1fr;padding-top:35px;gap:26px}.hero h1{font-size:37px}.hero-lead{font-size:14px}.question-preview{max-width:620px}.section-heading{align-items:flex-start;gap:12px;flex-direction:column}.topic-grid{grid-template-columns:1fr 1fr}.lower-strip{align-items:flex-start;flex-direction:column}.drill-layout{grid-template-columns:1fr}.drill-summary{position:static;order:-1}.attempt-layout{grid-template-columns:1fr}.question-nav-card{order:-1}.analytics-stats{grid-template-columns:1fr 1fr}.filter-row{align-items:stretch;flex-direction:column}.search-input{width:100%}}
 @media(max-width:480px){.topic-grid{grid-template-columns:1fr}.choice-row,.drill-topic-list{grid-template-columns:1fr}.hero h1{font-size:33px}.question-body p{font-size:13px}.preview-bottom{align-items:flex-start;gap:10px;flex-direction:column}.analytics-stats{grid-template-columns:1fr}.analytics-topic{grid-template-columns:120px 1fr 35px}.attempt-controls{flex-direction:column}.site-footer .wrap{align-items:flex-start;flex-direction:column}}
 
-/* Real past-paper written question and mark-scheme reveal */
-.written-question{display:grid;gap:10px}.written-response{width:100%;min-height:170px;resize:vertical;background:#0b261e;border:1px solid #41664f;border-radius:8px;color:var(--text);padding:13px;font:500 14px/1.6 "DM Sans",sans-serif}.written-response:focus,.written-score:focus{outline:2px solid var(--green);outline-offset:1px}.markscheme-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.markscheme-actions span{font-size:11px;color:var(--muted)}.markscheme-panel{white-space:pre-line;background:#0b261e;border:1px solid #64866d;border-radius:8px;padding:15px;line-height:1.65;font-size:13px;color:#e7f0e8}.markscheme-panel p{white-space:pre-line;margin:9px 0 0}.written-score{max-width:180px}.source-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--muted);padding-top:9px;border-top:1px solid var(--line)}.source-links a{color:var(--green);text-decoration:underline}
-
 /* Full Cambridge topical-bank access */
 .official-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 10px}.official-bank-card{display:flex;flex-direction:column;gap:9px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}.official-bank-card:hover{border-color:var(--green);transform:translateY(-2px)}.official-bank-card strong{font-size:22px;letter-spacing:-.5px}.official-bank-card>span:last-child{font-size:12px;color:var(--muted);line-height:1.5}.bank-source-note{font-size:11px;color:var(--muted);line-height:1.6;max-width:760px;margin:10px 0 0}@media(max-width:650px){.official-bank-grid{grid-template-columns:1fr}.official-bank-card{padding:18px}}
 
@@ -35,3 +32,110 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 .markscheme-content{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.85 "DM Sans",sans-serif;color:#f3f7f3;margin:0}
 .attempt-card .source-links{font-size:12px;line-height:1.6;padding-top:14px}
 .question-nav button.answered{border-color:var(--green);color:#fff}
+
+
+/* doomCode reading-first layout and site-wide typography */
+:root{font-size:16px}
+body{font-size:16px;line-height:1.6}
+.site-header{min-height:72px}
+.nav-link{font-size:14px}
+.header-cta{font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:1.2px}
+.eyebrow-pill{font-size:12px}
+.hero-lead{font-size:18px;line-height:1.75}
+.hero-tags span,.syllabus-pill{font-size:11px}
+.btn{font-size:14px;padding:13px 19px}
+.fine-print{font-size:13px}
+.question-preview{padding:22px}
+.tiny-label{font-size:11px}
+.preview-meta span,.attempt-meta span:first-child{font-size:11px}
+.live-dot{font-size:12px}
+.question-body{padding:21px}
+.question-body p{font-size:18px;line-height:1.75}
+.preview-bottom{font-size:12px}
+.text-link{font-size:13px}
+.section-heading h2,.lower-strip h2{font-size:32px}
+.section-heading p,.lower-strip p{font-size:15px;line-height:1.65}
+.topic-card{padding:20px;min-height:145px}
+.topic-number{font-size:12px}
+.topic-card h3{font-size:18px}
+.topic-card p{font-size:14px;line-height:1.6}
+.topic-card small{font-size:12px}
+.official-bank-card strong{font-size:24px}
+.official-bank-card>span:last-child,.bank-source-note{font-size:14px;line-height:1.65}
+.page-intro h1,.attempt-head h1{font-size:38px}
+.page-intro p,.attempt-head p{font-size:15px;line-height:1.65}
+.search-input,.text-input,.number-input{font-size:15px;padding:13px 14px}
+.builder-panel,.drill-summary,.analytics-panel{padding:21px}
+.builder-title h2,.drill-summary h2{font-size:18px}
+.builder-title p{font-size:14px;line-height:1.55}
+.choice-card{padding:17px}
+.choice-card strong{font-size:15px}
+.choice-card small{font-size:13px;line-height:1.6}
+.fake-check,.check-box{width:21px;height:21px}
+.small-outline{font-size:12px;padding:7px 12px}
+.topic-check-card{padding:13px;gap:11px}
+.topic-check-card strong{font-size:14px;line-height:1.45}
+.topic-check-card small{font-size:12px;line-height:1.5}
+.check-choice{font-size:14px}
+.check-choice input{width:18px;height:18px}
+.drill-summary dl div{font-size:13px;padding:10px 0}
+.field-label{font-size:14px}
+.match-count{font-size:13px;line-height:1.5}
+.summary-note{font-size:13px;line-height:1.65}
+.attempt-head{margin-bottom:26px}
+.attempt-card,.question-nav-card{padding:26px}
+.attempt-meta{gap:10px}
+#attemptQuestion{white-space:pre-wrap;overflow-wrap:anywhere;font-size:23px;line-height:1.85;letter-spacing:0;max-width:980px;margin:24px 0 30px;font-weight:500}
+.question-mark-area{display:grid;gap:19px;margin-top:10px}
+.question-mark-meta{font-size:16px;font-weight:700}
+.reveal-mark-scheme{font-size:15px;padding:15px 21px;min-height:50px}
+.readable-markscheme{padding:24px;margin-top:6px;border-width:1px;max-width:100%}
+.markscheme-heading{font-size:14px;letter-spacing:1.5px;margin-bottom:16px}
+.markscheme-content{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:500 17px/1.95 "DM Sans",sans-serif;color:#f5f8f5;margin:0;max-width:100%;tab-size:2}
+.attempt-card .source-links{font-size:13px;line-height:1.7;padding-top:16px}
+.attempt-controls{margin-top:22px}
+.question-nav-card h3{font-size:17px}
+.question-nav{gap:9px}
+.question-nav button{font-size:13px;padding:10px 0}
+.muted-note{font-size:12px;line-height:1.6}
+.analytics-stat span{font-size:13px}
+.analytics-stat strong{font-size:30px}
+.analytics-topic{font-size:13px;line-height:1.5}
+.saved-question-card{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.saved-question-meta{font-size:12px;letter-spacing:.35px;color:var(--green);font-weight:700}
+.saved-question-text{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.8 "DM Sans",sans-serif;color:var(--text);margin:0}
+.review-reveal-button{justify-self:start}
+.review-mark-panel{margin-top:0}
+.saved-question-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.saved-question-actions a{font-size:13px;color:var(--green);text-decoration:underline}
+.saved-item strong{font-size:15px}
+.saved-item small{font-size:13px;line-height:1.5}
+.saved-item button{font-size:13px;padding:9px 12px}
+.empty-state{font-size:15px;line-height:1.65}
+.site-footer .wrap{font-size:12px}
+.footer-brand{font-size:17px}
+.toast{font-size:13px;padding:12px 17px}
+
+/* Comfortable mobile reading without shrinking the question text */
+@media(max-width:760px){
+ .nav-link{font-size:14px}
+ .hero-lead{font-size:17px}
+ .question-body p{font-size:17px}
+ .page-intro h1,.attempt-head h1{font-size:34px}
+ #attemptQuestion{font-size:20px;line-height:1.8}
+ .markscheme-content,.saved-question-text{font-size:16px;line-height:1.85}
+ .attempt-card,.question-nav-card{padding:19px}
+ .attempt-head{align-items:flex-start;gap:12px}
+ .attempt-head .btn{flex-shrink:0}
+}
+@media(max-width:480px){
+ body{font-size:16px}
+ .hero h1{font-size:34px}
+ .hero-lead{font-size:16px}
+ .topic-card h3{font-size:17px}
+ .topic-card p{font-size:14px}
+ #attemptQuestion{font-size:19px}
+ .markscheme-content,.saved-question-text{font-size:15.5px;line-height:1.8}
+ .saved-question-card{padding:17px}
+}
