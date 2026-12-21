@@ -228,7 +228,7 @@ function renderAttempt(){
  $("#nextQuestion").textContent=currentIndex===currentDrill.questions.length-1?"Finish drill →":"Next question →";
  const saved=state.saved.includes(q.id);$("#bookmarkQuestion").textContent=saved?"★ Saved":"☆ Save question";
 }
-$("#bookmarkQuestion").addEventListener("click",()=>{if(!saveCurrentMark())return;const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);saveState();renderAttempt();toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
+$("#bookmarkQuestion").addEventListener("click",()=>{if(!saveCurrentMark())return;const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);const persisted=saveState();renderAttempt();if(persisted)toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
 $("#nextQuestion").addEventListener("click",()=>{if(currentIndex===currentDrill.questions.length-1){finishDrill();return;}if(!saveCurrentMark())return;currentIndex++;renderAttempt();});
 $("#finishDrill").addEventListener("click",finishDrill);
 function finishDrill(){
@@ -239,8 +239,8 @@ function finishDrill(){
  const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,revealed,marked:marked.length,marksAwarded,maxMarks,date:new Date().toISOString(),answers:answerRecords};
  state.attempts.unshift(record);
  state.drills.unshift({name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,count:currentDrill.count});
- saveState();currentDrill=null;earnedMarks={};
- toast(marked.length?"Drill complete: "+marksAwarded+" / "+maxMarks+" marks recorded":"Drill complete: "+revealed+" / "+total+" mark schemes revealed");showPage("analytics");
+ const persisted=saveState();currentDrill=null;earnedMarks={};
+ toast(persisted?(marked.length?"Drill complete: "+marksAwarded+" / "+maxMarks+" marks recorded":"Drill complete: "+revealed+" / "+total+" mark schemes revealed"):"Drill finished, but this browser could not save the result.");showPage("analytics");
 }
 function renderAnalytics(){
  const attempts=Array.isArray(state.attempts)?state.attempts:[];
