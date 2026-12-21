@@ -25,7 +25,7 @@ function loadState(){try{return JSON.parse(localStorage.getItem(storeKey))||{att
 function saveState(){localStorage.setItem(storeKey,JSON.stringify(state))}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
 function pageName(id){return ({home:"Home",analytics:"Analytics",skills:"Skill Practice",create:"Create Drill",drills:"My Drills",review:"Review Questions",attempt:"Your Drill"})[id]||"Home"}
-function showPage(id){$$(".page").forEach(p=>p.classList.remove("active-page"));const page=$("#page-"+id);if(page)page.classList.add("active-page");$$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("#mainNav").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});if(id==="analytics")renderAnalytics();if(id==="drills")renderDrills();if(id==="review")renderReview()}
+function showPage(id){$$(".page").forEach(p=>p.classList.remove("active-page"));const page=$("#page-"+id);if(page)page.classList.add("active-page");$$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("#mainNav").classList.remove("open");window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(id==="analytics")renderAnalytics();if(id==="drills")renderDrills();if(id==="review")renderReview()}
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-page]");if(nav){e.preventDefault();showPage(nav.dataset.page)}const bank=e.target.closest("[data-scroll-bank]");if(bank){e.preventDefault();showPage("home");setTimeout(()=>$("#question-bank").scrollIntoView({behavior:"smooth"}),50)}});
 $("#mobileNavToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
 
@@ -96,10 +96,14 @@ function saveCurrentMark(){
 function formatQuestionText(value){
  return String(value||"")
   .replace(/\r\n?/g,"\n")
-  // Put each Cambridge sub-question on its own clearly separated paragraph.
+  .replace(/[ \t]+/g," ")
+  .replace(/[ \t]*\n[ \t]*/g,"\n")
+  // Put Cambridge lettered and roman-numbered sub-questions on separate paragraphs,
+  // including labels that were accidentally joined to the previous sentence.
   .replace(/([^\n])\s+(\([a-h]\)(?:\([ivx]+\))?)(?=\s)/gi,"$1\n\n$2")
   .replace(/([^\n])\s+(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\))(?=\s)/g,"$1\n\n$2")
-  .replace(/\n(?=(?:\([a-h]\)|\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)))/g,"\n\n")
+  // Source papers often use single newlines for distinct question statements.
+  .replace(/\n+/g,"\n\n")
   .replace(/\n{3,}/g,"\n\n")
   .trim();
 }
@@ -204,5 +208,5 @@ function renderReview(){
   renderReview();
  }));
 }
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("#skillSearch").addEventListener("input",()=>{const v=$("#skillSearch").value.toLowerCase();$("#skillTopicGrid").innerHTML=topics.filter(t=>(t.name+" "+t.sub.join(" ")).toLowerCase().includes(v)).map(topicCard).join("")});
