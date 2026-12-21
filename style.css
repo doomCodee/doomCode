@@ -507,3 +507,45 @@ body{font-size:18px;line-height:1.7}
  outline:3px solid #ffb27f;
  outline-offset:3px;
 }
+
+
+/* Subtle interaction polish: staggered card arrival and responsive feedback */
+.topic-card,.builder-panel,.drill-summary,.analytics-stat,.saved-question-card,.question-preview{
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+.topic-card{animation:card-appear .42s ease both}
+.topic-card:nth-child(2){animation-delay:.035s}
+.topic-card:nth-child(3){animation-delay:.07s}
+.topic-card:nth-child(4){animation-delay:.105s}
+.topic-card:nth-child(5){animation-delay:.14s}
+.topic-card:nth-child(6){animation-delay:.175s}
+.topic-card:nth-child(7){animation-delay:.21s}
+.topic-card:nth-child(8){animation-delay:.245s}
+.topic-card:nth-child(9){animation-delay:.28s}
+.topic-card:nth-child(10){animation-delay:.315s}
+@keyframes card-appear{from{opacity:0}to{opacity:1}}
+.eyebrow-pill span{display:inline-block;animation:soft-twinkle 3.2s ease-in-out infinite}
+@keyframes soft-twinkle{
+ 0%,100%{opacity:.72;transform:scale(.94)}
+ 50%{opacity:1;transform:scale(1.08)}
+}
+.topic-arrow,.btn span{display:inline-block;transition:transform .2s ease}
+.topic-card:hover .topic-arrow{transform:translate(2px,-2px)}
+.btn:hover span{transform:translateX(3px)}
+.btn:active,.small-outline:active,.question-nav button:active{transform:translateY(1px) scale(.99)}
+@media(hover:hover){
+ .question-preview:hover,.drill-summary:hover,.analytics-stat:hover{
+  border-color:#547a60;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+ }
+}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+ outline:3px solid #f28b45;
+ outline-offset:3px;
+}
+.nav-link,.mobile-nav-toggle{transition:color .18s ease,background-color .18s ease,opacity .18s ease}
+.mobile-nav-toggle[aria-expanded="true"]{color:var(--orange2)}
+@media(prefers-reduced-motion:reduce){
+ .topic-card{animation:none!important}
+ .eyebrow-pill span{animation:none!important}
+}
