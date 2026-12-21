@@ -1188,3 +1188,29 @@ window.topicalQuestions.push(...[{"id":"dp-2210-11-mj17-q1a","qualification":"O 
   "OR~Inputs: NA, NB~G1","OR~Inputs: G1, NC~X"
  ]);
 })();
+
+
+(function normalizeAndDeduplicateLogicGuides(){
+ const map=new Map(window.topicalQuestions.map(q=>[q.id,q]));
+ const newline=String.fromCharCode(10);
+ const slashN=String.fromCharCode(92)+"n";
+ const normalize=id=>{
+  const q=map.get(id);if(!q)return;
+  q.markScheme=q.markScheme.split(slashN).join(newline);
+  const lines=q.markScheme.split(newline);
+  q.markScheme=lines.filter(line=>line.trim()!=="Logic-gate connection guide:"&&!line.startsWith("[[GATES|")).join(newline);
+ };
+ ["dp-2210-23-on24-q3","dp-2210-23-on24-q8","dp-2210-23-on23-q6","dp-2210-12-on22-q7b"].forEach(normalize);
+ const append=(id,items)=>{
+  const q=map.get(id);if(!q)return;
+  q.markScheme+=newline+newline+"Logic-gate connection guide:"+newline+"[[GATES|"+items.join("|")+"]]";
+ };
+ append("dp-2210-23-on24-q8",[
+  "NOT~Input: H~NH","NOT~Input: A~NA",
+  "AND~Inputs: T, NH~G1","AND~Inputs: G1, NA~W"
+ ]);
+ append("dp-2210-23-on23-q6",[
+  "NOT~Input: A~NA","NOT~Input: B~NB","NOT~Input: C~NC",
+  "OR~Inputs: NA, NB~G1","OR~Inputs: G1, NC~X"
+ ]);
+})();
