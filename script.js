@@ -33,7 +33,11 @@ function renderTopicCards(){const html=topics.map(topicCard).join("");$("#homeTo
 renderTopicCards();
 document.addEventListener("click",e=>{const t=e.target.closest("[data-topic-open]");if(t){showPage("create");selectTopic(Number(t.dataset.topicOpen))}});
 
-$$("[data-preview-answer]").forEach(b=>b.addEventListener("click",()=>{const correct=b.dataset.previewAnswer==="C";$$("[data-preview-answer]").forEach(x=>x.classList.remove("chosen","correct","wrong"));b.classList.add(correct?"correct":"wrong");$("#previewFeedback").textContent=correct?"Correct — 480,000 bytes.":"Not quite. Try converting bits to bytes by dividing by 8.";if(correct)toast("Nice work — sample answer correct.")}));
+const previewReveal=$("#previewRevealMarkScheme");
+if(previewReveal)previewReveal.addEventListener("click",()=>{
+ const panel=$("#previewMarkScheme");panel.hidden=!panel.hidden;
+ previewReveal.innerHTML=panel.hidden?"Reveal mark scheme <span>＋</span>":"Hide mark scheme <span>−</span>";
+});
 
 function renderDrillTopics(){ $("#drillTopicList").innerHTML=topics.map(t=>`<label class="topic-check-card"><input type="checkbox" class="topic-select" value="${t.id}"><span><strong>${t.id}. ${t.name}</strong><small>${t.sub.join(" · ")}</small></span></label>`).join("");$$(".topic-select").forEach(x=>x.addEventListener("change",updateSummary))}
 renderDrillTopics();
