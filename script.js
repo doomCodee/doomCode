@@ -95,33 +95,45 @@ function saveCurrentMark(){
 }
 function normalizeExamText(value){
  return String(value??"")
-  .replace(/\\r\\n?/g,"\\n")
-  .replace(/\\\\n/g,"\\n")
-  .replace(/\\\\r/g,"\\n")
-  .replace(/[ \\t]+/g," ")
-  .replace(/[ \\t]*\\n[ \\t]*/g,"\\n")
+  .replace(/\r\n?/g,"\n")
+  // Match the two-character sequence backslash+n only; never match ordinary letters.
+  .replace(/\\n/g,"\n")
+  .replace(/[ \t]+/g," ")
+  .replace(/[ \t]*\n[ \t]*/g,"\n")
   .trim();
 }
 function splitExamBlocks(value){
  const text=normalizeExamText(value)
-  .replace(/([^\\n])\\s+(?=\\([a-h]\\)(?:\\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\\))?\\s)/gi,"$1\\n")
-  .replace(/([^\\n])\\s+(?=\\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\\)\\s)/g,"$1\\n");
- return text.split(/\\n+/).map(line=>line.trim()).filter(Boolean);
+  // Start a new block when a Cambridge part label follows existing text.
+  .replace(/([^\n])\s+(?=(?:\d+\s*)?\([a-h]\)(?:\([ivx]+\))?\s)/gi,"$1\n")
+  .replace(/([^\n])\s+(?=\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)\s)/gi,"$1\n")
+  .replace(/([^\n])\s+(?=\d+\s*(?:\([a-h]\)|\([ivx]+\)))/gi,"$1\n");
+ return text.split(/\n+/).map(line=>line.trim()).filter(Boolean);
+}
+function emphasizeExamLine(line){
+ let safe=escapeHtml(line);
+ // Bold Cambridge question/part labels at the beginning of a line.
+ safe=safe.replace(/^((?:\d+\s*)?(?:\([a-h]\)(?:\([ivx]+\))?| \([ivx]+\))|\d+)(?=\s|[.):])/i,
+  '<strong class="exam-part-label">$1</strong>');
+ // Bold mark allocations wherever they occur.
+ safe=safe.replace(/(\[\s*\d+\s*\])/g,'<strong class="exam-marks">$1</strong>');
+ // Bold common mark-scheme headings and labels.
+ safe=safe.replace(/^(Question|Answer|Marks|Guidance|Total)\s*:/i,
+  '<strong class="exam-section-label">$1:</strong>');
+ return safe;
 }
 function formatQuestionHtml(value){
- return splitExamBlocks(value).map(line=>{
-  const safe=escapeHtml(line).replace(/(\\[(?:\\d+)\\])/g,'<strong class="exam-marks">$1</strong>');
-  return '<p class="exam-paragraph">'+safe+'</p>';
- }).join("");
+ return splitExamBlocks(value).map(line=>
+  '<p class="exam-paragraph">'+emphasizeExamLine(line)+'</p>'
+ ).join("");
 }
 function formatMarkSchemeHtml(value){
- return splitExamBlocks(value||"Mark scheme not available for this question yet.").flatMap(line=>line.split(/;\s*/).filter(Boolean)).map(line=>{
-  const safe=escapeHtml(line)
-   .replace(/(\\[(?:\\d+)\\])/g,'<strong class="exam-marks">$1</strong>')
-   .replace(/^(\\([a-h]\\)(?:\\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\\))?)/i,'<strong class="exam-part-label">$1</strong>')
-   .replace(/^•\\s*/,'<span class="exam-bullet">•</span> ');
-  return '<p class="exam-paragraph">'+safe+'</p>';
- }).join("");
+ return splitExamBlocks(value||"Mark scheme not available for this question yet.")
+  .flatMap(line=>line.split(/;\s*/).filter(Boolean))
+  .map(line=>{
+   const safe=emphasizeExamLine(line).replace(/^•\s*/,'<span class="exam-bullet">•</span> ');
+   return '<p class="exam-paragraph">'+safe+'</p>';
+  }).join("");
 }
 
 function renderAttempt(){
