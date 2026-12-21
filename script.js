@@ -228,7 +228,7 @@ function formatMarkSchemeDiagram(line){
  if(kind==="SHAPES"){
   return '<div class="exam-diagram-wrap exam-symbol-diagram" role="group" aria-label="Flowchart symbols">'+items.map(item=>{
    const parts=item.split("~"),shape=(parts[0]||"").toLowerCase(),label=parts[1]||"";
-   return '<div class="exam-symbol-item"><span class="exam-symbol-shape exam-shape-'+escapeHtml(shape)+'">'+(shape==="diamond"?'◇':shape==="parallelogram"?'▱':'▭')+'</span><strong>'+escapeHtml(label)+'</strong></div>';
+   return '<div class="exam-symbol-item"><span class="exam-symbol-shape exam-shape-'+escapeHtml(shape)+'">'+(shape==="diamond"?'◇':shape==="parallelogram"?'▱':shape==="terminator"?'':'▭')+'</span><strong>'+escapeHtml(label)+'</strong></div>';
   }).join("")+'</div>';
  }
  const gate=kind==="GATES";
