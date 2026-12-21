@@ -700,3 +700,11 @@ body{font-size:18px;line-height:1.7}
 .exam-symbol-item strong{
  font-size:.9rem;
 }
+
+
+.exam-shape-terminator{
+ border:2px solid currentColor;
+ border-radius:999px;
+ font-size:0;
+ background:transparent;
+}
