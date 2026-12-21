@@ -221,13 +221,46 @@ function formatQuestionHtml(value){
  }
  return html.join('');
 }
+function formatMarkSchemeDiagram(line){
+ const match=line.match(/^\\[\\[(FLOW|GATES|SHAPES)\\|([\\s\\S]+)\\]\\]$/);
+ if(!match)return "";
+ const kind=match[1],items=match[2].split("|").map(item=>item.trim()).filter(Boolean);
+ if(kind==="SHAPES"){
+  return '<div class="exam-diagram-wrap exam-symbol-diagram" role="group" aria-label="Flowchart symbols">'+items.map(item=>{
+   const parts=item.split("~"),shape=(parts[0]||"").toLowerCase(),label=parts[1]||"";
+   return '<div class="exam-symbol-item"><span class="exam-symbol-shape exam-shape-'+escapeHtml(shape)+'">'+(shape==="diamond"?'◇':shape==="parallelogram"?'▱':'▭')+'</span><strong>'+escapeHtml(label)+'</strong></div>';
+  }).join("")+'</div>';
+ }
+ const gate=kind==="GATES";
+ return '<div class="exam-diagram-wrap '+(gate?'exam-gate-diagram':'exam-flow-diagram')+'" role="group" aria-label="'+(gate?'Logic gate connections':'Process diagram')+'"><div class="exam-diagram-track">'+items.map((item,index)=>{
+  const parts=item.split("~");
+  const main=parts[0]||"",detail=parts[1]||"",output=parts[2]||"";
+  return (index?'<span class="exam-diagram-arrow" aria-hidden="true">→</span>':'')+
+   '<div class="exam-diagram-step">'+(gate?'<span class="exam-diagram-kicker">GATE '+(index+1)+'</span>':'<span class="exam-diagram-kicker">STEP '+(index+1)+'</span>')+
+   '<strong>'+escapeHtml(main)+'</strong>'+
+   (detail?'<span>'+escapeHtml(detail)+'</span>':'')+
+   (output?'<small>Output: '+escapeHtml(output)+'</small>':'')+
+   '</div>';
+ }).join("")+'</div></div>';
+}
 function formatMarkSchemeHtml(value){
- return splitExamBlocks(value||"Mark scheme not available for this question yet.")
-  .flatMap(line=>line.split(/;\s*/).filter(Boolean))
-  .map(line=>{
-   const safe=emphasizeExamLine(line).replace(/^•\s*/,'<span class="exam-bullet">•</span> ');
-   return '<p class="exam-paragraph">'+safe+'</p>';
-  }).join("");
+ const blocks=splitExamBlocks(value||"Mark scheme not available for this question yet.");
+ const html=[];
+ for(let i=0;i<blocks.length;i++){
+  if(isExamTableRow(blocks[i])){
+   const rows=[];
+   while(i<blocks.length&&isExamTableRow(blocks[i]))rows.push(blocks[i++]);
+   i--;
+   if(rows.length>1){html.push(formatExamTable(rows));continue;}
+  }
+  const diagram=formatMarkSchemeDiagram(blocks[i]);
+  if(diagram){html.push(diagram);continue;}
+  blocks[i].split(/;\\s*/).filter(Boolean).forEach(line=>{
+   const safe=emphasizeExamLine(line).replace(/^•\\s*/,'<span class="exam-bullet">•</span> ');
+   html.push('<p class="exam-paragraph">'+safe+'</p>');
+  });
+ }
+ return html.join("");
 }
 
 function renderAttempt(){
