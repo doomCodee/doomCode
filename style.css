@@ -198,3 +198,87 @@ body{font-size:16px;line-height:1.6}
  .markscheme-content{font-size:16px;line-height:1.85}
  .source-links{font-size:12px}
 }
+
+
+/* Larger, easier-to-read typography across the whole site */
+body{font-size:18px;line-height:1.7}
+.site-header{min-height:76px}
+.brand{font-size:25px}
+.nav-link{font-size:15px;padding-inline:15px}
+.header-cta{font-size:14px}
+.eyebrow,.eyebrow-pill{font-size:13px}
+.hero h1{font-size:clamp(36px,4.2vw,55px)}
+.hero-lead{font-size:19px;line-height:1.8}
+.hero-tags span,.syllabus-pill{font-size:12px}
+.btn{font-size:15px;padding:14px 21px}
+.fine-print{font-size:14px}
+.tiny-label{font-size:12px}
+.preview-meta span,.attempt-meta span:first-child{font-size:12px}
+.question-body p{font-size:19px;line-height:1.8}
+.preview-bottom{font-size:13px}
+.text-link{font-size:14px}
+.section-heading h2,.lower-strip h2{font-size:34px}
+.section-heading p,.lower-strip p{font-size:16px;line-height:1.75}
+.topic-card h3{font-size:19px}
+.topic-card p{font-size:15px;line-height:1.7}
+.topic-card small,.topic-number{font-size:13px}
+.page-intro h1,.attempt-head h1{font-size:40px}
+.page-intro p,.attempt-head p{font-size:16px;line-height:1.75}
+.search-input,.text-input,.number-input{font-size:16px;padding:14px 15px}
+.builder-title h2,.drill-summary h2{font-size:19px}
+.builder-title p{font-size:15px}
+.choice-card strong{font-size:16px}
+.choice-card small{font-size:14px;line-height:1.7}
+.topic-check-card strong{font-size:15px}
+.topic-check-card small{font-size:13px;line-height:1.6}
+.check-choice,.field-label{font-size:15px}
+.drill-summary dl div{font-size:14px}
+.match-count,.summary-note{font-size:14px;line-height:1.7}
+.attempt-card,.question-nav-card{padding:28px}
+#attemptQuestion{font-size:25px;line-height:1.95;max-width:1000px;margin:28px 0 34px}
+.question-mark-meta{font-size:17px}
+.reveal-mark-scheme{font-size:16px;padding:16px 23px}
+.readable-markscheme{padding:28px}
+.markscheme-heading{font-size:15px;margin-bottom:18px}
+.markscheme-content{font-size:19px;line-height:2.05}
+.saved-question-card{padding:26px;gap:19px}
+.saved-question-meta{font-size:14px;line-height:1.6}
+.saved-question-text{font-size:20px;line-height:1.95}
+.review-reveal-button{font-size:16px}
+.saved-question-actions a,.saved-question-actions button{font-size:14px}
+.question-nav-card h3{font-size:18px}
+.question-nav button{font-size:14px;padding:11px 0}
+.muted-note{font-size:13px;line-height:1.7}
+.analytics-stat span,.analytics-topic{font-size:14px}
+.saved-item strong{font-size:16px}
+.saved-item small{font-size:14px;line-height:1.6}
+.saved-item button{font-size:14px}
+.empty-state{font-size:16px;line-height:1.75}
+.site-footer .wrap{font-size:13px}
+.footer-brand{font-size:18px}
+.toast{font-size:14px}
+
+@media(max-width:760px){
+ .site-header{min-height:66px}
+ .nav-link{font-size:15px}
+ .hero-lead{font-size:18px}
+ .question-body p{font-size:18px}
+ .page-intro h1,.attempt-head h1{font-size:36px}
+ #attemptQuestion{font-size:22px;line-height:1.9}
+ .markscheme-content{font-size:18px;line-height:1.95}
+ .saved-question-text{font-size:19px;line-height:1.9}
+ .attempt-card,.question-nav-card{padding:22px}
+ .saved-question-card{padding:21px}
+}
+@media(max-width:480px){
+ body{font-size:17px}
+ .hero h1{font-size:36px}
+ .hero-lead{font-size:17px}
+ .topic-card h3{font-size:18px}
+ .topic-card p{font-size:15px}
+ #attemptQuestion{font-size:21px;line-height:1.85}
+ .markscheme-content{font-size:17px;line-height:1.9}
+ .saved-question-text{font-size:18px;line-height:1.85}
+ .saved-question-card{padding:18px}
+ .readable-markscheme{padding:18px}
+}
