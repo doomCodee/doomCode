@@ -298,3 +298,27 @@ body{font-size:18px;line-height:1.7}
 .analytics-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.self-marking-panel{padding:17px}}
 @media(max-width:480px){.analytics-stats{grid-template-columns:1fr}.self-marking-controls{align-items:stretch}.save-earned-mark{flex:1}.mark-entry-feedback{font-size:13px}}
+
+/* AS & A Level 9618 Dynamic Papers directory */
+.alevel-source-banner{
+ display:flex;align-items:center;justify-content:space-between;gap:22px;
+ padding:22px 24px;margin:22px 0 26px;
+ border:1px solid #64866d;border-radius:12px;background:#0e3024;
+}
+.alevel-source-banner strong{font:700 19px/1.4 "Space Grotesk",sans-serif;color:#f4f8f4}
+.alevel-source-banner p{margin:6px 0 0;color:#b6cbbd;font-size:14px;line-height:1.65;max-width:750px}
+.paper-practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.paper-practice-card{padding:23px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:12px}
+.paper-practice-card:last-child{grid-column:1/-1}
+.paper-practice-kicker{font-size:12px;font-weight:800;letter-spacing:1.15px;color:var(--orange2)}
+.paper-practice-card h2{font:600 25px/1.25 "Space Grotesk",sans-serif;margin:0}
+.paper-practice-card>p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.paper-topic-links{display:grid;gap:0;border-top:1px solid #315b44}
+.paper-topic-links a{display:block;padding:12px 4px;border-bottom:1px solid #315b44;color:#dcebe0;font-size:14px;line-height:1.5;text-decoration:none}
+.paper-topic-links a:hover{color:var(--orange2);text-decoration:underline}
+@media(max-width:760px){
+ .alevel-source-banner{align-items:flex-start;flex-direction:column;padding:19px}
+ .paper-practice-grid{grid-template-columns:1fr}
+ .paper-practice-card:last-child{grid-column:auto}
+ .paper-practice-card{padding:19px}
+}
