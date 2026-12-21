@@ -225,3 +225,992 @@ window.topicalQuestions.push(...[{"id":"dp-2210-11-mj17-q1a","qualification":"O 
   q.markScheme='Use table TVSTOCK. Include TVID, ScreenSize, CurvedFlat, HDD and Price. Sort in ascending order of Price. Display only TVID, Price and ScreenSize. Criteria: CurvedFlat = "CV" and HDD = "YES". [5]';
  }
 })();
+
+
+// Completed tables and visual answer guides for questions that include tables,
+// truth tables, trace tables, logic circuits or process diagrams.
+(function augmentMarkSchemeVisualAnswers(){
+ const md=(headers,rows)=>{
+  const clean=value=>String(value??"").replace(/\|/g,"/").replace(/\r?\n/g," ");
+  return "|"+headers.map(clean).join("|")+"|\n|"+headers.map(()=> "---").join("|")+"|\n"+
+   rows.map(row=>"|"+headers.map((_,i)=>clean(row[i])).join("|")+"|").join("\n");
+ };
+ const sections={};
+ const add=(id,label,table)=>{(sections[id]??=[]).push({label,content:table});};
+ const table=(id,label,headers,rows)=>add(id,label,md(headers,rows));
+
+ // Security, operating systems, representation and CPU reference tables.
+ table("dp-2210-12-mj26-q5","Completed threat table:",["Threat","Description / identifying feature"],[
+  ["Brute-force attack","Repeatedly tries different password combinations until the correct password is found."],
+  ["Hacking","Unauthorised access to a device, account or computer system."],
+  ["Distributed denial of service (DDoS)","Many computers send requests to one server to overwhelm it."],
+  ["Spyware","Malware that secretly monitors a user or records information such as key presses."],
+  ["Data interception / packet sniffing","Software examines data packets while they are being transmitted."]
+ ]);
+ table("dp-2210-11-mj26-q4","Completed operating-system table:",["Operating-system function","Role"],[
+  ["Managing peripherals","Installs/controls device drivers and manages connected devices."],
+  ["Managing memory","Prevents two processes from accessing the same memory location at the same time."],
+  ["Managing interrupts","Checks the source and priority of interrupts, manages the queue and calls the appropriate interrupt service routine."],
+  ["Managing user accounts / system security","Allows users to set usernames and passwords and controls access."],
+  ["Providing an interface","Allows the user to communicate/interact with the computer."]
+ ]);
+ table("dp-2210-11-mj26-q8","Completed sound and image terms:",["Term","Description"],[
+  ["Pixel","Smallest unit/component of a digital image; each pixel has one colour."],
+  ["Sound sample","A measurement of the amplitude/height of a sound wave at a particular moment."],
+  ["Image resolution","The number of pixels in an image, usually expressed as width × height."],
+  ["Colour depth","Number of bits used to represent the colour of each pixel."],
+  ["Sampling rate / frequency","Number of sound samples recorded each second."]
+ ]);
+ table("dp-2210-21-mj26-q9","Completed data-type table:",["Field","Suitable data type"],[
+  ["Distance","Real (or Integer, where only whole metres are stored)"],
+  ["Date","Date/time"],
+  ["MemberID","Text / alphanumeric"]
+ ]);
+ table("dp-2210-22-mj26-q9","Completed data-type table:",["Field","Suitable data type"],[
+  ["PartID","Text"],
+  ["PartName","Text"],
+  ["CarType","Integer or Text"],
+  ["Price","Real"],
+  ["Size","Text"],
+  ["Colour","Character"],
+  ["NumberInStock","Integer"],
+  ["InStock","Boolean"]
+ ]);
+ table("dp-2210-12-mj25-q4","Completed CPU component table:",["CPU component","Description"],[
+  ["Control unit (CU)","Sends control signals to manage the flow of data through the CPU."],
+  ["Arithmetic logic unit (ALU)","Performs arithmetic and logical operations."],
+  ["Cache","Stores frequently used data/instructions for fast access."],
+  ["Program counter (PC)","Stores the address of the next instruction to be fetched."],
+  ["Clock","Controls the number of fetch–decode–execute cycles per second."],
+  ["Memory data register (MDR)","Stores data immediately before it is sent to RAM and immediately after it is received."]
+ ]);
+ table("dp-2210-11-mj25-q3","Completed image representation table:",["Term","Definition"],[
+  ["Pixel","Smallest component of an image."],
+  ["Resolution","Number of pixels in an image, expressed as width × height."],
+  ["Colour depth / bit depth","Number of bits used to create each colour in an image."],
+  ["Metadata / header","Additional information stored with an image, such as the date and time it was taken."]
+ ]);
+ table("dp-2210-11-mj25-q5","Completed CPU terms table:",["Term","Definition"],[
+  ["Current instruction register (CIR)","Stores the instruction currently being decoded/executed."],
+  ["Core","A processing unit within the CPU that can fetch, decode and execute instructions."],
+  ["Instruction set","List of all commands/instructions that the CPU can process."],
+  ["Cache","Stores frequently used data/instructions."],
+  ["Accumulator","Stores the result of interim calculations."]
+ ]);
+ table("dp-2210-12-mj24-q6","Completed error-detection table:",["Statement","Error-detection method"],[
+  ["An odd or even process can be used.","Parity check"],
+  ["A value is calculated from data before and after transmission.","Checksum"],
+  ["A copy of the data is sent back to the sender.","Echo check"],
+  ["Acknowledgement and timeout are used.","Automatic repeat request (ARQ)"],
+  ["A calculated value is appended and checked on data entry.","Check digit"]
+ ]);
+ table("dp-2210-22-mj24-q10","Completed Contract field table:",["Field","Suitable data type"],[
+  ["ContractNumber","Text / alphanumeric (primary key)"],
+  ["Months","Integer"],
+  ["EndDate","Date/time"],
+  ["News","Boolean"],
+  ["Movie","Boolean"],
+  ["Sport","Boolean"],
+  ["Junior","Boolean"]
+ ]);
+ table("dp-2210-21-mj24-q9","Query result:",["Result","Value"],[
+  ["Total NumberInStock for cans","30"]
+ ]);
+ table("dp-2210-12-mj22-q3a","Completed internet terms table:",["Term","Definition"],[
+  ["Browser","Software that allows users to view web pages / renders HTML."],
+  ["Internet Service Provider (ISP)","Company that provides a connection to the internet."],
+  ["HTTP / HTTPS","Protocol used to request and transfer web pages."],
+  ["Uniform Resource Locator (URL)","Text-based address of a web resource."],
+  ["Cookie","Text file stored by a browser containing information about a user's visit/preferences."]
+ ]);
+ table("dp-2210-12-mj22-q6c","Example causes and prevention:",["Accidental cause of data damage","Suitable prevention"],[
+  ["Power surge / power loss","Use a UPS or surge protector."],
+  ["Liquid spillage","Keep liquids away from equipment / use protective casing."],
+  ["Fire or flood","Use suitable physical protection and keep backups off-site."],
+  ["Accidental deletion","Use access controls, confirmation or backups."],
+  ["Unsafe removal of storage","Use the safe-eject procedure before disconnecting it."]
+ ]);
+ table("dp-2210-22-mj22-q5","Completed NURSE query-by-example grid:",["Grid row","ItemNumber","Description","SingleUse","StockLevel"],[
+  ["Field","ItemNumber","Description","SingleUse","StockLevel"],
+  ["Table","NURSE","NURSE","NURSE","NURSE"],
+  ["Sort","","","",""],
+  ["Show","Yes","Yes","No","No"],
+  ["Criteria","","","= TRUE","< [ReorderLevel]"],
+  ["Or","","","",""]
+ ]);
+ table("dp-2210-22-mj22-q5","Rows returned by the NURSE query:",["ItemNumber","Description","Reason"],[
+  ["DIG1","Glove (pair)","Single-use and 500 is less than reorder level 800."],
+  ["DIA1","Apron","Single-use and 700 is less than reorder level 800."]
+ ]);
+ table("dp-2210-12-mj21-q1","Completed number-conversion table:",["Denary","Hexadecimal","8-bit binary"],[
+  ["49","31","00110001"],
+  ["123","7B","01111011"],
+  ["200","C8","11001000"]
+ ]);
+ table("dp-2210-22-mj21-q6","Corrected PLANT query-by-example grid:",["Grid row","Price","Name","NumberSold","Size","Flower"],[
+  ["Field","Price","Name","NumberSold","Size","Flower"],
+  ["Table","PLANT","PLANT","PLANT","PLANT","PLANT"],
+  ["Sort","","","","",""],
+  ["Show","Yes","Yes","Yes","No","No"],
+  ["Criteria","","","","= \"small\"","= FALSE"],
+  ["Or","","","","",""]
+ ]);
+ table("dp-2210-21-mj21-q6","Completed GENRE query-by-example grid:",["Grid row","ID","GenreName","Overdue"],[
+  ["Field","ID","GenreName","Overdue"],
+  ["Table","GENRE","GENRE","GENRE"],
+  ["Sort","","","Descending"],
+  ["Show","Yes","Yes","Yes"],
+  ["Criteria","","","> 0"],
+  ["Or","","",""]
+ ]);
+ table("dp-2210-21-mj22-q6","Completed GAMES query-by-example grid:",["Grid row","GameID","GameName","GamePrice","NumberStock","OnOrder"],[
+  ["Field","GameID","GameName","GamePrice","NumberStock","OnOrder"],
+  ["Table","GAMES","GAMES","GAMES","GAMES","GAMES"],
+  ["Sort","","","Ascending","",""],
+  ["Show","Yes","Yes","Yes","No","No"],
+  ["Criteria","","","","= 0","= Yes"],
+  ["Or","","","","",""]
+ ]);
+ table("dp-2210-22-on25-q3","Completed test-data table:",["Test data","Type of test data","Purpose"],[
+  ["0","Normal","Check that a value within the permitted range is accepted."],
+  ["100","Boundary (just outside)","Check that a value just above the upper limit is rejected."],
+  ["−100","Boundary (just outside)","Check that a value just below the lower limit is rejected."],
+  ["300","Abnormal","Check that an obviously out-of-range value is rejected."]
+ ]);
+ table("dp-2210-22-on25-q7","Output for the Swan query (ordered by Lifespan):",["Species","Length (cm)","Wingspan (cm)","Lifespan (years)"],[
+  ["Bewick’s swan","120.2","190.5","8"],
+  ["Whooper swan","150.0","230.0","9"],
+  ["Mute swan","150.0","220.2","10"]
+ ]);
+ table("dp-2210-13-on24-q4","Completed internet terms table:",["Description","Answer"],[
+  ["Collection of web pages accessed using the internet.","World Wide Web (WWW)"],
+  ["Address given to a device when it connects to the internet.","IP address"],
+  ["Software that displays web pages by rendering HTML.","Web browser"],
+  ["Hardware storing the database matching website names to IP addresses.","Domain name server (DNS)"],
+  ["Hardware that can help prevent a DDoS attack.","Proxy server"],
+  ["Gaining unauthorised access to a computer/system.","Hacking"]
+ ]);
+ table("dp-2210-12-on24-q6","Completed CPU component table:",["CPU component","Description"],[
+  ["Control unit (CU)","Coordinates CPU operations and sends control signals."],
+  ["Memory address register (MAR)","Stores the address of the memory location being accessed."],
+  ["Data bus","Carries data between the CPU, memory and other components."],
+  ["Current instruction register (CIR)","Stores the current instruction being decoded/executed."],
+  ["Program counter (PC)","Stores the address of the next instruction to be fetched."],
+  ["Accumulator","Stores interim results of calculations."]
+ ]);
+ table("dp-2210-22-on24-q11","Output of SELECT ... WHERE Mon <> T:",["RoomNo","Type","Guests","Rate$"],[
+  ["104S","Single","1","72.50"],
+  ["105S","Single","1","72.50"],
+  ["201F","Family","4","160.00"],
+  ["301D","Double","2","200.00"],
+  ["304P","Suite","6","700.00"]
+ ]);
+ table("dp-2210-12-on23-q6","Completed transmission-method table:",["Description","Data transmission method"],[
+  ["Single wire; one bit at a time; one direction only.","Serial simplex"],
+  ["Multiple wires; multiple bits at a time; both directions, one direction at a time.","Parallel half-duplex"],
+  ["Single wire; one bit at a time; both directions simultaneously.","Serial full-duplex"],
+  ["Multiple wires; multiple bits at a time; one direction only.","Parallel simplex"]
+ ]);
+ table("dp-2210-12-on23-q9","Completed internet terms table:",["Description","Answer"],[
+  ["Collective name for all web pages.","World Wide Web (WWW)"],
+  ["Small text file stored by a browser.","Cookie"],
+  ["Text-based address for a website/resource.","Uniform Resource Locator (URL)"],
+  ["Purpose of a web server.","Stores web pages, receives client requests and returns the requested page."],
+  ["Language using tags such as <head> and <body>.","Hypertext Markup Language (HTML)"],
+  ["Protocol used to request and send web pages.","Hypertext Transfer Protocol (HTTP)"]
+ ]);
+ table("dp-2210-13-on23-q9","Completed secondary-storage table:",["Statement","Type of secondary storage"],[
+  ["Data stored using pits and lands.","Optical"],
+  ["Control gates and floating gates.","Solid-state"],
+  ["Electromagnets.","Magnetic"],
+  ["A laser.","Optical"],
+  ["A platter divided into tracks and sectors.","Magnetic"]
+ ]);
+ table("dp-2210-23-on23-q9","Output of SELECT Species, Description ... WHERE NumberBirds > 6:",["Species","Description"],[
+  ["True silver","white laced top half and black lower half"],
+  ["Brown eared","brown with ear tufts"]
+ ]);
+ table("dp-2210-12-on22-q5","Parity-check result:",["Check","Result"],[
+  ["Byte parity","Byte 4 has an incorrect parity count."],
+  ["Column parity","Bit 5 has an incorrect column parity count."],
+  ["Error location","Byte 4, Bit 5 (the intersection of the failed row and column)."]
+ ]);
+ table("dp-2210-13-on22-q1","Completed component classification:",["Component","Input","Output","Storage"],[
+  ["Actuator","","✓",""],
+  ["Register","","","✓"],
+  ["Sensor","✓","",""],
+  ["Mouse","✓","",""],
+  ["DVD","","","✓"]
+ ]);
+ table("dp-2210-12-on21-q3","Completed transmission classification table:",["Statement","Serial simplex","Parallel simplex","Parallel half-duplex","Serial duplex"],[
+  ["Bits are transmitted along a single wire.","✓","","","✓"],
+  ["Data is transmitted in both directions.","","","✓","✓"],
+  ["Only suitable for distances less than 5 metres.","","✓","✓",""],
+  ["Bits from the same byte are transmitted one after another.","✓","","","✓"],
+  ["Data may not arrive in the correct sequence.","","✓","✓",""],
+  ["Data is transmitted in both directions, but one direction at a time.","","","✓",""]
+ ]);
+ table("dp-2210-12-on21-q7","Completed device comparison table:",["Statement","3D scanner","Barcode reader","QR code reader"],[
+  ["Uses position and alignment markers for orientation when scanning.","","","✓"],
+  ["Scans the shape and appearance of an object.","✓","",""],
+  ["Uses reflected light to convert a black-and-white pattern into binary.","","✓","✓"],
+  ["Can be built into an EPOS terminal.","","✓","✓"],
+  ["Is an example of an input device.","✓","✓","✓"]
+ ]);
+ table("dp-2210-22-on21-q6","Completed STOCK query-by-example grid:",["Grid row","ProductID","ProductName","Animal","InStock"],[
+  ["Field","ProductID","ProductName","Animal","InStock"],
+  ["Table","STOCK","STOCK","STOCK","STOCK"],
+  ["Sort","Ascending","","",""],
+  ["Show","Yes","Yes","No","No"],
+  ["Criteria","","",'= "cat"',"= Yes"],
+  ["Or","","","",""]
+ ]);
+ table("dp-2210-12-on20-q3","Completed optical-storage comparison table:",["Statement","CD","DVD","Blu-ray"],[
+  ["Largest storage capacity","","","✓"],
+  ["Can be dual layer","","✓","✓"],
+  ["Uses a red laser","✓","✓",""],
+  ["Smallest storage capacity","✓","",""],
+  ["Stores data in a spiral track","✓","✓","✓"]
+ ]);
+ table("dp-2210-23-on20-q5","Output for the Class = Bird query:",["Creature","Ready for release"],[
+  ["Short-tailed Albatross","Y"],
+  ["Emperor Penguin","Y"],
+  ["Yellow-eyed Penguin","Y"]
+ ]);
+ table("dp-2210-23-on20-q5","Completed MARINE query-by-example grid for part (c):",["Grid row","Creature","Quantity","Offspring","Ready for release"],[
+  ["Field","Creature","Quantity","Offspring","Ready for release"],
+  ["Table","MARINE","MARINE","MARINE","MARINE"],
+  ["Sort","","Ascending","",""],
+  ["Show","Yes","No","No","No"],
+  ["Criteria","","","= N","= Y"],
+  ["Or","","","",""]
+ ]);
+ table("dp-2210-23-on20-q5","Output for the part (c) query, sorted by Quantity:",["Creature","Quantity"],[
+  ["Kemp’s Ridley Sea Turtle","1"],
+  ["Manta Ray","3"],
+  ["Hammerhead Shark","3"],
+  ["Short-tailed Albatross","4"],
+  ["Manatee","4"],
+  ["Yellow-eyed Penguin","4"]
+ ]);
+ table("dp-2210-21-mj17-q7c","Completed TVSTOCK query-by-example grid:",["Grid row","TVID","Price","ScreenSize","CurvedFlat","HDD"],[
+  ["Field","TVID","Price","ScreenSize","CurvedFlat","HDD"],
+  ["Table","TVSTOCK","TVSTOCK","TVSTOCK","TVSTOCK","TVSTOCK"],
+  ["Sort","","Ascending","","",""],
+  ["Show","Yes","Yes","Yes","No","No"],
+  ["Criteria","","","","= CV","= YES"],
+  ["Or","","","","",""]
+ ]);
+ table("dp-2210-21-mj17-q7c","TVs returned in ascending Price order:",["TVID","Price","ScreenSize"],[
+  ["TV60CVINT","$4,500.00","60"],
+  ["TV65CVINT","$5,000.00","65"],
+  ["TV80CVINT","$7,000.00","80"]
+ ]);
+ table("dp-2210-22-mj17-q5c","Completed SHEEP query-by-example grid:",["Grid row","EarTag","Gender","Weight"],[
+  ["Field","EarTag","Gender","Weight"],
+  ["Table","SHEEP","SHEEP","SHEEP"],
+  ["Sort","","",""],
+  ["Show","Yes","No","No"],
+  ["Criteria","","= Male","> 10"],
+  ["Or","","",""]
+ ]);
+ table("dp-2210-21-mj18-q6c","Completed PERFORMANCE query-by-example grid:",["Grid row","Type","Sold Out","Date","Title"],[
+  ["Field","Type","Sold Out","Date","Title"],
+  ["Table","PERFORMANCE","PERFORMANCE","PERFORMANCE","PERFORMANCE"],
+  ["Sort","","","",""],
+  ["Show","No","No","Yes","Yes"],
+  ["Criteria","= Jazz","= No","",""],
+  ["Or","","","",""]
+ ]);
+ table("dp-2210-21-mj18-q6c","Jazz performances that are not sold out:",["Date","Title"],[
+  ["03 Nov","Acoustic Evening"]
+ ]);
+ table("dp-2210-22-on19-q7","Completed SALES query-by-example grid:",["Grid row","Item number","Order number","Status"],[
+  ["Field","Item number","Order number","Status"],
+  ["Table","SALES","SALES","SALES"],
+  ["Sort","","",""],
+  ["Show","Yes","Yes","No"],
+  ["Criteria","","","= \"In progress\""],
+  ["Or","","","= \"Not started\""]
+ ]);
+ table("dp-2210-22-on19-q7","Rows returned by the corrected SALES query:",["Item number","Order number","Status"],[
+  ["TB003","1921","In progress"],
+  ["CH001","1924","In progress"],
+  ["BN001","1927","Not started"],
+  ["CH003","1927","Not started"],
+  ["TB003","1927","Not started"]
+ ]);
+
+ // Truth tables completed from the supplied mark-scheme output sequences.
+ const truth={
+  "dp-2210-21-mj26-q8":{vars:["A","B","C"],out:"X",values:[0,0,1,1,1,1,1,0]},
+  "dp-2210-22-mj26-q8":{vars:["A","B","C"],out:"Z",values:[1,0,1,1,1,1,1,0]},
+  "dp-2210-22-mj24-q8":{vars:["A","B","C"],out:"X",values:[0,0,0,0,0,0,1,0]},
+  "dp-2210-21-mj24-q8":{vars:["R","S","T"],out:"Z",values:[1,1,1,0,1,0,1,1]},
+  "dp-2210-21-mj23-q9":{vars:["A","B","C"],out:"Z",values:[0,1,1,0,0,0,1,0]},
+  "dp-2210-22-mj23-q8":{vars:["A","B","C"],out:"X",values:[0,0,0,0,0,0,1,0]},
+  "dp-2210-11-mj22-q8":{vars:["A","B","C"],out:"X",values:[0,1,0,1,0,1,0,1]},
+  "dp-2210-12-mj22-q5":{vars:["A","B","C"],out:"X",values:[0,0,0,1,0,0,0,1]},
+  "dp-2210-12-mj20-q4":{vars:["A","B","C"],out:"X",values:[0,1,1,0,0,0,1,1]},
+  "dp-2210-22-on25-q6":{vars:["J","K","L"],out:"X",values:[0,1,1,1,1,1,0,1]},
+  "dp-2210-23-on25-q4c":{vars:["A","B","C"],out:"X",values:[0,0,0,0,0,0,1,0]},
+  "dp-2210-22-on24-q9":{vars:["P","Q","R"],out:"X",values:[1,0,0,1,1,1,0,1]},
+  "dp-2210-23-on24-q8":{vars:["A","T","H"],out:"W",values:[0,0,1,0,0,0,0,0]},
+  "dp-2210-22-on23-q9":{vars:["A","B","C"],out:"Z",values:[1,1,1,1,1,1,0,1]},
+  "dp-2210-13-on22-q5":{vars:["A","B","C"],out:"X",values:[1,0,0,1,1,1,0,1]},
+  "dp-2210-12-on21-q11":{vars:["A","B","C"],out:"X",values:[1,1,1,1,1,1,1,0]},
+  "dp-2210-12-on20-q4":{vars:["A","B","C"],out:"X",values:[0,1,0,1,0,1,1,1]},
+  "dp-2210-13-on20-q10":{vars:["A","B","C"],out:"X",values:[0,1,1,0,1,1,1,1]},
+  "dp-2210-11-mj17-q10a":{vars:["A","B","C"],out:"X",values:[0,0,0,0,0,0,0,1]},
+  "dp-2210-12-mj18-q7b":{vars:["A","B","C"],out:"X",values:[1,1,0,0,1,1,0,0]},
+  "dp-2210-13-on18-q10b-truth":{vars:["A","B","C"],out:"X",values:[0,0,1,0,0,0,1,1]},
+  "dp-2210-13-on19-q4b":{vars:["A","T","P"],out:"X",values:[0,1,0,0,0,1,1,1]},
+  "dp-2210-12-on16-q7ai":{vars:["A","B"],out:"Output",values:[0,0,0,1]},
+  "dp-2210-12-on16-q7aii":{vars:["A","B"],out:"Output",values:[0,1,1,1]}
+ };
+ Object.keys(truth).forEach(id=>{
+  const t=truth[id],rows=[];
+  for(let i=0;i<t.values.length;i++){
+   const bits=i.toString(2).padStart(t.vars.length,"0").split("").map(Number);
+   rows.push([...bits,t.values[i]]);
+  }
+  table(id,"Completed truth table:",[...t.vars,t.out],rows);
+ });
+ table("dp-2210-12-mj21-q3","Rows identified as incorrect in the supplied truth table:",["Incorrect row numbers"],[
+  ["2"],["3"],["7"],["8"]
+ ]);
+ table("dp-2210-23-on23-q6","Completed AND gate truth table:",["A","B","X"],[[0,0,0],[0,1,0],[1,0,0],[1,1,1]]);
+ table("dp-2210-23-on23-q6","Completed XOR gate truth table:",["A","B","X"],[[0,0,0],[0,1,1],[1,0,1],[1,1,0]]);
+ table("dp-2210-23-on23-q6","Completed NOR gate truth table:",["A","B","X"],[[0,0,1],[0,1,0],[1,0,0],[1,1,0]]);
+ table("dp-2210-12-on22-q7b","Completed AND gate truth table:",["A","B","Output"],[[0,0,0],[0,1,0],[1,0,0],[1,1,1]]);
+
+ // Trace results displayed as answer tables. Only values stated or directly
+ // determined by the supplied mark scheme and input sequence are included.
+ table("dp-2210-22-mj26-q6","Key trace results:",["Word","Word length","Adjacent repeated pairs","Output / next action"],[
+  ["post","4","0","0"],
+  ["committee","9","3 (mm, tt, ee)","3; enter N to stop"],
+  ["bookkeeper","10","Not processed","Not processed"]
+ ]);
+ table("dp-2210-22-mj24-q9","Final bubble-sort result:",["List position","1","2","3","4","5"],[
+  ["Final descending array","20","17","15","9","5"]
+ ]);
+ table("dp-2210-21-mj24-q6","Final median calculation:",["Stage","Numbers"],[
+  ["Sorted ascending","47, 50, 52, 60, 63, 70, 80"],
+  ["Middle value / output","60"]
+ ]);
+ table("dp-2210-21-mj23-q7","Search trace summary:",["Input letter","Pointer when found","Word output","Continue?"],[
+  ["F","6","Foxtrot","Y"],
+  ["D","4","Delta","N"]
+ ]);
+ table("dp-2210-22-mj23-q9","Final bubble-sort result:",["Array","X[1]","X[2]","X[3]","X[4]","X[5]"],[
+  ["Sorted ascending","1","5","7","10","11"]
+ ]);
+ table("dp-2210-22-mj22-q4","Temperature trace summary:",["Input","Classification"],[
+  ["75","Serve"],
+  ["78","Serve"],
+  ["84","Serve"],
+  ["87","Too Hot"],
+  ["91","Too Hot"],
+  ["80","Serve"],
+  ["75","Serve"],
+  ["70","Serve"],
+  ["65","Serve"],
+  ["62","Too Cold"],
+  ["−1","Stop; final input 20 is ignored"]
+ ]);
+ table("dp-2210-22-mj21-q4","Password trace output:",["Input / entry","Output"],[
+  ["Secret (first test)","Reject"],
+  ["Secret (second test)","Reject"],
+  ["VerySecret / matching repeat","Accept"],
+  ["Pa55word / matching repeat","Accept"],
+  ["999","Reject / stop"]
+ ]);
+ table("dp-2210-21-mj21-q5","Completed test-data trace:",["Input","Diff1","Diff2","Output"],[
+  ["50","50","0","Accept: Extreme"],
+  ["75","25","25","Accept: Normal"],
+  ["99","1","49","Accept: Normal"],
+  ["28","—","—","Reject: Abnormal"],
+  ["82","18","32","Accept: Normal"],
+  ["150","—","—","Reject: Abnormal"],
+  ["−1","—","—","Terminate"]
+ ]);
+ table("dp-2210-21-mj22-q5","Inputs that produce output:",["Value","First digit","Last digit","Output"],[
+  ["606","6","6","606"],
+  ["747","7","7","747"],
+  ["121","1","1","121"]
+ ]);
+ table("dp-2210-22-on25-q5","Code-store trace summary:",["Input code","Action","Store / output"],[
+  ["7686","New valid code","Stored in CodeStore[5]"],
+  ["Face","Already used","Rejected as duplicate"],
+  ["Speed","New valid code","Stored in CodeStore[6]"],
+  ["432U","New valid code, but no free slot","Message: code store full"],
+  ["Yp79","New valid code, but no free slot","Message: code store full"]
+ ]);
+ table("dp-2210-22-on24-q7","Factorial trace outputs:",["Input value","Calculation","Output"],[
+  ["5","5 × 4 × 3 × 2 × 1","120"],
+  ["6","6 × 5 × 4 × 3 × 2 × 1","720"],
+  ["−1","Stop value","No output"]
+ ]);
+ table("dp-2210-22-on23-q6","Group trace summary:",["Group inputs","Total","Count","Average"],[
+  ["25, 35, 3","63","3","21"],
+  ["57, 20, 25, 18","120","4","30"]
+ ]);
+ table("dp-2210-23-on23-q8","Final batch counts:",["Accepted","Rejected","Rejected percentage","Result"],[
+  ["10","2","20%","Too many rejected"]
+ ]);
+ table("dp-2210-22-on21-q5","List totals through the trace:",["Input pair","List 1 total","List 2 total","Output"],[
+  ["(2, 77)","0","77",""],
+  ["(2, 16)","0","93",""],
+  ["(1, 35)","35","93",""],
+  ["(2, −7)","35","86",""],
+  ["(5, 18)","35","86","Input Error"],
+  ["(1, 11)","46","86",""],
+  ["(1, 12)","58","86",""],
+  ["(2, 20)","58","106",""],
+  ["(−1, 18)","58","106","Stop; List 2 is greatest"]
+ ]);
+ table("dp-2210-22-on20-q5","Final sorted array:",["Num[0]","Num[1]","Num[2]","Num[3]","Num[4]"],[
+  ["56","45","30","15","12"]
+ ]);
+ table("dp-2210-23-on20-q4","Trace results stated in the mark scheme:",["Y","Z","Y MOD Z / remainder","Output"],[
+  ["11","4","3","Invalid"],
+  ["6","2","0","Valid"],
+  ["3","9","0","Valid"],
+  ["3","2","1","Invalid"],
+  ["2","6","0","Valid"]
+ ]);
+ table("dp-2210-22-mj17-q3","Final trace totals:",["Accepted total weight","Rejected items"],[
+  ["85","2"]
+ ]);
+ table("dp-2210-22-on19-q3a","Out-of-range readings:",["Length","Reason"],[
+  ["24.88","Below 24.9"],
+  ["25.19","Above 25.1"]
+ ]);
+ 
+ // Diagram solutions rendered as connected, labelled stages.
+ const diagrams={
+  "dp-2210-11-mj26-q6":[
+   ["FLOW","SSL certificate and encrypted-data process",[
+    "Browser~Requests the web server’s digital certificate",
+    "Web server~Sends its digital certificate",
+    "Browser~Authenticates/validates the certificate",
+    "Browser~Uses the server’s public key to encrypt data",
+    "Web server~Uses its private key to decrypt the received data"
+   ]]
+  ],
+  "dp-2210-12-mj25-q5c":[
+   ["FLOW","DNS web-page retrieval",[
+    "Patient’s browser~Sends the URL/domain name to DNS",
+    "DNS~Finds the matching IP address (queries another DNS if needed)",
+    "DNS~Returns the IP address to the browser",
+    "Browser~Sends a page request to the web server",
+    "Web server~Returns the web-page/HTML data",
+    "Browser~Renders and displays the web page"
+   ]],
+   ["FLOW","SSL secure connection",[
+    "Browser~Requests the server’s identity",
+    "Server~Sends its digital certificate",
+    "Browser~Validates the certificate",
+    "Secure connection~Asymmetric encryption establishes the secure exchange",
+    "Transaction~Continues only when the certificate is valid"
+   ]]
+  ],
+  "dp-2210-12-mj24-q8":[
+   ["FLOW","Distributed denial-of-service (DDoS) attack",[
+    "Attacker~Causes malware to be installed on multiple computers",
+    "Infected computers~Each becomes a bot",
+    "Botnet~The bots are controlled together by the attacker",
+    "Simultaneous requests~Bots send large numbers of requests to the target server",
+    "Target web server~Cannot handle the request volume and may crash/become unavailable"
+   ]]
+  ],
+  "dp-2210-11-mj24-q5acd":[
+   ["FLOW","Fetch stage of the FDE cycle",[
+    "Program counter (PC)~Holds the address of the next instruction",
+    "PC → MAR~Address is copied to the memory address register; PC is incremented",
+    "MAR → RAM~Address is sent over the address bus",
+    "RAM → MDR~Instruction/data is returned over the data bus",
+    "MDR → CIR / control unit~Fetched instruction is transferred for decoding"
+   ]]
+  ],
+  "dp-2210-13-on24-q3":[
+   ["FLOW","Decode stage of the FDE cycle",[
+    "MDR~Fetched instruction is transferred to the CIR/control unit over the data bus",
+    "CIR~Holds the current instruction",
+    "Control unit~Separates/identifies the opcode and operand",
+    "Instruction set~The control unit uses it to interpret/decode the opcode"
+   ]]
+  ],
+  "dp-2210-12-on24-q7":[
+   ["FLOW","Locating and retrieving a web page",[
+    "Web browser~Sends the URL/domain name to DNS",
+    "DNS~Searches for the matching IP address; may query another DNS",
+    "DNS → Browser~Returns the IP address",
+    "Browser → Web server~Sends a request for the page",
+    "Web server → Browser~Returns the web page/HTML files",
+    "Browser~Renders HTML and displays the page"
+   ]]
+  ],
+  "dp-2210-12-on23-q8":[
+   ["FLOW","Data-interception threat",[
+    "Sending device~Transmits data packets to the intended receiving device",
+    "Network transmission~Packets travel across the network",
+    "Packet sniffer~Examines/captures packets while they are in transit",
+    "Third party~Receives/interprets useful intercepted information"
+   ]]
+  ],
+  "dp-2210-13-on23-q8":[
+   ["FLOW","Router packet-forwarding process",[
+    "Incoming packet~Arrives at the router",
+    "Router~Examines the packet header",
+    "Destination IP address~Router reads the destination address",
+    "Routing decision~Selects an appropriate route",
+    "Forward packet~Sends it towards the destination network/device"
+   ]]
+  ],
+  "dp-2210-22-mj21-q3":[
+   ["SHAPES","Flowchart symbols",[
+    "diamond~Decision",
+    "parallelogram~Input / Output",
+    "rectangle~Process"
+   ]]
+  ],
+  "dp-2210-21-mj22-q4":[
+   ["FLOW","Pass/fail test-result algorithm",[
+    "Start~Initialise Count, PassCount and FailCount",
+    "Input~Enter a test Score",
+    "Decision~Is Score ≥ 50?",
+    "Yes branch~Store Score in Pass[PassCount]; increment PassCount",
+    "No branch~Store Score in Fail[FailCount]; increment FailCount",
+    "Loop~Increment Count and repeat until 60 results are processed",
+    "End~Stop after the 60th result"
+   ]]
+  ],
+  "dp-2210-22-on24-q3":[
+   ["FLOW","Count-controlled total of 50 values",[
+    "Start~Set Count to 1 and Total to 0",
+    "Decision~Is Count ≤ 50?",
+    "Input~Prompt for and input a number",
+    "Process~Add the number to Total",
+    "Process~Increment Count and return to the decision",
+    "Output~Display Total with a suitable message",
+    "Stop~End the algorithm"
+   ]]
+  ],
+  "dp-2210-23-on23-q5":[
+   ["FLOW","Check and store a new password",[
+    "Input~Prompt for and input NewPassword",
+    "Initialise~Set Posn and Found to their starting values",
+    "Search~Compare NewPassword with OldList[Posn]",
+    "Decision~Password found or unused XXXX position reached?",
+    "Not found~Advance position and continue the search",
+    "New password~Store in the unused XXXX position",
+    "Output~Display whether the password was accepted/already used"
+   ]]
+  ],
+  "dp-2210-23-on20-q1":[
+   ["FLOW","Baguette-order selection algorithm",[
+    "Display options~Show sizes, bread types and filling choices",
+    "Choose filling~Input a choice and validate it; repeat if invalid",
+    "Choose salads~Input a number from 0 to 3 and validate it",
+    "Select salad items~Use a loop to input and validate each selection",
+    "Confirm order~Allow the customer to confirm or change selections",
+    "Finish~Store/count the completed order"
+   ]]
+  ],
+  "dp-2210-22-on20-q6":[
+   ["SHAPES","Flowchart symbols",[
+    "parallelogram~Input / Output",
+    "diamond~Decision"
+   ]]
+  ],
+  "dp-2210-22-on24-q3":[
+   ["SHAPES","Flowchart symbol key",[
+    "rectangle~Process",
+    "diamond~Decision",
+    "parallelogram~Input / Output",
+    "terminator~Start / Stop"
+   ]]
+  ],
+  "dp-2210-23-on24-q9":[
+   ["FLOW","Correction summary for the three-variable flowchart",[
+    "Decision 1~Reverse the Yes and No branch labels",
+    "Decision 2~Use AND rather than OR",
+    "Assignment~Change the flow line to the assignment A ← B",
+    "Process symbol~Draw A ← C inside a rectangle"
+   ]]
+  ]
+ };
+ Object.keys(diagrams).forEach(id=>{
+  const q=window.topicalQuestions.find(item=>item.id===id);
+  if(!q)return;
+  diagrams[id].forEach(([kind,label,items])=>{
+   const marker="[[ "+kind+"|";
+   const encoded="[[ "+kind+"|"+items.join("|")+ " ]]";
+   if(q.markScheme.includes(encoded))return;
+   q.markScheme+="\\n\\n"+label+":\\n[["+kind+"|"+items.join("|")+"]]";
+  });
+ });
+
+ // Logic-circuit questions: each card is a gate, its inputs and named output.
+ const gates={
+  "dp-2210-21-mj26-q8":[
+   ["XOR","Inputs: A, B","G1"],["NOT","Input: C","NC"],["AND","Inputs: B, NC","G2"],["OR","Inputs: G1, G2","X"]
+  ],
+  "dp-2210-22-mj26-q8":[
+   ["NOT","Input: C","NC"],["OR","Inputs: B, NC","G1"],["NOT","Input: G1","G2"],["NAND","Inputs: A, C","G3"],["XOR","Inputs: G2, G3","Z"]
+  ],
+  "dp-2210-21-mj24-q8":[
+   ["NOT","Input: T","NT"],["NOT","Input: S","NS"],["OR","Inputs: R, NT","G1"],["AND","Inputs: NS, T","G2"],["XOR","Inputs: G1, G2","Z"]
+  ],
+  "dp-2210-21-mj23-q9":[
+   ["NOT","Input: A","NA"],["OR","Inputs: NA, B","G1"],["XOR","Inputs: B, C","G2"],["AND","Inputs: G1, G2","Z"]
+  ],
+  "dp-2210-11-mj22-q8":[
+   ["NOT","Input: B","NB"],["AND","Inputs: A, NB","G1"],["NOR","Inputs: B, C","G2"],["NOT","Input: G2","G3"],["OR","Inputs: G1, G3","G4"],["AND","Inputs: G4, C","X"]
+  ],
+  "dp-2210-12-mj22-q5":[
+   ["OR","Inputs: A, B","G1"],["XOR","Inputs: B, C","G2"],["NOT","Input: G2","G3"],["AND","Inputs: G1, G3","G4"],["AND","Inputs: G4, C","X"]
+  ],
+  "dp-2210-12-mj21-q3":[
+   ["NOT","Input: A","NA"],["AND","Inputs: NA, B","G1"],["OR","Inputs: G1, C","G2"],["AND","Inputs: G2, B","G3"],["OR","Inputs: B, C","G4"],["NOR","Inputs: G3, G4","X"]
+  ],
+  "dp-2210-22-on25-q6":[
+   ["NOT","Input: K","NK"],["XOR","Inputs: J, NK","G1"],["NOT","Input: L","NL"],["NAND","Inputs: G1, NL","X"]
+  ],
+  "dp-2210-22-on24-q9":[
+   ["NOT","Input: P","NP"],["OR","Inputs: NP, Q","G1"],["XOR","Inputs: Q, R","G2"],["NAND","Inputs: G1, G2","X"]
+  ],
+  "dp-2210-23-on24-q3":[
+   ["NOT","Input: C","NC"],["AND","Inputs: B, NC","G1"],["AND","Inputs: A, B","G2"],["OR","Inputs: G2, G1","X"]
+  ],
+  "dp-2210-23-on24-q8":[
+   ["NOT","Input: H","NH"],["NOT","Input: A","NA"],["AND","Inputs: T, NH, NA","W"]
+  ],
+  "dp-2210-22-on23-q9":[
+   ["NAND","Inputs: A, B","G1"],["XOR","Inputs: B, C","G2"],["NOT","Input: G2","G3"],["OR","Inputs: G1, G3","Z"]
+  ],
+  "dp-2210-23-on23-q6":[
+   ["NOT","Inputs: A, B and C","NA, NB, NC"],["OR","Inputs: NA, NB","G1"],["OR","Inputs: G1, NC","X"]
+  ],
+  "dp-2210-13-on22-q5":[
+   ["AND","Inputs: B, C","G1"],["NOT","Input: C","NC"],["OR","Inputs: G1, NC","G2"],["NOR","Inputs: G2, B","G3"],["NOT","Input: A","NA"],["XOR","Inputs: G3, NA","X"]
+  ],
+  "dp-2210-12-on21-q11":[
+   ["AND","Inputs: A, B","G1"],["OR","Inputs: B, C","G2"],["NOT","Input: G2","G3"],["OR","Inputs: G1, G3","G4"],["NAND","Inputs: G4, C","X"]
+  ],
+  "dp-2210-12-on20-q4":[
+   ["NAND","Inputs: A, B","G1"],["AND","Inputs: B, C","G2"],["NOR","Inputs: G1, G2","G3"],["OR","Inputs: G3, C","X"]
+  ],
+  "dp-2210-13-on20-q10":[
+   ["NOT","Input: A","NA"],["AND","Inputs: B, NA","G1"],["OR","Inputs: A, C","G2"],["XOR","Inputs: G1, G2","X"]
+  ],
+  "dp-2210-12-mj18-q7a":[
+   ["NOT","Input: B","NB"],["AND","Inputs: A, NB","G1"],["NAND","Inputs: G1, C","G2"],["AND","Inputs: A, C","G3"],["OR","Inputs: G3, B","G4"],["XOR","Inputs: G2, G4","X"]
+  ],
+  "dp-2210-13-on18-q10b":[
+   ["NOT","Input: C","NC"],["AND","Inputs: A, B","G1"],["OR","Inputs: A, NC","G2"],["AND","Inputs: G1, G2","G3"],["AND","Inputs: B, NC","G4"],["OR","Inputs: G3, G4","X"]
+  ],
+  "dp-2210-13-on19-q4a":[
+   ["NOT","Input: T","NT"],["AND","Inputs: P, NT","G1"],["AND","Inputs: T, A","G2"],["OR","Inputs: G1, G2","X"]
+  ],
+  "dp-2210-12-on22-q7b":[
+   ["AND","Inputs: A, B","Output"]
+  ]
+ };
+ Object.keys(gates).forEach(id=>{
+  const q=window.topicalQuestions.find(item=>item.id===id);
+  if(!q)return;
+  const items=gates[id].map(([gate,inputs,output])=>gate+"~"+inputs+"~"+output);
+  q.markScheme+="\\n\\nLogic-gate connection guide:\\n[[GATES|"+items.join("|")+"]]";
+ });
+
+ Object.keys(sections).forEach(id=>{
+  const q=window.topicalQuestions.find(item=>item.id===id);
+  if(!q)return;
+  sections[id].forEach(section=>{
+   const marker="ANSWER TABLE: "+section.label;
+   if(!q.markScheme.includes(marker)){
+    q.markScheme+="\\n\\n"+marker+"\\n"+section.content;
+   }
+  });
+ });
+})();
+
+
+(function completeRemainingVisualGuides(){
+ const map=new Map(window.topicalQuestions.map(q=>[q.id,q]));
+ const removeGateGuide=id=>{
+  const q=map.get(id);if(!q)return;
+  q.markScheme=q.markScheme.replace(/\\n\\nLogic-gate connection guide:\\n\\[\\[GATES\\|[^\\n]*\\]\\]/,"");
+ };
+ // Remove gate diagrams that do not match the actual drawing request and correct the gate chains.
+ removeGateGuide("dp-2210-23-on24-q3");
+ removeGateGuide("dp-2210-12-on22-q7b");
+ const replaceGateGuide=(id,items)=>{
+  const q=map.get(id);if(!q)return;
+  removeGateGuide(id);
+  q.markScheme+="\\n\\nLogic-gate connection guide:\\n[[GATES|"+items.join("|")+"]]";
+ };
+ replaceGateGuide("dp-2210-23-on24-q8",[
+  "NOT~Input: H~NH",
+  "NOT~Input: A~NA",
+  "AND~Inputs: T, NH~G1",
+  "AND~Inputs: G1, NA~W"
+ ]);
+ replaceGateGuide("dp-2210-23-on23-q6",[
+  "NOT~Input: A~NA",
+  "NOT~Input: B~NB",
+  "NOT~Input: C~NC",
+  "OR~Inputs: NA, NB~G1",
+  "OR~Inputs: G1, NC~X"
+ ]);
+ const addText=(id,text)=>{
+  const q=map.get(id);if(q&&!q.markScheme.includes(text))q.markScheme+="\\n\\n"+text;
+ };
+ addText("dp-2210-23-on24-q3",
+  "Logic-gate symbol matching table:\\n|Gate|Symbol description|\\n|---|---|\\n|AND|AND-shaped gate; no inversion bubble at the output.|\\n|NAND|AND-shaped gate with an inversion bubble at the output.|\\n|NOR|OR-shaped gate with an inversion bubble at the output.|\\n|XOR|OR-shaped gate with an extra curved line on the input side.|\\n|Unused symbol|OR gate without an inversion bubble or extra input curve.|");
+ addText("dp-2210-12-mj20-q4",
+  "Replacement gate symbols:\\n|Required replacement|Symbol description|\\n|---|---|\\n|NAND|AND-shaped gate with an inversion bubble at the output.|\\n|NOR|OR-shaped gate with an inversion bubble at the output.|");
+
+ const flows={
+  "dp-2210-22-mj26-q6":["Adjacent repeated-letter algorithm",[
+   "Start~Input a word",
+   "Initialise~Set Count to 0 and NumLetter to the first character position",
+   "Compare~Compare the current character with the next character",
+   "Decision~If the two adjacent characters match, increment Count",
+   "Loop~Advance NumLetter and repeat until the end of the word",
+   "Output~Display Count and ask whether another word should be processed"
+  ]],
+  "dp-2210-22-mj24-q9":["Descending bubble-sort process",[
+   "Start~Use the supplied array List[1:5]",
+   "Compare~Compare adjacent list elements",
+   "Decision~If the pair is in the wrong order, swap them",
+   "Pass~Continue through the array and repeat passes while swaps occur",
+   "Output~Display the descending array: 20, 17, 15, 9, 5"
+  ]],
+  "dp-2210-21-mj24-q6":["Median-finding process",[
+   "Input~Read the limit and the specified number of values into an array",
+   "Sort~Use bubble sort to arrange the values in ascending order",
+   "Find middle~Calculate the middle array position",
+   "Output~Display the value at the middle position (median = 60)"
+  ]],
+  "dp-2210-21-mj23-q7":["Linear-search process",[
+   "Input~Read the letter to search for",
+   "Initialise~Set Pointer to the first array position",
+   "Compare~Compare the stored letter with the input",
+   "Decision~If it matches, output the corresponding phonetic word",
+   "Loop~Otherwise increase Pointer and continue until found/end of array",
+   "Continue?~Ask whether another letter should be processed"
+  ]],
+  "dp-2210-22-mj23-q9":["Ascending bubble-sort process",[
+   "Start~Use X[1:5] = 10, 1, 5, 7, 11",
+   "Compare~Compare neighbouring values",
+   "Decision~Swap the pair if it is in the wrong order",
+   "Pass~Repeat passes until a pass makes no swaps",
+   "Output~Sorted array: 1, 5, 7, 10, 11"
+  ]],
+  "dp-2210-22-mj22-q4":["Temperature-checking process",[
+   "Input~Read a temperature",
+   "Decision~If input is −1, stop",
+   "Decision~If temperature is above 86, classify as Too Hot",
+   "Decision~If temperature is below 63, classify as Too Cold",
+   "Otherwise~Count it as a temperature that can be served",
+   "Repeat~Update the counters and read the next temperature"
+  ]],
+  "dp-2210-22-mj21-q4":["Password-checking process",[
+   "Input~Read the password twice",
+   "Length check~Reject if the password is shorter than eight characters",
+   "Match check~Reject if the two entries do not match",
+   "Output~Display Accept only when the length is valid and entries match",
+   "Stop check~An input of 999 terminates the process"
+  ]],
+  "dp-2210-21-mj21-q1c":["Preventing duplicate votes",[
+   "Input~Prompt for and read the unique voter number",
+   "Validate~Check that the number is in a valid format/range and belongs to a voter",
+   "Search~Look for the number in StudentNumbers[]",
+   "Decision~If found, display the already-voted message and block another vote",
+   "Otherwise~Store the voter number in the data structure",
+   "Continue~Allow the student to cast a vote; do not store the vote itself in this structure"
+  ]],
+  "dp-2210-21-mj21-q5":["Range-checking process",[
+   "Input~Read a value",
+   "Stop check~If the value is −1, terminate",
+   "Range check~Check whether the value is from 50 to 100 inclusive",
+   "Classify~50 and 100 are extreme; values between them are normal",
+   "Reject~Values outside the range are abnormal",
+   "Repeat~Process the next input"
+  ]],
+  "dp-2210-21-mj22-q4":["Pass/fail array flow",[
+   "Initialise~Set Count, PassCount and FailCount to their starting values",
+   "Input~Read Score",
+   "Decision~Is Score at least 50?",
+   "Pass branch~Store Score in Pass[PassCount] and increment PassCount",
+   "Fail branch~Store Score in Fail[FailCount] and increment FailCount",
+   "Loop~Increment Count and repeat until 60 results have been processed"
+  ]],
+  "dp-2210-21-mj22-q5":["Three-digit first/last digit test",[
+   "Input~Read the limit and then that number of values",
+   "Range check~Check whether each value is between 100 and 999",
+   "Extract~Find the first and last digits of an in-range value",
+   "Decision~If first digit equals last digit, output the value",
+   "Loop~Repeat until the limit number of values has been processed"
+  ]],
+  "dp-2210-22-on25-q5":["Code-store flow",[
+   "Input~Read a code",
+   "Length check~Check that it contains exactly four characters",
+   "Search~Check whether the code already appears in CodeStore[1:6]",
+   "Duplicate?~If found, display the already-used message",
+   "Space?~If a free element exists, store the code in the lowest available position",
+   "Full?~If no free element exists, display the code-store-full message"
+  ]],
+  "dp-2210-22-on24-q7":["Factorial algorithm",[
+   "Input~Read Value",
+   "Stop check~If Value is −1, terminate without output",
+   "Initialise~Set Answer to Value and Count to Value − 1",
+   "Loop~Multiply Answer by Count and decrement Count until 1",
+   "Output~Display Answer (120 for 5; 720 for 6)"
+  ]],
+  "dp-2210-22-on23-q6":["Grouped-total algorithm",[
+   "Input~Read the next value",
+   "Stop check~If value is −1, terminate",
+   "Group end~If value is 0, output the current total and average, then reset for the next group",
+   "Accumulate~Otherwise add the value to Total and increment Count",
+   "Repeat~Continue reading values until termination"
+  ]],
+  "dp-2210-23-on23-q8":["Batch quality-check algorithm",[
+   "Input~Read whether a part is accepted (Y) or rejected (N)",
+   "Count~Increment Accepted or Rejected",
+   "Stop condition~Continue until Accepted reaches 10",
+   "Calculate~Percentage rejected = Rejected ÷ Accepted × 100",
+   "Output~Display the rejection result/message"
+  ]],
+  "dp-2210-22-on21-q5":["Two-list totals algorithm",[
+   "Input~Read List number and Value",
+   "Stop check~If List is −1, terminate",
+   "List = 1~Add Value to List1 total",
+   "List = 2~Add Value to List2 total",
+   "Otherwise~Display Input Error and do not change either total",
+   "Output~Display both totals and identify the greater list"
+  ]],
+  "dp-2210-22-on20-q5":["Descending bubble-sort process",[
+   "Initialise~Use the starting Num[0:4] array",
+   "Compare~Compare Num[Count] with Num[Count + 1]",
+   "Decision~If the left value is smaller, swap the adjacent values",
+   "Pass~Repeat until a complete pass makes no swaps",
+   "Output~Final array: 56, 45, 30, 15, 12"
+  ]],
+  "dp-2210-23-on20-q4":["Divisibility-check process",[
+   "Input~Read Y and Z",
+   "Calculate~Use MOD to find the remainder when the larger value is divided by the smaller",
+   "Decision~If the remainder is 0, report Valid",
+   "Otherwise~Report Invalid",
+   "Repeat~Process the next pair of values"
+  ]],
+  "dp-2210-22-on19-q3a":["Rope-batch validation",[
+   "Input~Read each of the ten rope lengths",
+   "Range check~Check whether the length is strictly between 24.9 and 25.1",
+   "Reject counter~Increment Reject for a value outside the range",
+   "Repeat~Continue until all ten readings have been checked",
+   "Decision~Accept only if at most one reading was rejected"
+  ]]
+ };
+ Object.keys(flows).forEach(id=>{
+  const q=map.get(id);if(!q)return;
+  const [label,items]=flows[id];
+  const line="[[FLOW|"+items.join("|")+"]]";
+  if(!q.markScheme.includes(line))q.markScheme+="\\n\\n"+label+":\\n"+line;
+ });
+})();
+
+
+(function tidyLogicDiagramGuides(){
+ const map=new Map(window.topicalQuestions.map(q=>[q.id,q]));
+ const removeGuides=q=>{
+  const lines=q.markScheme.split("\n"),out=[];
+  for(let i=0;i<lines.length;i++){
+   if(lines[i].trim()==="Logic-gate connection guide:"&&lines[i+1]?.startsWith("[[GATES|")){
+    i++;continue;
+   }
+   out.push(lines[i]);
+  }
+  q.markScheme=out.join("\n");
+ };
+ ["dp-2210-23-on24-q3","dp-2210-23-on24-q8","dp-2210-23-on23-q6","dp-2210-12-on22-q7b"].forEach(id=>{
+  const q=map.get(id);if(q)removeGuides(q);
+ });
+ const append=(id,items)=>{
+  const q=map.get(id);if(!q)return;
+  q.markScheme+="\n\nLogic-gate connection guide:\n[[GATES|"+items.join("|")+"]]";
+ };
+ append("dp-2210-23-on24-q8",[
+  "NOT~Input: H~NH",
+  "NOT~Input: A~NA",
+  "AND~Inputs: T, NH~G1",
+  "AND~Inputs: G1, NA~W"
+ ]);
+ append("dp-2210-23-on23-q6",[
+  "NOT~Input: A~NA",
+  "NOT~Input: B~NB",
+  "NOT~Input: C~NC",
+  "OR~Inputs: NA, NB~G1",
+  "OR~Inputs: G1, NC~X"
+ ]);
+})();
+
+
+(function ensureSingleCorrectLogicGuide(){
+ const map=new Map(window.topicalQuestions.map(q=>[q.id,q]));
+ const newline=String.fromCharCode(10);
+ const removeAll=id=>{
+  const q=map.get(id);if(!q)return;
+  const lines=q.markScheme.split(newline),kept=[];
+  for(let i=0;i<lines.length;i++){
+   if(lines[i].trim()==="Logic-gate connection guide:"&&lines[i+1]?.startsWith("[[GATES|")){
+    i++;continue;
+   }
+   kept.push(lines[i]);
+  }
+  q.markScheme=kept.join(newline);
+ };
+ const addOne=(id,items)=>{
+  const q=map.get(id);if(!q)return;
+  removeAll(id);
+  q.markScheme+=newline+newline+"Logic-gate connection guide:"+newline+"[[GATES|"+items.join("|")+"]]";
+ };
+ ["dp-2210-23-on24-q3","dp-2210-23-on24-q8","dp-2210-23-on23-q6","dp-2210-12-on22-q7b"].forEach(removeAll);
+ addOne("dp-2210-23-on24-q8",[
+  "NOT~Input: H~NH","NOT~Input: A~NA",
+  "AND~Inputs: T, NH~G1","AND~Inputs: G1, NA~W"
+ ]);
+ addOne("dp-2210-23-on23-q6",[
+  "NOT~Input: A~NA","NOT~Input: B~NB","NOT~Input: C~NC",
+  "OR~Inputs: NA, NB~G1","OR~Inputs: G1, NC~X"
+ ]);
+})();
+
+
+(function normalizeAndDeduplicateLogicGuides(){
+ const map=new Map(window.topicalQuestions.map(q=>[q.id,q]));
+ const newline=String.fromCharCode(10);
+ const slashN=String.fromCharCode(92)+"n";
+ const normalize=id=>{
+  const q=map.get(id);if(!q)return;
+  q.markScheme=q.markScheme.split(slashN).join(newline);
+  const lines=q.markScheme.split(newline);
+  q.markScheme=lines.filter(line=>line.trim()!=="Logic-gate connection guide:"&&!line.startsWith("[[GATES|")).join(newline);
+ };
+ ["dp-2210-23-on24-q3","dp-2210-23-on24-q8","dp-2210-23-on23-q6","dp-2210-12-on22-q7b"].forEach(normalize);
+ const append=(id,items)=>{
+  const q=map.get(id);if(!q)return;
+  q.markScheme+=newline+newline+"Logic-gate connection guide:"+newline+"[[GATES|"+items.join("|")+"]]";
+ };
+ append("dp-2210-23-on24-q8",[
+  "NOT~Input: H~NH","NOT~Input: A~NA",
+  "AND~Inputs: T, NH~G1","AND~Inputs: G1, NA~W"
+ ]);
+ append("dp-2210-23-on23-q6",[
+  "NOT~Input: A~NA","NOT~Input: B~NB","NOT~Input: C~NC",
+  "OR~Inputs: NA, NB~G1","OR~Inputs: G1, NC~X"
+ ]);
+})();
