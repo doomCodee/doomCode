@@ -11,20 +11,7 @@ const topics = [
  {id:10,name:"Boolean logic",sub:["Logic gates and symbols","Logic expressions","Truth tables and logic circuits"],desc:"Logic gates, truth tables, expressions and circuits."}
 ];
 
-const sampleQuestions = [
- {id:"q1",topic:1,sub:"Data storage and compression",difficulty:"Medium",text:"A bitmap image has a resolution of 800 × 600 pixels and a colour depth of 8 bits. What is its uncompressed file size in bytes?",options:["60,000 bytes","480,000 bytes","3,840,000 bytes","4,800,000 bytes"],answer:2,explanation:"800 × 600 × 8 = 3,840,000 bits. Divide by 8 to convert bits to bytes: 480,000 bytes."},
- {id:"q2",topic:2,sub:"Methods of error detection",difficulty:"Easy",text:"Which method can be used to check whether a block of transmitted data has changed?",options:["Checksum","Compression","Encryption","Packet switching"],answer:0,explanation:"A checksum is calculated from the data and checked by the receiver to help detect transmission errors."},
- {id:"q3",topic:3,sub:"Computer architecture",difficulty:"Medium",text:"Which CPU component carries out arithmetic and logical operations?",options:["Control unit","ALU","Cache","Program counter"],answer:1,explanation:"The arithmetic logic unit (ALU) performs arithmetic calculations and logical operations."},
- {id:"q4",topic:4,sub:"Types of software",difficulty:"Easy",text:"Which type of software manages the hardware and provides a platform for applications?",options:["Utility software","Application software","Operating system","Word processor"],answer:2,explanation:"An operating system manages computer resources and provides services for application software."},
- {id:"q5",topic:5,sub:"The internet and the World Wide Web",difficulty:"Medium",text:"What is the main role of a URL?",options:["To identify the location of a resource","To encrypt a file","To allocate an IP address","To compress a web page"],answer:0,explanation:"A URL identifies the address/location of a resource on the internet."},
- {id:"q6",topic:6,sub:"Automated systems",difficulty:"Medium",text:"In an automated control system, what is the purpose of a sensor?",options:["To perform an action","To detect a physical condition","To display the final output","To store the program"],answer:1,explanation:"A sensor measures or detects a physical input, such as temperature or light, and sends data to the control system."},
- {id:"q7",topic:7,sub:"Searching and sorting",difficulty:"Medium",text:"Which search method repeatedly checks the middle item of a sorted list and halves the search area?",options:["Linear search","Bubble sort","Binary search","Insertion sort"],answer:2,explanation:"Binary search checks the middle item of a sorted list and repeatedly halves the remaining search range."},
- {id:"q8",topic:8,sub:"Programming concepts",difficulty:"Easy",text:"Which programming construct is used to choose between alternative paths based on a condition?",options:["Sequence","Selection","Iteration","Declaration"],answer:1,explanation:"Selection uses a condition to decide which path or block of instructions should run."},
- {id:"q9",topic:9,sub:"Database concepts",difficulty:"Medium",text:"What is the purpose of a primary key in a database table?",options:["To uniquely identify each record","To sort every field alphabetically","To encrypt the table","To create a backup"],answer:0,explanation:"A primary key uniquely identifies each record in a table."},
- {id:"q10",topic:10,sub:"Logic gates and symbols",difficulty:"Easy",text:"What is the output of an AND gate when its inputs are 1 and 0?",options:["0","1","10","Undefined"],answer:0,explanation:"An AND gate outputs 1 only when all its inputs are 1. With inputs 1 and 0, the output is 0."}
-];
-
-const allQuestions = [...sampleQuestions, ...(window.topicalQuestions || [])];
+const allQuestions = (window.topicalQuestions || []).filter(q => q && q.type === "written" && !q.isMCQ);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "doomcode-prototype-v1";
@@ -32,7 +19,6 @@ let state = loadState();
 let currentDrill = null;
 let currentIndex = 0;
 let answers = {};
-let writtenScores = {};
 
 function loadState(){try{return JSON.parse(localStorage.getItem(storeKey))||{attempts:[],saved:[],drills:[]}}catch{return {attempts:[],saved:[],drills:[]}}}
 function saveState(){localStorage.setItem(storeKey,JSON.stringify(state))}
@@ -61,7 +47,7 @@ $("#toggleAllTopics").addEventListener("click",()=>{const all=$$(".topic-select"
 function selectTopic(id){$$(".topic-select").forEach(x=>x.checked=Number(x.value)===id);updateSummary();$("#page-create").scrollIntoView({behavior:"smooth"})}
 updateSummary();
 
-function startDrill(savedConfig){const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};let pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));if(!pool.length){toast("No questions match those settings yet.");return}const qs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(config.count,30));if(qs.length<config.count)toast(`Only ${qs.length} unique questions match this selection.`);currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};currentIndex=0;answers={};writtenScores={};$("#attemptTitle").textContent=currentDrill.name;$("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";showPage("attempt");renderAttempt()}
+function startDrill(savedConfig){const config=savedConfig||{topics:selectedTopics(),difficulties:selectedDifficulties(),mode:$('input[name="mode"]:checked').value,count:Number($("#questionCount").value)||10,name:$("#drillName").value.trim()||"Untitled drill"};let pool=allQuestions.filter(q=>config.topics.includes(q.topic)&&config.difficulties.includes(q.difficulty));if(!pool.length){toast("No questions match those settings yet.");return}const qs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(config.count,30));if(qs.length<config.count)toast(`Only ${qs.length} unique questions match this selection.`);currentDrill={...config,count:qs.length,questions:qs,started:Date.now()};currentIndex=0;answers={};$("#attemptTitle").textContent=currentDrill.name;$("#attemptKicker").textContent=currentDrill.mode==="timed"?"TIMED DRILL":"PRACTICE DRILL";showPage("attempt");renderAttempt()}
 $("#startDrill").addEventListener("click",()=>startDrill());
 function renderAttempt(){
  const q=currentDrill.questions[currentIndex],topic=topics.find(t=>t.id===q.topic);
@@ -89,8 +75,24 @@ function showFeedback(q,answer){const correct=answer===q.answer;$("#answerFeedba
 $("#nextQuestion").addEventListener("click",()=>{const q=currentDrill.questions[currentIndex];if(q.type==="written"){const response=$("#writtenResponse").value.trim(),score=$("#writtenScore").value;if(!response){toast("Write your answer before continuing.");return}if(score===""){toast("Reveal the mark scheme and enter your self-awarded mark first.");return}answers[currentIndex]=response;writtenScores[currentIndex]=Math.min(q.marks,Math.max(0,Number(score)));}else if(answers[currentIndex]===undefined){toast("Choose an answer first.");return}if(currentIndex<currentDrill.questions.length-1){currentIndex++;renderAttempt()}else finishDrill()});
 $("#bookmarkQuestion").addEventListener("click",()=>{const id=currentDrill.questions[currentIndex].id;if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);else state.saved.push(id);saveState();renderAttempt();toast(state.saved.includes(id)?"Question saved":"Bookmark removed")});
 $("#finishDrill").addEventListener("click",finishDrill);
-function finishDrill(){if(!currentDrill)return;const total=currentDrill.questions.length,correct=currentDrill.questions.filter((q,i)=>q.type==="written"?Number(writtenScores[i])===q.marks:answers[i]===q.answer).length;const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,correct,accuracy:Math.round(correct/total*100),date:new Date().toISOString(),answers:currentDrill.questions.map((q,i)=>({id:q.id,answer:answers[i]??null,marksAwarded:writtenScores[i]??null,correct:q.type==="written"?Number(writtenScores[i])===q.marks:answers[i]===q.answer}))};state.attempts.unshift(record);state.drills.unshift({name:currentDrill.name,topics:currentDrill.topics,difficulties:currentDrill.difficulties,mode:currentDrill.mode,count:currentDrill.count});currentDrill.questions.forEach((q,i)=>{if(answers[i]!==undefined&&answers[i]!==q.answer&&!state.saved.includes(q.id))state.saved.push(q.id)});saveState();currentDrill=null;toast(`Drill complete: ${correct}/${total} correct`);showPage("analytics")}
-function renderAnalytics(){const attempted=state.attempts.reduce((n,a)=>n+a.total,0),correct=state.attempts.reduce((n,a)=>n+a.correct,0),accuracy=attempted?Math.round(correct/attempted*100):0;$("#analyticsStats").innerHTML=[["Questions attempted",attempted],["Overall accuracy",accuracy+"%"],["Completed drills",state.attempts.length]].map(x=>`<div class="analytics-stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");$("#analyticsTopics").innerHTML=topics.map(t=>{const qs=allQuestions.filter(q=>q.topic===t.id);let tries=0,hits=0;state.attempts.forEach(a=>a.answers.forEach(ans=>{if(qs.some(q=>q.id===ans.id)){tries++;if(ans.correct)hits++}}));const pct=tries?Math.round(hits/tries*100):0;return `<div class="analytics-topic"><span>${t.name}</span><div class="bar-track"><span style="width:${pct}%"></span></div><b>${tries?pct+"%":"—"}</b></div>`}).join("")}
+function finishDrill(){
+ if(!currentDrill)return;
+ const total=currentDrill.questions.length,revealed=currentDrill.questions.filter((q,i)=>answers[i]===true).length;
+ const record={name:currentDrill.name,topics:currentDrill.topics,mode:currentDrill.mode,total,revealed,date:new Date().toISOString(),answers:currentDrill.questions.map((q,i)=>({id:q.id,revealed:answers[i]===true}))};
+ state.attempts.unshift(record);
+ state.drills.unshift({name:currentDrill.name,topics:currentDrill.topics,difficulties:currentDrill.difficulties,mode:currentDrill.mode,count:currentDrill.count});
+ saveState();currentDrill=null;toast(`Drill complete: ${revealed}/${total} mark schemes revealed`);showPage("analytics");
+}
+function renderAnalytics(){
+ const attempted=state.attempts.reduce((n,a)=>n+a.total,0),revealed=state.attempts.reduce((n,a)=>n+(a.revealed||0),0);
+ $("#analyticsStats").innerHTML=[["Questions reviewed",attempted],["Mark schemes revealed",revealed],["Completed drills",state.attempts.length]].map(x=>`<div class="analytics-stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
+ $("#analyticsTopics").innerHTML=topics.map(t=>{
+   const qs=allQuestions.filter(q=>q.topic===t.id);let tries=0,opens=0;
+   state.attempts.forEach(a=>(a.answers||[]).forEach(ans=>{if(qs.some(q=>q.id===ans.id)){tries++;if(ans.revealed)opens++}}));
+   const pct=tries?Math.round(opens/tries*100):0;
+   return `<div class="analytics-topic"><span>${t.name}</span><div class="bar-track"><span style="width:${pct}%"></span></div><b>${tries?pct+"%":"—"}</b></div>`;
+ }).join("");
+}
 function renderDrills(){if(!state.drills.length){$("#myDrillsList").innerHTML='<div class="empty-state">No drills created yet. Build your first custom drill to see it here.</div>';return}$("#myDrillsList").innerHTML=state.drills.map((d,i)=>`<div class="saved-item"><div><strong>${escapeHtml(d.name)}</strong><small>${d.topics.length} topics · ${d.mode} mode · ${d.count} questions planned</small></div><button data-restart="${i}">Use this setup</button></div>`).join("");$$("[data-restart]").forEach(b=>b.addEventListener("click",()=>{const d=state.drills[Number(b.dataset.restart)];$$(".topic-select").forEach(x=>x.checked=d.topics.includes(Number(x.value)));$$(".difficulty-row input").forEach(x=>x.checked=d.difficulties.includes(x.value));$('input[name="mode"][value="'+d.mode+'"]').checked=true;$("#questionCount").value=d.count;$("#drillName").value=d.name;$$('.choice-card').forEach(c=>{const i=c.querySelector('input[name="mode"]');if(i)c.classList.toggle("selected",i.checked)});updateSummary();showPage("create")}))}
 function renderReview(){const qs=allQuestions.filter(q=>state.saved.includes(q.id));if(!qs.length){$("#reviewList").innerHTML='<div class="empty-state">No saved questions yet. Save a question during a drill or answer incorrectly to collect it here.</div>';return}$("#reviewList").innerHTML=qs.map(q=>`<div class="saved-item"><div><strong>${escapeHtml(q.text)}</strong><small>${topics.find(t=>t.id===q.topic).name} · ${q.difficulty}</small></div><button data-remove="${q.id}">Remove</button></div>`).join("");$$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.saved=state.saved.filter(x=>x!==b.dataset.remove);saveState();renderReview()}))}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
