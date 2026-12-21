@@ -93,33 +93,35 @@ function saveCurrentMark(){
  const nav=$("[data-goto=\""+currentIndex+"\"]");if(nav)nav.classList.add("marked");
  return true;
 }
-function formatQuestionText(value){
- return String(value||"")
-  .replace(/\r\n?/g,"\n")
-  .replace(/[ \t]+/g," ")
-  .replace(/[ \t]*\n[ \t]*/g,"\n")
-  // Put Cambridge lettered and roman-numbered sub-questions on separate paragraphs,
-  // including labels that were accidentally joined to the previous sentence.
-  .replace(/([^\n])\s+(\([a-h]\)(?:\([ivx]+\))?)(?=\s)/gi,"$1\n\n$2")
-  .replace(/([^\n])\s+(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\))(?=\s)/g,"$1\n\n$2")
-  // Source papers often use single newlines for distinct question statements.
-  .replace(/\n+/g,"\n\n")
-  .replace(/\n{3,}/g,"\n\n")
+function normalizeExamText(value){
+ return String(value??"")
+  .replace(/\\r\\n?/g,"\\n")
+  .replace(/\\\\n/g,"\\n")
+  .replace(/\\\\r/g,"\\n")
+  .replace(/[ \\t]+/g," ")
+  .replace(/[ \\t]*\\n[ \\t]*/g,"\\n")
   .trim();
 }
-
-function formatMarkScheme(value){
- return String(value||"Mark scheme not available for this question yet.")
-  .replace(/\r\n?/g,"\n")
-  // Split separate marking points so they are not buried in one paragraph.
-  .replace(/;\s*/g,";\n  • ")
-  // Give each part its own visual section.
-  .replace(/([^\n])\s+(\([a-h]\)(?:\([ivx]+\))?)(?=\s)/gi,"$1\n\n$2")
-  .replace(/([^\n])\s+(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\))(?=\s)/g,"$1\n\n$2")
-  .replace(/\n(?=(?:\([a-h]\)|\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)))/g,"\n\n")
-  .replace(/\n(?=Example(?: pseudocode)?\s*:)/gi,"\n\n")
-  .replace(/\n{3,}/g,"\n\n")
-  .trim();
+function splitExamBlocks(value){
+ const text=normalizeExamText(value)
+  .replace(/([^\\n])\\s+(?=\\([a-h]\\)(?:\\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\\))?\\s)/gi,"$1\\n")
+  .replace(/([^\\n])\\s+(?=\\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\\)\\s)/g,"$1\\n");
+ return text.split(/\\n+/).map(line=>line.trim()).filter(Boolean);
+}
+function formatQuestionHtml(value){
+ return splitExamBlocks(value).map(line=>{
+  const safe=escapeHtml(line).replace(/(\\[(?:\\d+)\\])/g,'<strong class="exam-marks">$1</strong>');
+  return '<p class="exam-paragraph">'+safe+'</p>';
+ }).join("");
+}
+function formatMarkSchemeHtml(value){
+ return splitExamBlocks(value||"Mark scheme not available for this question yet.").map(line=>{
+  const safe=escapeHtml(line)
+   .replace(/(\\[(?:\\d+)\\])/g,'<strong class="exam-marks">$1</strong>')
+   .replace(/^(\\([a-h]\\)(?:\\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\\))?)/i,'<strong class="exam-part-label">$1</strong>')
+   .replace(/^•\\s*/,'<span class="exam-bullet">•</span> ');
+  return '<p class="exam-paragraph">'+safe+'</p>';
+ }).join("");
 }
 
 function renderAttempt(){
@@ -129,7 +131,7 @@ function renderAttempt(){
  $("#attemptProgress").textContent=`Question ${currentIndex+1} of ${currentDrill.questions.length}`;
  $("#attemptTopic").textContent=(topic?topic.name:"Computer Science").toUpperCase()+" · "+(q.sub||"TOPICAL QUESTION").toUpperCase();
  $("#attemptDifficulty").textContent=(q.difficulty||"PAPER").toUpperCase();
- $("#attemptQuestion").textContent=formatQuestionText(q.text);
+ $("#attemptQuestion").innerHTML=formatQuestionHtml(q.text);
  $("#attemptAnswers").innerHTML=`<div class="question-mark-area">
    <div class="question-mark-meta">${total} marks available</div>
    <section class="self-marking-panel" aria-label="Mark your answer">
@@ -138,7 +140,7 @@ function renderAttempt(){
     <p class="mark-entry-feedback" id="markEntryFeedback" role="status">${hasMark?`Saved mark: ${savedMark} / ${total}`:`Enter a whole number from 0 to ${total}. Leave blank to skip marking.`}</p>
    </section>
    <button class="btn btn-outline reveal-mark-scheme" type="button" id="revealMarkScheme" aria-expanded="${alreadyRevealed}">${alreadyRevealed?"Hide mark scheme":"Reveal mark scheme"} <span>${alreadyRevealed?"−":"＋"}</span></button>
-   <section class="markscheme-panel readable-markscheme" id="markSchemePanel" ${alreadyRevealed?"":"hidden"} aria-label="Mark scheme"><div class="markscheme-heading">MARK SCHEME</div><pre class="markscheme-content">${escapeHtml(formatMarkScheme(q.markScheme))}</pre></section>
+   <section class="markscheme-panel readable-markscheme" id="markSchemePanel" ${alreadyRevealed?"":"hidden"} aria-label="Mark scheme"><div class="markscheme-heading">MARK SCHEME</div><div class="markscheme-content exam-content">${formatMarkSchemeHtml(q.markScheme)}</div></section>
  </div>`;
  $("#earnedMarks").addEventListener("input",()=>{$("#earnedMarks").removeAttribute("aria-invalid");$("#markEntryFeedback").classList.remove("mark-entry-error");$("#markEntryFeedback").textContent="Enter a whole number from 0 to "+total+".";});
  $("#saveEarnedMark").addEventListener("click",()=>{if(saveCurrentMark())toast(Object.prototype.hasOwnProperty.call(earnedMarks,currentIndex)?"Mark saved":"Mark cleared");});
@@ -186,11 +188,11 @@ function renderReview(){
   const topic=topics.find(t=>t.id===q.topic);
   return `<article class="saved-question-card">
    <div class="saved-question-meta">${escapeHtml(q.paper||"Cambridge past paper")} · ${escapeHtml(topic?topic.name:"Computer Science")} · ${q.marks??"—"} marks</div>
-   <pre class="saved-question-text">${escapeHtml(formatQuestionText(q.text))}</pre>
+   <div class="saved-question-text exam-content">${formatQuestionHtml(q.text)}</div>
    <button class="btn btn-outline review-reveal-button" type="button" data-review-reveal="${escapeHtml(q.id)}" aria-expanded="false">Reveal mark scheme <span>＋</span></button>
    <section class="markscheme-panel readable-markscheme review-mark-panel" data-review-panel="${escapeHtml(q.id)}" hidden>
     <div class="markscheme-heading">MARK SCHEME</div>
-    <pre class="markscheme-content">${escapeHtml(formatMarkScheme(q.markScheme))}</pre>
+    <div class="markscheme-content exam-content">${formatMarkSchemeHtml(q.markScheme)}</div>
    </section>
    <div class="saved-question-actions"><button class="small-outline" type="button" data-remove="${escapeHtml(q.id)}">Remove from saved</button></div>
   </article>`;
