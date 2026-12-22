@@ -563,6 +563,39 @@ function renderQuestionDiagram(kind){
     <g transform="translate(0 300)"><path d="M535 372 H580 M535 391 H580 M580 362 H612 A30 29 0 0 1 612 420 H580 Z"/><circle cx="648" cy="391" r="6"/><path d="M654 391 H710"/></g>
    </g>
   </svg>`,
+  "bubble-sort-flowchart-mj23-22-q9":`<svg viewBox="0 0 1050 1180" role="img" aria-label="May June 2023 Paper 22 Question 9 flowchart: bubble sort X[1] to X[5] into ascending order">
+   <defs><marker id="qd-s23-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.4"/></marker></defs>
+   <g class="qd-flow qd-s23-sort">
+    <rect class="qd-term" x="390" y="18" width="190" height="58" rx="29"/><text x="485" y="55">START</text>
+    <path class="qd-line" d="M485 76 V110"/>
+    <rect x="350" y="110" width="270" height="90"/><text x="485" y="145">F ← 0</text><text x="485" y="177">C ← 1</text>
+    <path class="qd-line" d="M485 200 V240"/>
+    <polygon points="485,240 670,335 485,430 300,335"/><text x="485" y="325">IS X[C] &lt;</text><text x="485" y="355">X[C + 1] ?</text>
+    <text class="qd-branch" x="530" y="455">YES</text>
+    <path class="qd-line" d="M485 430 V492"/>
+    <path class="qd-line" d="M670 335 H755" marker-end="url(#qd-s23-arr)"/><text class="qd-branch" x="695" y="318">NO</text>
+    <rect x="755" y="292" width="260" height="58"/><text x="885" y="328">T ← X[C]</text>
+    <path class="qd-line" d="M885 350 V372"/>
+    <rect x="755" y="372" width="260" height="58"/><text x="885" y="408">X[C] ← X[C + 1]</text>
+    <path class="qd-line" d="M885 430 V452"/>
+    <rect x="755" y="452" width="260" height="58"/><text x="885" y="488">X[C + 1] ← T</text>
+    <path class="qd-line" d="M885 510 V532"/>
+    <rect x="755" y="532" width="260" height="58"/><text x="885" y="568">F ← 1</text>
+    <path class="qd-line" d="M755 561 H650 V492 H485" marker-end="url(#qd-s23-arr)"/>
+    <rect x="365" y="492" width="240" height="62"/><text x="485" y="530">C ← C + 1</text>
+    <path class="qd-line" d="M485 554 V595"/>
+    <polygon points="485,595 635,675 485,755 335,675"/><text x="485" y="684">IS C = 5 ?</text>
+    <path class="qd-line" d="M335 675 H210 V335 H300" marker-end="url(#qd-s23-arr)"/><text class="qd-branch" x="235" y="653">NO</text>
+    <path class="qd-line" d="M485 755 V800"/>
+    <polygon points="485,800 635,880 485,960 335,880"/><text x="485" y="888">IS F = 0 ?</text>
+    <path class="qd-line" d="M335 880 H125 V155 H350" marker-end="url(#qd-s23-arr)"/><text class="qd-branch" x="155" y="858">NO</text>
+    <path class="qd-line" d="M485 960 V1010"/><text class="qd-branch" x="510" y="990">YES</text>
+    <rect class="qd-term" x="390" y="1010" width="190" height="58" rx="29"/><text x="485" y="1047">STOP</text>
+    <text class="qd-note" x="700" y="640">NO branch: swap adjacent values</text>
+    <text class="qd-note" x="700" y="664">and set F ← 1.</text>
+    <text class="qd-note" x="700" y="920">If F is still 1, start another pass.</text>
+   </g>
+  </svg>`,
   "bubble-sort-flowchart":`<svg viewBox="0 0 980 1040" role="img" aria-label="Flowchart for a descending bubble sort">
    <defs><marker id="qd-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.2"/></marker></defs>
    <g class="qd-flow">
@@ -618,7 +651,7 @@ function renderQuestionDiagram(kind){
     <text x="145" y="30" class="qd-head">Flowchart symbol</text><text x="635" y="30" class="qd-head">Purpose</text>
     <g class="qd-flow-symbol">
      <rect x="35" y="50" width="320" height="80"/><rect x="125" y="65" width="130" height="50" fill="none"/><path d="M140 65 V115 M240 65 V115"/>
-     <rect x="35" y="150" width="320" height="80" rx="38"/><rect x="35" y="250" width="320" height="80"/><polygon points="195,240 330,290 195,340 60,290"/><rect x="35" y="350" width="320" height="80"/>
+     <rect x="35" y="150" width="320" height="80" rx="38"/><polygon points="195,240 330,290 195,340 60,290"/><rect x="35" y="350" width="320" height="80"/>
      <text x="195" y="102">Predefined process</text><text x="195" y="202">Terminator</text><text x="195" y="302">Decision</text><text x="195" y="402">Process</text>
     </g>
     <g class="qd-match-label">
