@@ -116,9 +116,10 @@ function updateSummary(){
   const timed=$('input[name="mode"]:checked').value==="timed";$("#timeSetting").hidden=!timed;$("#timeLimit").value=timeLimit();
   $("#summaryTopics").textContent=selected.length+" selected";
   $("#summaryMode").textContent=$('input[name="mode"]:checked').value==="timed"?"Timed, "+timeLimit()+" min":"Practice";
-  const count=Math.min(30,Math.max(1,Number($("#questionCount").value)||1));
-  $("#questionCount").value=count;
   const available=allQuestions.filter(q=>selected.includes(q.topic));
+  const count=Math.max(1,Math.min(available.length||1,Number($("#questionCount").value)||1));
+  $("#questionCount").max=String(Math.max(1,available.length));
+  $("#questionCount").value=count;
   $("#matchCount").textContent=selected.length?available.length+" questions currently available for this selection":"Choose at least one topic to configure your drill.";
   $("#startDrill").disabled=!selected.length||!available.length;
   $("#startDrill").textContent="Start drill →";
@@ -152,7 +153,7 @@ function startDrill(savedConfig){
  const selected=Array.isArray(raw.topics)?[...new Set(raw.topics.map(Number).filter(id=>topics.some(t=>t.id===id)))]:[];
  if(!selected.length){toast("Choose at least one Cambridge Computer Science topic first.");return;}
  const requested=Number(raw.count);
- const count=Math.min(30,Math.max(1,Number.isFinite(requested)?Math.floor(requested):10));
+ const count=Math.max(1,Number.isFinite(requested)?Math.floor(requested):10);
  const config={topics:selected,mode:raw.mode==="timed"?"timed":"practice",count,name:String(raw.name||"Untitled drill").trim().slice(0,80)||"Untitled drill",minutes:timeLimit(raw.minutes)};
  const pool=source.filter(q=>selected.includes(Number(q.topic)));
  if(!pool.length){toast("No questions match those settings yet.");return;}
@@ -377,7 +378,7 @@ function renderResults(){
 }
 function practise(ids,name){
  const qs=allQuestions.filter(q=>ids.includes(q.id));
- startDrill({ids,topics:qs.map(q=>q.topic),mode:"practice",count:Math.min(30,qs.length),name});
+ startDrill({ids,topics:qs.map(q=>q.topic),mode:"practice",count:qs.length,name});
 }
 function renderWeak(){
  const weak=subtopicScores(state.attempts.flatMap(a=>a.answers||[])).filter(s=>s.max>=10).slice(0,3);
@@ -422,7 +423,7 @@ function renderReview(){
   $("#reviewList").innerHTML='<div class="empty-state">No saved questions yet. Save a question during a drill to collect it here.</div>';
   return;
  }
- $("#reviewList").innerHTML=`<button class="btn btn-primary" type="button" id="practiseSaved">Practise ${Math.min(30,qs.length)} saved questions</button>`+qs.map(q=>{
+ $("#reviewList").innerHTML=`<button class="btn btn-primary" type="button" id="practiseSaved">Practise ${qs.length} saved questions</button>`+qs.map(q=>{
   const topic=topics.find(t=>t.id===q.topic);
   return `<article class="saved-question-card">
    <div class="saved-question-meta">${escapeHtml(q.paper||"Cambridge past paper")} · ${escapeHtml(topic?topic.name:"Computer Science")} · ${q.marks??"—"} marks</div>
@@ -435,7 +436,7 @@ function renderReview(){
    <div class="saved-question-actions"><button class="small-outline" type="button" data-remove="${escapeHtml(q.id)}">Remove from saved</button></div>
   </article>`;
  }).join("");
- $("#practiseSaved").addEventListener("click",()=>startDrill({ids:qs.map(q=>q.id),topics:qs.map(q=>q.topic),mode:"practice",count:30,name:"Saved questions"}));
+ $("#practiseSaved").addEventListener("click",()=>startDrill({ids:qs.map(q=>q.id),topics:qs.map(q=>q.topic),mode:"practice",count:qs.length,name:"Saved questions"}));
  $$("[data-review-reveal]").forEach(button=>button.addEventListener("click",()=>{
   const id=button.dataset.reviewReveal,panel=$(`[data-review-panel="${id}"]`);
   panel.hidden=!panel.hidden;
