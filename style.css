@@ -832,3 +832,13 @@ body{background-image:radial-gradient(900px 500px at 85% -10%,#1b503e66,transpar
 .question-diagram .qd-repeat-flow .qd-line,.question-diagram .qd-repeat-flow rect,.question-diagram .qd-repeat-flow polygon{stroke-width:2.2}
 .question-diagram .qd-repeat-flow text{font:16px "DM Mono",monospace}
 .question-diagram .qd-repeat-flow .qd-branch{font:16px "DM Sans",Arial,sans-serif}
+
+/* Source-matched symbol and QR diagrams */
+.question-diagram .qd-match-label rect{fill:#fff;stroke:#17211d;stroke-width:1.7}
+.question-diagram .qd-match-label text{font:600 20px "DM Sans",Arial,sans-serif;text-anchor:middle;fill:#17211d}
+.question-diagram .qd-match-symbol>rect{fill:#fff;stroke:#17211d;stroke-width:1.7}
+.question-diagram .qd-match-symbol path,.question-diagram .qd-match-symbol circle{fill:none;stroke:#17211d;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.question-diagram .qd-flow-symbol rect,.question-diagram .qd-flow-symbol polygon{fill:#fff;stroke:#17211d;stroke-width:2}
+.question-diagram .qd-flow-symbol text{font:17px "DM Sans",Arial,sans-serif;text-anchor:middle;fill:#17211d}
+.question-diagram .qd-flow-symbol path{fill:none;stroke:#17211d;stroke-width:2}
+@media(max-width:600px){.question-diagram .qd-match-label text,.question-diagram .qd-flow-symbol text{font-size:16px}}
