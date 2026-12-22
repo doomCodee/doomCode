@@ -454,6 +454,63 @@ function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 $("#skillSearch").addEventListener("input",()=>{const v=$("#skillSearch").value.toLowerCase();$("#skillTopicGrid").innerHTML=topics.filter(t=>(t.name+" "+t.sub.join(" ")).toLowerCase().includes(v)).map(topicCard).join("")||'<div class="empty-state">No topics match that search.</div>'});
 window.addEventListener("popstate",()=>showPage(location.hash.slice(1)||"home",false));
 function hasAnswer(i){return (drafts[i]||[]).some(v=>v&&v.trim());}
+function renderQuestionDiagram(kind){
+ const diagrams={
+  "gate-symbol-matching":`<svg viewBox="0 0 820 430" role="img" aria-label="Four logic functions and five standard logic gate symbols">
+   <text x="110" y="34" class="qd-head">Logic function</text><text x="560" y="34" class="qd-head">Standard symbol</text>
+   <g class="qd-label"><rect x="30" y="55" width="250" height="62" rx="2"/><text x="155" y="94">AND</text><rect x="30" y="130" width="250" height="62" rx="2"/><text x="155" y="169">XOR</text><rect x="30" y="205" width="250" height="62" rx="2"/><text x="155" y="244">NAND</text><rect x="30" y="280" width="250" height="62" rx="2"/><text x="155" y="319">OR</text></g>
+   <g class="qd-symbol"><rect x="470" y="48" width="310" height="62"/><rect x="470" y="123" width="310" height="62"/><rect x="470" y="198" width="310" height="62"/><rect x="470" y="273" width="310" height="62"/><rect x="470" y="348" width="310" height="62"/>
+    <g transform="translate(0 0)"><path d="M535 72 H580 M535 91 H580 M580 62 Q623 79 580 100 Q637 100 665 81 Q637 62 580 62 M665 81 H710"/></g>
+    <g transform="translate(0 75)"><path d="M535 81 H580 L580 62 L638 81 L580 100 L580 81 M638 81 H648"/><circle cx="654" cy="81" r="6"/><path d="M660 81 H710"/></g>
+    <g transform="translate(0 150)"><path d="M535 222 H580 M535 241 H580 M580 212 H612 A30 29 0 0 1 612 270 H580 Z M642 241 H710"/></g>
+    <g transform="translate(0 225)"><path d="M535 306 H570 M535 325 H570 M570 287 Q615 306 570 344 Q627 344 660 315 Q627 287 570 287 M570 287 Q600 315 570 344 M660 315 H710"/></g>
+    <g transform="translate(0 300)"><path d="M535 372 H580 M535 391 H580 M580 362 H612 A30 29 0 0 1 612 420 H580 Z"/><circle cx="648" cy="391" r="6"/><path d="M654 391 H710"/></g>
+   </g>
+  </svg>`,
+  "bubble-sort-flowchart":`<svg viewBox="0 0 980 1040" role="img" aria-label="Flowchart for a descending bubble sort">
+   <defs><marker id="qd-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.2"/></marker></defs>
+   <g class="qd-flow">
+    <rect class="qd-term" x="350" y="20" width="190" height="58" rx="29"/><text x="445" y="56">START</text>
+    <path class="qd-line" d="M445 78 V108"/>
+    <rect x="295" y="108" width="300" height="82" rx="2"/><text x="445" y="140">A ← FALSE</text><text x="445" y="166">B ← 1</text>
+    <path class="qd-line" d="M445 190 V225"/>
+    <polygon points="445,225 615,310 445,395 275,310"/><text x="445" y="302">IS List[B] &gt;</text><text x="445" y="326">List[B + 1]?</text>
+    <text class="qd-branch" x="485" y="420">YES</text>
+    <path class="qd-line" d="M445 395 V458"/>
+    <path class="qd-line" d="M615 310 H700" marker-end="url(#qd-arr)"/><text class="qd-branch" x="642" y="294">NO</text>
+    <rect x="700" y="270" width="250" height="58" rx="2"/><text x="825" y="306">T ← List[B]</text>
+    <path class="qd-line" d="M825 328 V348"/>
+    <rect x="700" y="348" width="250" height="58" rx="2"/><text x="825" y="384">List[B] ← List[B + 1]</text>
+    <path class="qd-line" d="M825 406 V426"/>
+    <rect x="700" y="426" width="250" height="58" rx="2"/><text x="825" y="462">List[B + 1] ← T</text>
+    <path class="qd-line" d="M825 484 V504"/>
+    <rect x="700" y="504" width="250" height="58" rx="2"/><text x="825" y="540">A ← TRUE</text>
+    <path class="qd-line" d="M700 533 H635 V458 H445" marker-end="url(#qd-arr)"/>
+    <rect x="345" y="458" width="200" height="64" rx="2"/><text x="445" y="497">B ← B + 1</text>
+    <path class="qd-line" d="M445 522 V565"/>
+    <polygon points="445,565 575,635 445,705 315,635"/><text x="445" y="643">IS B = 5?</text>
+    <path class="qd-line" d="M315 635 H210 V310 H275" marker-end="url(#qd-arr)"/><text class="qd-branch" x="220" y="616">NO</text>
+    <path class="qd-line" d="M445 705 V755"/>
+    <polygon points="445,755 575,825 445,895 315,825"/><text x="445" y="833">IS A = TRUE?</text>
+    <path class="qd-line" d="M315 825 H120 V149 H295" marker-end="url(#qd-arr)"/><text class="qd-branch" x="150" y="804">YES</text>
+    <path class="qd-line" d="M445 895 V930"/><text class="qd-branch" x="465" y="922">NO</text>
+    <rect class="qd-term" x="350" y="930" width="190" height="58" rx="29"/><text x="445" y="966">STOP</text>
+    <text class="qd-note" x="690" y="600">The NO branch swaps</text><text class="qd-note" x="690" y="624">the adjacent values.</text>
+   </g>
+  </svg>`,
+  "five-by-five-start-grid":`<svg viewBox="0 0 620 390" role="img" aria-label="Five by five grid with starting position Grid 1,1 in the top-left cell">
+   <defs><marker id="qd-grid-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.2"/></marker></defs>
+   <g class="qd-grid"><rect x="20" y="110" width="175" height="82" rx="2"/><text x="107" y="144">Start</text><text x="107" y="173">Grid[1,1]</text>
+    <path d="M195 151 H240" class="qd-line" marker-end="url(#qd-grid-arr)"/>
+    <rect x="250" y="40" width="300" height="300" fill="#fff" stroke="#17211d" stroke-width="2"/>
+    <rect x="250" y="40" width="60" height="60" fill="#e8eee9"/>
+    <path d="M310 40 V340 M370 40 V340 M430 40 V340 M490 40 V340 M250 100 H550 M250 160 H550 M250 220 H550 M250 280 H550" class="qd-gridline"/>
+   </g>
+  </svg>`
+ };
+ const svg=diagrams[kind]||"";
+ return svg?'<figure class="question-diagram"><figcaption>Diagram reproduced from the source question</figcaption>'+svg+'</figure>':"";
+}
 function enhanceAttempt(q){
  const box=$("#attemptQuestion"),locked=currentDrill.mode==="timed"&&!currentDrill.review,values=drafts[currentIndex]||(drafts[currentIndex]=[]);
  const code=/pseudocode|program code|SQL|algorithm/i.test(q.text),segments=[];let part=[];
@@ -465,8 +522,11 @@ function enhanceAttempt(q){
   const div=document.createElement("div");div.innerHTML=formatQuestionHtml(p.join("\n"));box.append(div);
   const cells=[...div.querySelectorAll("td")].filter(td=>!td.textContent.trim());
   cells.forEach(td=>{td.innerHTML='<input class="answer-field cell-input" aria-label="Table answer">';});
-  if(n===Number(q.diagramSegment||0)&&q.diagramPdf&&Number.isInteger(Number(q.diagramPage))&&Number(q.diagramPage)>0&&/^https:\/\/dynamicpapers\.com\//.test(q.diagramPdf)){
-   const link=document.createElement("a");link.className="question-diagram-open";link.href=q.diagramPdf+"#page="+Number(q.diagramPage);link.target="_blank";link.rel="noopener noreferrer";link.textContent="View original diagram · question-paper page "+Number(q.diagramPage)+" ↗";
+  if(n===Number(q.diagramSegment||0)&&q.diagramKind){
+   const visual=document.createElement("div");visual.innerHTML=renderQuestionDiagram(q.diagramKind);if(visual.firstElementChild)div.append(visual.firstElementChild);
+  }
+  if(n===Number(q.diagramSegment||0)&&!q.diagramKind&&q.diagramPdf&&Number.isInteger(Number(q.diagramPage))&&Number(q.diagramPage)>0&&/^https:\/\/dynamicpapers\.com\//.test(q.diagramPdf)){
+   const link=document.createElement("a");link.className="question-diagram-open";link.href=q.diagramPdf+"#page="+Number(q.diagramPage);link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open original question paper PDF · page "+Number(q.diagramPage)+" ↗";
    div.append(link);
   }
   if(!cells.length&&(answerable.includes(p)||(!answerable.length&&n===segments.length-1))){
