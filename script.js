@@ -474,7 +474,7 @@ function renderQuestionDiagram(kind){
     <text x="38" y="126">A</text><text x="38" y="241">B</text><text x="38" y="351">C</text><text x="834" y="251">X</text>
    </g>
   </svg>`,
-  "repeated-letters-flowchart-mj26-22":`<svg viewBox="0 0 920 1500" role="img" aria-label="Flowchart counting adjacent repeated letters in a word and asking whether another word should be processed">
+  "repeated-letters-flowchart-mj26-22":`<svg viewBox="0 0 920 1700" role="img" aria-label="Flowchart counting adjacent repeated letters in a word and asking whether another word should be processed">
    <defs><marker id="qd-repeat-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.6"/></marker></defs>
    <g class="qd-flow qd-repeat-flow">
     <rect class="qd-term" x="365" y="24" width="190" height="62" rx="31"/><text x="460" y="63">START</text>
