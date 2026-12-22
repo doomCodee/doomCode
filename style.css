@@ -801,3 +801,22 @@ body{background-image:radial-gradient(900px 500px at 85% -10%,#1b503e66,transpar
 .question-diagram-open{display:inline-flex;align-items:center;margin:6px 0 18px;padding:11px 15px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--green);font-size:13px;font-weight:700;text-decoration:none}
 .question-diagram-open:hover{border-color:var(--orange2);color:var(--orange2)}
 @media(max-width:600px){.question-diagram-open{max-width:100%;padding:10px 12px;font-size:12px}}
+
+/* Question-specific diagrams recreated as clear vector figures */
+.question-diagram{display:block;width:100%;max-width:900px;margin:18px 0 24px;padding:14px 16px;background:#fff;color:#17211d;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.question-diagram figcaption{margin:0 0 10px;color:#48574f;font-size:12px;font-weight:700;letter-spacing:.3px}
+.question-diagram svg{display:block;width:100%;height:auto;max-height:880px;margin:0 auto}
+.question-diagram .qd-head{font:700 18px "DM Sans",Arial,sans-serif;fill:#17211d}
+.question-diagram .qd-label rect,.question-diagram .qd-symbol rect{fill:#fff;stroke:#17211d;stroke-width:1.6}
+.question-diagram .qd-label text{font:600 19px "DM Sans",Arial,sans-serif;text-anchor:middle;fill:#17211d}
+.question-diagram .qd-symbol path,.question-diagram .qd-symbol circle{fill:none;stroke:#17211d;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.question-diagram .qd-flow rect,.question-diagram .qd-flow polygon{fill:#fff;stroke:#17211d;stroke-width:2}
+.question-diagram .qd-flow text{font:18px "DM Mono",monospace;fill:#17211d;text-anchor:middle}
+.question-diagram .qd-flow .qd-line{fill:none;stroke:#17211d;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#qd-arr)}
+.question-diagram .qd-flow .qd-branch{font:16px "DM Sans",Arial,sans-serif;font-weight:700}
+.question-diagram .qd-flow .qd-note{font:15px "DM Sans",Arial,sans-serif;text-anchor:start;fill:#48574f}
+.question-diagram .qd-flow .qd-term{fill:#fff;stroke:#17211d;stroke-width:2}
+.question-diagram .qd-grid rect{stroke:#17211d;stroke-width:2}
+.question-diagram .qd-grid text{font:18px "DM Sans",Arial,sans-serif;text-anchor:middle;fill:#17211d}
+.question-diagram .qd-gridline{fill:none;stroke:#17211d;stroke-width:1.6}
+@media(max-width:600px){.question-diagram{padding:10px;margin:15px 0 18px}.question-diagram figcaption{font-size:11px}.question-diagram svg{max-height:75vh}}
