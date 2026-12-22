@@ -454,6 +454,29 @@ function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 $("#skillSearch").addEventListener("input",()=>{const v=$("#skillSearch").value.toLowerCase();$("#skillTopicGrid").innerHTML=topics.filter(t=>(t.name+" "+t.sub.join(" ")).toLowerCase().includes(v)).map(topicCard).join("")||'<div class="empty-state">No topics match that search.</div>'});
 window.addEventListener("popstate",()=>showPage(location.hash.slice(1)||"home",false));
 function hasAnswer(i){return (drafts[i]||[]).some(v=>v&&v.trim());}
+function makeQrCodeQuestionSvg(){
+ const size=25,cell=10,grid=Array.from({length:size},()=>Array(size).fill(false)),reserved=Array.from({length:size},()=>Array(size).fill(false));
+ const finder=(x,y)=>{
+  for(let r=-1;r<=7;r++)for(let col=-1;col<=7;col++){
+   const xx=x+col,yy=y+r;if(xx<0||yy<0||xx>=size||yy>=size)continue;
+   reserved[yy][xx]=true;
+   if(r>=0&&r<7&&col>=0&&col<7){
+    const edge=r===0||r===6||col===0||col===6,core=r>=2&&r<=4&&col>=2&&col<=4;
+    grid[yy][xx]=edge||core;
+   }
+  }
+ };
+ finder(0,0);finder(size-7,0);finder(0,size-7);
+ // Timing modules between the finder patterns.
+ for(let i=8;i<size-8;i++){reserved[6][i]=true;reserved[i][6]=true;grid[6][i]=i%2===0;grid[i][6]=i%2===0;}
+ // A small alignment target in the lower-right region.
+ for(let y=16;y<=20;y++)for(let x=16;x<=20;x++){reserved[y][x]=true;grid[y][x]=y===16||y===20||x===16||x===20|| (x===18&&y===18);}
+ // Deterministic data-like modules; these are illustrative, not an encoded payload.
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!reserved[y][x])grid[y][x]=((x*7+y*11+x*y*3+Math.floor((x+y)/3))%13)<6;
+ const cells=[];
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(grid[y][x])cells.push('<rect x="'+(x*cell)+'" y="'+(y*cell)+'" width="'+cell+'" height="'+cell+'"/>');
+ return '<figure class="question-diagram"><figcaption>Source-paper barcode (QR code; vector recreation)</figcaption><svg viewBox="-10 -10 '+(size*cell+20)+' '+(size*cell+20)+'" role="img" aria-label="Two-dimensional QR code barcode with three large finder squares and smaller black and white modules"><rect x="-10" y="-10" width="'+(size*cell+20)+'" height="'+(size*cell+20)+'" fill="#fff"/><g fill="#111827">'+cells.join("")+'</g></svg></figure>';
+}
 function renderQuestionDiagram(kind){
  const diagrams={
   "ssl-process-diagram":`<svg viewBox="0 0 820 340" role="img" aria-label="Original SSL question template showing a web browser box and a web server box">
@@ -636,6 +659,7 @@ function renderQuestionDiagram(kind){
    </g>
   </svg>`
  };
+ if(kind==="qr-code-barcode-mj18")return makeQrCodeQuestionSvg();
  const svg=diagrams[kind]||"";
  return svg?'<figure class="question-diagram"><figcaption>Source-paper diagram (vector recreation)</figcaption>'+svg+'</figure>':"";
 }
