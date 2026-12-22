@@ -561,7 +561,6 @@ function renderQuestionDiagram(kind){
   return svg;
  }
  const diagrams={
- const diagrams={
   "ssl-process-diagram":`<svg viewBox="0 0 820 340" role="img" aria-label="Original SSL question template showing a web browser box and a web server box">
    <g class="qd-source-template">
     <rect x="35" y="90" width="260" height="180"/><text x="165" y="185">web browser</text>
