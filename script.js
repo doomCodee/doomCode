@@ -775,6 +775,8 @@ function enhanceAttempt(q){
   const div=document.createElement("div");div.innerHTML=formatQuestionHtml(p.join("\n"));box.append(div);
   const cells=[...div.querySelectorAll("td")].filter(td=>!td.textContent.trim());
   cells.forEach(td=>{td.innerHTML='<input class="answer-field cell-input" aria-label="Table answer">';});
+  const ticks=[...div.querySelectorAll("td")].filter(td=>td.textContent.trim()==="□");
+  ticks.forEach(td=>{td.innerHTML='<input type="checkbox" class="answer-field cell-check" aria-label="Tick this query field">';});
   if(n===Number(q.diagramSegment||0)&&q.diagramKind){
    const visual=document.createElement("div");visual.innerHTML=renderQuestionDiagram(q.diagramKind);if(visual.firstElementChild)div.append(visual.firstElementChild);
   }
@@ -788,9 +790,15 @@ function enhanceAttempt(q){
   }
  });
  const reveal=$("#revealMarkScheme"),lock=()=>{reveal.disabled=!currentDrill.review&&!answers[currentIndex]&&!hasAnswer(currentIndex);reveal.title=reveal.disabled?"Type an answer first":"";};
- box.querySelectorAll(".answer-field").forEach((f,k)=>{f.value=values[k]||"";f.readOnly=!!currentDrill.review;
-  f.addEventListener("input",()=>{values[k]=f.value;lock();persistDrill();});
-  if(code)f.addEventListener("keydown",e=>{if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();f.setRangeText("    ",f.selectionStart,f.selectionEnd,"end");f.dispatchEvent(new Event("input"));}});
+ box.querySelectorAll(".answer-field").forEach((f,k)=>{
+  if(f.type==="checkbox"){
+   f.checked=values[k]==="✓";f.disabled=!!currentDrill.review;
+   f.addEventListener("change",()=>{values[k]=f.checked?"✓":"";lock();persistDrill();});
+  }else{
+   f.value=values[k]||"";f.readOnly=!!currentDrill.review;
+   f.addEventListener("input",()=>{values[k]=f.value;lock();persistDrill();});
+   if(code)f.addEventListener("keydown",e=>{if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();f.setRangeText("    ",f.selectionStart,f.selectionEnd,"end");f.dispatchEvent(new Event("input"));}});
+  }
  });
  lock();
  $("#saveEarnedMark").hidden=true;$("#earnedMarks").addEventListener("input",saveCurrentMark);
