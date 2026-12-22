@@ -505,17 +505,8 @@ window.topicalQuestions.push(...[{"id":"dp-2210-11-mj17-q1a","qualification":"O 
   ["Criteria","","= Male","> 10"],
   ["Or","","",""]
  ]);
- table("dp-2210-21-mj18-q6c","Completed PERFORMANCE query-by-example grid:",["Grid row","Type","Sold Out","Date","Title"],[
-  ["Field","Type","Sold Out","Date","Title"],
-  ["Table","PERFORMANCE","PERFORMANCE","PERFORMANCE","PERFORMANCE"],
-  ["Sort","","","",""],
-  ["Show","No","No","Yes","Yes"],
-  ["Criteria","= Jazz","= No","",""],
-  ["Or","","","",""]
- ]);
- table("dp-2210-21-mj18-q6c","Jazz performances that are not sold out:",["Date","Title"],[
-  ["03 Nov","Acoustic Evening"]
- ]);
+ 
+ 
  table("dp-2210-22-on19-q7","Completed SALES query-by-example grid:",["Grid row","Item number","Order number","Status"],[
   ["Field","Item number","Order number","Status"],
   ["Table","SALES","SALES","SALES"],
