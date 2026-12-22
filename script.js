@@ -465,6 +465,15 @@ function enhanceAttempt(q){
   const div=document.createElement("div");div.innerHTML=formatQuestionHtml(p.join("\n"));box.append(div);
   const cells=[...div.querySelectorAll("td")].filter(td=>!td.textContent.trim());
   cells.forEach(td=>{td.innerHTML='<input class="answer-field cell-input" aria-label="Table answer">';});
+  if(n===0&&q.diagramPdf&&Number.isInteger(Number(q.diagramPage))&&Number(q.diagramPage)>0&&/^https:\/\/dynamicpapers\.com\//.test(q.diagramPdf)){
+   const details=document.createElement("details");details.className="question-diagram-preview";
+   const summary=document.createElement("summary");summary.textContent="Show original question-paper page · PDF page "+Number(q.diagramPage);
+   const frame=document.createElement("iframe");frame.className="question-diagram-frame";frame.title="Original Dynamic Papers question-paper page showing the diagram";frame.loading="lazy";
+   frame.src="https://docs.google.com/viewer?url="+encodeURIComponent(q.diagramPdf)+"&embedded=true#:0.page."+(Number(q.diagramPage)-1);
+   details.append(summary,frame);
+   const link=document.createElement("a");link.className="question-diagram-open";link.href=q.diagramPdf+"#page="+Number(q.diagramPage);link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open original PDF page in a new tab";
+   details.append(link);div.append(details);
+  }
   if(!cells.length&&(answerable.includes(p)||(!answerable.length&&n===segments.length-1))){
    const marks=Number((p.join(" ").match(/\[\s*(\d+)\s*\]/)||[])[1])||Number(q.marks)||2;
    const area=document.createElement("textarea");area.className="answer-field"+(code?" code-answer":"");area.rows=Math.min(10,Math.max(code?5:2,marks+1));area.placeholder="Type your answer";area.setAttribute("aria-label","Your answer");area.spellcheck=!code;div.append(area);
