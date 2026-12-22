@@ -465,7 +465,7 @@ function enhanceAttempt(q){
   const div=document.createElement("div");div.innerHTML=formatQuestionHtml(p.join("\n"));box.append(div);
   const cells=[...div.querySelectorAll("td")].filter(td=>!td.textContent.trim());
   cells.forEach(td=>{td.innerHTML='<input class="answer-field cell-input" aria-label="Table answer">';});
-  if(n===0&&q.diagramPdf&&Number.isInteger(Number(q.diagramPage))&&Number(q.diagramPage)>0&&/^https:\/\/dynamicpapers\.com\//.test(q.diagramPdf)){
+  if(n===Number(q.diagramSegment||0)&&q.diagramPdf&&Number.isInteger(Number(q.diagramPage))&&Number(q.diagramPage)>0&&/^https:\/\/dynamicpapers\.com\//.test(q.diagramPdf)){
    const details=document.createElement("details");details.className="question-diagram-preview";
    const summary=document.createElement("summary");summary.textContent="Show original question-paper page · PDF page "+Number(q.diagramPage);
    const frame=document.createElement("iframe");frame.className="question-diagram-frame";frame.title="Original Dynamic Papers question-paper page showing the diagram";frame.loading="lazy";
