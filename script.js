@@ -535,6 +535,32 @@ function renderSupplementalQuestionDiagram(kind){
   '<defs><marker id="qd-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.2"/></marker></defs><g class="qd-flow">'+ls+ns+'</g></svg></figure>';
 }
 function renderQuestionDiagram(kind){
+ const blankCircuitWorkspaces={
+  "blank-circuit-rstz":{inputs:["R","S","T"],output:"Z"},
+  "blank-circuit-abcz":{inputs:["A","B","C"],output:"Z"},
+  "blank-circuit-abcx":{inputs:["A","B","C"],output:"X"},
+  "blank-circuit-jklx":{inputs:["J","K","L"],output:"X"},
+  "blank-circuit-pqrx":{inputs:["P","Q","R"],output:"X"},
+  "blank-circuit-atpx":{inputs:["A","T","P"],output:"X"}
+ };
+ const blankCircuit=blankCircuitWorkspaces[kind];
+ if(blankCircuit){
+  const ys=[105,210,315];
+  const inputParts=blankCircuit.inputs.map((label,i)=>
+   '<path d="M70 '+ys[i]+' H250" fill="none" stroke="#17211d" stroke-width="2"/>'+
+   '<text x="48" y="'+(ys[i]+8)+'" text-anchor="middle" font-size="22" fill="#17211d">'+label+'</text>'
+  ).join("");
+  const outputY=210;
+  const svg='<figure class="question-diagram"><figcaption>Source-paper blank logic-circuit workspace</figcaption>'+
+   '<svg viewBox="0 0 900 430" role="img" aria-label="Blank logic circuit drawing area with inputs '+blankCircuit.inputs.join(", ")+' and output '+blankCircuit.output+'">'+
+   '<rect x="165" y="30" width="590" height="360" fill="#fff" stroke="#17211d" stroke-width="2"/>'+
+   inputParts+
+   '<path d="M680 '+outputY+' H850" fill="none" stroke="#17211d" stroke-width="2"/>'+
+   '<text x="875" y="'+(outputY+8)+'" text-anchor="middle" font-size="22" fill="#17211d">'+blankCircuit.output+'</text>'+
+   '</svg></figure>';
+  return svg;
+ }
+ const diagrams={
  const diagrams={
   "ssl-process-diagram":`<svg viewBox="0 0 820 340" role="img" aria-label="Original SSL question template showing a web browser box and a web server box">
    <g class="qd-source-template">
