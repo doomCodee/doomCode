@@ -561,6 +561,51 @@ function renderQuestionDiagram(kind){
   return svg;
  }
  const diagrams={
+  "temp-highflowchart-mj17-21":`<svg viewBox="0 0 1100 1300" role="img" aria-label="Source-paper flowchart for finding the highest Fahrenheit temperature and its approximate Celsius equivalent">
+   <defs><marker id="qd-temp-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.5"/></marker></defs>
+   <g fill="white" stroke="#17211d" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="400" y="15" width="300" height="58" rx="29"/>
+    <rect x="350" y="105" width="400" height="100" rx="2"/>
+    <polygon points="430,250 670,250 700,287 670,324 430,324 400,287"/>
+    <polygon points="550,375 700,432 550,490 400,432"/>
+    <polygon points="830,560 980,617 830,675 680,617"/>
+    <rect x="680" y="720" width="300" height="74" rx="2"/>
+    <rect x="680" y="815" width="300" height="74" rx="2"/>
+    <polygon points="350,1040 770,1040 810,1095 770,1150 350,1150 310,1095"/>
+    <rect x="410" y="1200" width="280" height="58" rx="29"/>
+   </g>
+   <g fill="none" stroke="#17211d" stroke-width="2.2" marker-end="url(#qd-temp-arrow)">
+    <path d="M550 73 V105"/>
+    <path d="M550 205 V250"/>
+    <path d="M550 324 V375"/>
+    <path d="M550 490 V1030"/>
+    <path d="M700 432 H830 V560 H680"/>
+    <path d="M830 675 V720"/>
+    <path d="M830 794 V815"/>
+    <path d="M830 889 H1040 V287 H700"/>
+    <path d="M980 617 H1080 V287 H700"/>
+    <path d="M560 1150 V1200"/>
+   </g>
+   <g fill="#17211d" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">
+    <text x="550" y="51">START</text>
+    <text x="550" y="145">HighF ← −100</text><text x="550" y="177">HighC ← −100</text>
+    <text x="550" y="294">INPUT TempF</text>
+    <text x="550" y="438">TempF = −1?</text>
+    <text x="830" y="623">TempF &gt; HighF?</text>
+    <text x="830" y="764">HighF ← TempF</text>
+    <text x="830" y="859">HighC ← (TempF − 32) / 2</text>
+    <text x="560" y="1080">OUTPUT "The highest temperature is, "</text>
+    <text x="560" y="1110">HighF, " Fahrenheit, " + HighC + " Celsius."</text>
+    <text x="550" y="1237">END</text>
+   </g>
+   <g fill="#17211d" font-family="Arial, sans-serif" font-size="17" font-weight="bold">
+    <text x="575" y="520">YES</text>
+    <text x="760" y="418">NO</text>
+    <text x="850" y="704">YES</text>
+    <text x="1005" y="601">NO</text>
+   </g>
+  </svg>`,
+  
   "ssl-process-diagram":`<svg viewBox="0 0 820 340" role="img" aria-label="Original SSL question template showing a web browser box and a web server box">
    <g class="qd-source-template">
     <rect x="35" y="90" width="260" height="180"/><text x="165" y="185">web browser</text>
