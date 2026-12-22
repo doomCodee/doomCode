@@ -462,16 +462,31 @@ function renderQuestionDiagram(kind){
     <rect x="525" y="90" width="260" height="180"/><text x="655" y="185">web server</text>
    </g>
   </svg>`,
-  "logic-circuit-mj26-21-q8":`<svg viewBox="0 0 900 430" role="img" aria-label="Logic circuit with A and B feeding an XOR gate, B and NOT C feeding an AND gate, and both feeding an OR gate to output X">
+  "logic-circuit-mj26-21-q8":`<svg viewBox="0 0 900 430" role="img" aria-label="The supplied logic circuit: A and B enter an XOR gate; B and NOT C enter an AND gate; the two outputs enter an OR gate to produce X">
    <g class="qd-source-circuit">
-    <rect x="145" y="28" width="620" height="365" fill="none"/>
-    <path d="M55 120 H295 M55 235 H180 V160 H295 M180 235 H400 M55 345 H270 M340 345 H400 M430 140 H520 V215 H600 M500 300 H550 V275 H600 M700 245 H820"/>
-    <circle cx="180" cy="235" r="5" fill="#17211d"/>
-    <path d="M295 95 C325 120 325 160 295 185 M310 95 Q390 140 310 185 Q365 185 410 140 Q365 95 310 95 Z"/>
-    <path d="M270 315 L320 345 L270 375 Z"/><circle cx="330" cy="345" r="8"/>
-    <path d="M400 260 H450 A50 50 0 0 1 450 360 H400 Z"/>
-    <path d="M600 190 Q640 205 600 245 Q655 245 705 217 Q655 190 600 190 Z"/>
-    <text x="38" y="126">A</text><text x="38" y="241">B</text><text x="38" y="351">C</text><text x="834" y="251">X</text>
+    <rect x="100" y="40" width="670" height="350" fill="none"/>
+    <path d="M50 105 H280 M150 220 V150 H280 M50 220 H150 M150 220 H350 V292 M50 330 H280"/>
+    <path d="M270 78 Q330 120 270 162" fill="none"/>
+    <path d="M285 78 Q355 120 285 162 Q345 162 385 120 Q345 78 285 78 Z"/>
+    <path d="M385 120 H530 V210 H620"/>
+    <path d="M280 300 L330 330 L280 360 Z"/><circle cx="339" cy="330" r="8"/>
+    <path d="M347 330 H390"/>
+    <path d="M390 285 H440 A45 45 0 0 1 440 375 H390 Z"/>
+    <path d="M485 330 H545 V255 H620"/>
+    <path d="M620 195 Q680 230 620 265 Q700 265 735 230 Q700 195 620 195 Z"/>
+    <path d="M735 230 H845"/>
+    <circle cx="150" cy="220" r="5" fill="#17211d" stroke="none"/>
+    <text x="35" y="110">A</text><text x="35" y="226">B</text><text x="35" y="336">C</text><text x="852" y="236">X</text>
+   </g>
+  </svg>`,
+  "logic-circuit-blank-mj26-22-q8":`<svg viewBox="0 0 820 390" role="img" aria-label="Blank logic-circuit answer area with input terminals A, B, C and output terminal Z">
+   <g class="qd-source-template">
+    <rect x="140" y="35" width="560" height="315" fill="none"/>
+    <path d="M50 105 H140 M50 192 H140 M50 279 H140 M700 192 H770" fill="none" stroke="#17211d" stroke-width="2"/>
+    <text x="35" y="111" text-anchor="end">A</text>
+    <text x="35" y="198" text-anchor="end">B</text>
+    <text x="35" y="285" text-anchor="end">C</text>
+    <text x="785" y="199">Z</text>
    </g>
   </svg>`,
   "repeated-letters-flowchart-mj26-22":`<svg viewBox="0 0 920 1700" role="img" aria-label="Flowchart counting adjacent repeated letters in a word and asking whether another word should be processed">
