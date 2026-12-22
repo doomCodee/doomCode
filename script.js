@@ -465,7 +465,7 @@ function renderQuestionDiagram(kind){
   "logic-circuit-mj26-21-q8":`<svg viewBox="0 0 900 430" role="img" aria-label="The supplied logic circuit: A and B enter an XOR gate; B and NOT C enter an AND gate; the two outputs enter an OR gate to produce X">
    <g class="qd-source-circuit">
     <rect x="100" y="40" width="670" height="350" fill="none"/>
-    <path d="M50 105 H280 M150 220 V150 H280 M50 220 H150 M150 220 H350 V292 M50 330 H280"/>
+    <path d="M50 105 H280 M150 220 V150 H280 M50 220 H150 M150 220 H350 V292 H390 M50 330 H280"/>
     <path d="M270 78 Q330 120 270 162" fill="none"/>
     <path d="M285 78 Q355 120 285 162 Q345 162 385 120 Q345 78 285 78 Z"/>
     <path d="M385 120 H530 V210 H620"/>
@@ -582,7 +582,7 @@ function renderQuestionDiagram(kind){
   </svg>`
  };
  const svg=diagrams[kind]||"";
- return svg?'<figure class="question-diagram"><figcaption>Diagram reproduced from the source question</figcaption>'+svg+'</figure>':"";
+ return svg?'<figure class="question-diagram"><figcaption>Source-paper diagram (vector recreation)</figcaption>'+svg+'</figure>':"";
 }
 function enhanceAttempt(q){
  const box=$("#attemptQuestion"),locked=currentDrill.mode==="timed"&&!currentDrill.review,values=drafts[currentIndex]||(drafts[currentIndex]=[]);
