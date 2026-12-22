@@ -571,6 +571,61 @@ function renderQuestionDiagram(kind){
     <text class="qd-note" x="690" y="600">The NO branch swaps</text><text class="qd-note" x="690" y="624">the adjacent values.</text>
    </g>
   </svg>`,
+  "gate-symbols-mj23-22-q2":`<svg viewBox="0 0 900 480" role="img" aria-label="May June 2023 Paper 22 Question 2: left labels AND, OR, NAND and NOT; right symbol choices top to bottom OR, NOT, AND, NOR and NAND">
+   <g class="qd-match">
+    <text x="125" y="32" class="qd-head">Logic gate</text><text x="625" y="32" class="qd-head">Standard symbol</text>
+    <g class="qd-match-label">
+     <rect x="25" y="55" width="270" height="72"/><text x="160" y="100">AND</text>
+     <rect x="25" y="145" width="270" height="72"/><text x="160" y="190">OR</text>
+     <rect x="25" y="235" width="270" height="72"/><text x="160" y="280">NAND</text>
+     <rect x="25" y="325" width="270" height="72"/><text x="160" y="370">NOT</text>
+    </g>
+    <g class="qd-match-symbol">
+     <rect x="485" y="48" width="390" height="76"/><rect x="485" y="138" width="390" height="76"/><rect x="485" y="228" width="390" height="76"/><rect x="485" y="318" width="390" height="76"/><rect x="485" y="408" width="390" height="58"/>
+     <g transform="translate(0 0)"><path d="M570 78 H635 M570 96 H635 M635 60 Q685 87 635 114 Q705 114 735 87 Q705 60 635 60 M735 87 H795"/></g>
+     <g transform="translate(0 90)"><path d="M585 176 L650 176 L710 176"/><path d="M650 149 L715 176 L650 203 Z"/><circle cx="724" cy="176" r="7"/><path d="M731 176 H795"/></g>
+     <g transform="translate(0 180)"><path d="M570 258 H620 M570 276 H620 M620 246 H665 A35 32 0 0 1 665 306 H620 Z M700 276 H795"/></g>
+     <g transform="translate(0 270)"><path d="M570 348 H635 M570 366 H635 M635 330 Q685 357 635 384 Q705 384 745 357 Q705 330 635 330 M635 330 Q665 357 635 384 M752 357 H795"/><circle cx="752" cy="357" r="7"/></g>
+     <g transform="translate(0 360)"><path d="M570 438 H620 M570 451 H620 M620 423 H665 A30 27 0 0 1 665 477 H620 Z M702 450 H795"/><circle cx="690" cy="450" r="7"/></g>
+    </g>
+   </g>
+  </svg>`,
+  "flowchart-symbols-on24-22-q3":`<svg viewBox="0 0 920 500" role="img" aria-label="October November 2024 Paper 22 Question 3: four flowchart symbols on the left and five purposes on the right">
+   <g class="qd-match">
+    <text x="145" y="30" class="qd-head">Flowchart symbol</text><text x="635" y="30" class="qd-head">Purpose</text>
+    <g class="qd-flow-symbol">
+     <rect x="35" y="50" width="320" height="80"/><rect x="125" y="65" width="130" height="50" fill="none"/><path d="M140 65 V115 M240 65 V115"/>
+     <rect x="35" y="150" width="320" height="80" rx="38"/><rect x="35" y="250" width="320" height="80"/><polygon points="195,240 330,290 195,340 60,290"/><rect x="35" y="350" width="320" height="80"/>
+     <text x="195" y="102">Predefined process</text><text x="195" y="202">Terminator</text><text x="195" y="302">Decision</text><text x="195" y="402">Process</text>
+    </g>
+    <g class="qd-match-label">
+     <rect x="510" y="48" width="370" height="70"/><text x="695" y="92">subroutine</text>
+     <rect x="510" y="136" width="370" height="70"/><text x="695" y="180">process</text>
+     <rect x="510" y="224" width="370" height="70"/><text x="695" y="268">flow</text>
+     <rect x="510" y="312" width="370" height="70"/><text x="695" y="356">decision</text>
+     <rect x="510" y="400" width="370" height="70"/><text x="695" y="444">terminator</text>
+    </g>
+   </g>
+  </svg>`,
+  "gate-symbols-on24-23-q3":`<svg viewBox="0 0 900 480" role="img" aria-label="October November 2024 Paper 23 Question 3: left labels AND, NAND, NOR and XOR; right symbols top to bottom XOR, OR, NOR, NAND and AND">
+   <g class="qd-match">
+    <text x="125" y="32" class="qd-head">Logic gate</text><text x="625" y="32" class="qd-head">Logic gate symbol</text>
+    <g class="qd-match-label">
+     <rect x="25" y="55" width="270" height="72"/><text x="160" y="100">AND</text>
+     <rect x="25" y="145" width="270" height="72"/><text x="160" y="190">NAND</text>
+     <rect x="25" y="235" width="270" height="72"/><text x="160" y="280">NOR</text>
+     <rect x="25" y="325" width="270" height="72"/><text x="160" y="370">XOR</text>
+    </g>
+    <g class="qd-match-symbol">
+     <rect x="485" y="48" width="390" height="76"/><rect x="485" y="138" width="390" height="76"/><rect x="485" y="228" width="390" height="76"/><rect x="485" y="318" width="390" height="76"/><rect x="485" y="408" width="390" height="58"/>
+     <g transform="translate(0 0)"><path d="M560 60 Q610 87 560 114 M574 60 Q624 87 574 114 Q645 114 690 87 Q645 60 574 60 M690 87 H795"/></g>
+     <g transform="translate(0 90)"><path d="M570 168 H625 M570 186 H625 M625 150 Q675 177 625 204 Q695 204 735 177 Q695 150 625 150 M735 177 H795"/></g>
+     <g transform="translate(0 180)"><path d="M570 258 H625 M570 276 H625 M625 240 Q675 267 625 294 Q695 294 735 267 Q695 240 625 240 M735 267 H795"/><circle cx="745" cy="267" r="7"/></g>
+     <g transform="translate(0 270)"><path d="M570 348 H625 M570 366 H625 M625 330 H665 A30 27 0 0 1 665 384 H625 Z"/><circle cx="680" cy="357" r="7"/><path d="M687 357 H795"/></g>
+     <g transform="translate(0 360)"><path d="M570 438 H625 M570 451 H625 M625 423 H665 A30 27 0 0 1 665 477 H625 Z M695 450 H795"/></g>
+    </g>
+   </g>
+  </svg>`,
   "five-by-five-start-grid":`<svg viewBox="0 0 620 390" role="img" aria-label="Five by five grid with starting position Grid 1,1 in the top-left cell">
    <defs><marker id="qd-grid-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.2"/></marker></defs>
    <g class="qd-grid"><rect x="20" y="110" width="175" height="82" rx="2"/><text x="107" y="144">Start</text><text x="107" y="173">Grid[1,1]</text>
