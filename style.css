@@ -820,3 +820,15 @@ body{background-image:radial-gradient(900px 500px at 85% -10%,#1b503e66,transpar
 .question-diagram .qd-grid text{font:18px "DM Sans",Arial,sans-serif;text-anchor:middle;fill:#17211d}
 .question-diagram .qd-gridline{fill:none;stroke:#17211d;stroke-width:1.6}
 @media(max-width:600px){.question-diagram{padding:10px;margin:15px 0 18px}.question-diagram figcaption{font-size:11px}.question-diagram svg{max-height:75vh}}
+
+/* Source-matched question diagrams for 2026 papers */
+.question-diagram .qd-source-template rect{fill:#fff;stroke:#17211d;stroke-width:1.7}
+.question-diagram .qd-source-template text{font:500 22px "DM Sans",Arial,sans-serif;text-anchor:middle;fill:#17211d}
+.question-diagram .qd-source-circuit{fill:none;stroke:#17211d;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.question-diagram .qd-source-circuit path{fill:#fff}
+.question-diagram .qd-source-circuit rect{fill:none;stroke:#17211d;stroke-width:1.8}
+.question-diagram .qd-source-circuit text{font:600 20px "DM Sans",Arial,sans-serif;fill:#17211d;stroke:none}
+.question-diagram .qd-repeat-flow .qd-line{marker-end:url(#qd-repeat-arrow)}
+.question-diagram .qd-repeat-flow .qd-line,.question-diagram .qd-repeat-flow rect,.question-diagram .qd-repeat-flow polygon{stroke-width:2.2}
+.question-diagram .qd-repeat-flow text{font:16px "DM Mono",monospace}
+.question-diagram .qd-repeat-flow .qd-branch{font:16px "DM Sans",Arial,sans-serif}
