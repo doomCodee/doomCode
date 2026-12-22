@@ -485,6 +485,16 @@ function renderQuestionDiagram(kind){
     <rect x="525" y="90" width="260" height="180"/><text x="655" y="185">web server</text>
    </g>
   </svg>`,
+  "patient-dns-process-mj25-12":`<svg viewBox="0 0 900 480" role="img" aria-label="Blank Cambridge question diagram template with a patient computer containing www.cihospital.com and an upward arrow labelled URL input into patient's computer; remaining space is left blank for the student to complete">
+   <defs><marker id="qd-dns-up" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.7"/></marker></defs>
+   <g class="qd-source-template">
+    <rect x="295" y="60" width="310" height="150" rx="2"/>
+    <text x="450" y="112">Patient's computer</text>
+    <text x="450" y="157">www.cihospital.com</text>
+    <path d="M450 370 V220" class="qd-line" marker-end="url(#qd-dns-up)"/>
+    <text x="450" y="408">URL input into patient's computer</text>
+   </g>
+  </svg>`,
   "logic-circuit-mj26-21-q8":`<svg viewBox="0 0 900 430" role="img" aria-label="The supplied logic circuit: A and B enter an XOR gate; B and NOT C enter an AND gate; the two outputs enter an OR gate to produce X">
    <g class="qd-source-circuit">
     <rect x="100" y="40" width="670" height="350" fill="none"/>
