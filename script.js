@@ -456,6 +456,64 @@ window.addEventListener("popstate",()=>showPage(location.hash.slice(1)||"home",f
 function hasAnswer(i){return (drafts[i]||[]).some(v=>v&&v.trim());}
 function renderQuestionDiagram(kind){
  const diagrams={
+  "ssl-process-diagram":`<svg viewBox="0 0 820 340" role="img" aria-label="Original SSL question template showing a web browser box and a web server box">
+   <g class="qd-source-template">
+    <rect x="35" y="90" width="260" height="180"/><text x="165" y="185">web browser</text>
+    <rect x="525" y="90" width="260" height="180"/><text x="655" y="185">web server</text>
+   </g>
+  </svg>`,
+  "logic-circuit-mj26-21-q8":`<svg viewBox="0 0 900 430" role="img" aria-label="Logic circuit with A and B feeding an XOR gate, B and NOT C feeding an AND gate, and both feeding an OR gate to output X">
+   <g class="qd-source-circuit">
+    <rect x="145" y="28" width="620" height="365" fill="none"/>
+    <path d="M55 120 H295 M55 235 H180 V160 H295 M180 235 H400 M55 345 H270 M340 345 H400 M430 140 H520 V215 H600 M500 300 H550 V275 H600 M700 245 H820"/>
+    <circle cx="180" cy="235" r="5" fill="#17211d"/>
+    <path d="M295 95 C325 120 325 160 295 185 M310 95 Q390 140 310 185 Q365 185 410 140 Q365 95 310 95 Z"/>
+    <path d="M270 315 L320 345 L270 375 Z"/><circle cx="330" cy="345" r="8"/>
+    <path d="M400 260 H450 A50 50 0 0 1 450 360 H400 Z"/>
+    <path d="M600 190 Q640 205 600 245 Q655 245 705 217 Q655 190 600 190 Z"/>
+    <text x="38" y="126">A</text><text x="38" y="241">B</text><text x="38" y="351">C</text><text x="834" y="251">X</text>
+   </g>
+  </svg>`,
+  "repeated-letters-flowchart-mj26-22":`<svg viewBox="0 0 920 1500" role="img" aria-label="Flowchart counting adjacent repeated letters in a word and asking whether another word should be processed">
+   <defs><marker id="qd-repeat-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#17211d" stroke-width="1.6"/></marker></defs>
+   <g class="qd-flow qd-repeat-flow">
+    <rect class="qd-term" x="365" y="24" width="190" height="62" rx="31"/><text x="460" y="63">START</text>
+    <path class="qd-line" d="M460 86 V128"/>
+    <polygon points="350,128 570,128 535,195 315,195"/><text x="442" y="169">INPUT Word</text>
+    <path class="qd-line" d="M442 195 V230"/>
+    <rect x="330" y="230" width="260" height="62" rx="2"/><text x="460" y="268">WordLength ← LENGTH(Word)</text>
+    <path class="qd-line" d="M460 292 V325"/>
+    <rect x="375" y="325" width="170" height="58" rx="2"/><text x="460" y="361">Count ← 0</text>
+    <path class="qd-line" d="M460 383 V415"/>
+    <rect x="375" y="415" width="170" height="58" rx="2"/><text x="460" y="451">NumLetter ← 1</text>
+    <path class="qd-line" d="M460 473 V520"/>
+    <polygon points="460,520 720,650 460,780 200,650"/>
+    <text x="460" y="625">IS SUBSTRING(Word, NumLetter, 1)</text><text x="460" y="655">= SUBSTRING(Word, NumLetter + 1, 1) ?</text>
+    <path class="qd-line" d="M200 650 H110 V835 H235 V870"/>
+    <text class="qd-branch" x="150" y="631">YES</text>
+    <rect x="45" y="870" width="245" height="62" rx="2"/><text x="167" y="908">Count ← Count + 1</text>
+    <path class="qd-line" d="M290 901 H460 V960"/>
+    <path class="qd-line" d="M460 780 V960"/><text class="qd-branch" x="485" y="825">NO</text>
+    <rect x="350" y="960" width="220" height="62" rx="2"/><text x="460" y="998">NumLetter ← NumLetter + 1</text>
+    <path class="qd-line" d="M460 1022 V1065"/>
+    <polygon points="460,1065 625,1145 460,1225 295,1145"/><text x="460" y="1138">IS NumLetter =</text><text x="460" y="1168">WordLength ?</text>
+    <path class="qd-line" d="M295 1145 H220 V1250"/>
+    <text class="qd-branch" x="235" y="1125">YES</text>
+    <path class="qd-line" d="M625 1145 H845 V650 H720"/>
+    <text class="qd-branch" x="665" y="1125">NO</text>
+    <polygon points="105,1250 310,1250 275,1315 70,1315"/><text x="190" y="1290">OUTPUT Count</text>
+    <path class="qd-line" d="M190 1315 V1350"/>
+    <polygon points="105,1350 310,1350 275,1415 70,1415"/><text x="190" y="1390">INPUT Choice</text>
+    <path class="qd-line" d="M190 1415 V1445"/>
+    <polygon points="190,1445 350,1515 190,1585 30,1515"/>
+    <text x="190" y="1508">Is Choice = 'Y' ?</text>
+    <path class="qd-line" d="M350 1515 H860 V55 H555"/>
+    <text class="qd-branch" x="370" y="1497">YES</text>
+    <path class="qd-line" d="M190 1585 V1620"/>
+    <text class="qd-branch" x="215" y="1608">NO</text>
+    <rect class="qd-term" x="105" y="1620" width="170" height="58" rx="29"/><text x="190" y="1656">STOP</text>
+   </g>
+  </svg>`,
   "gate-symbol-matching":`<svg viewBox="0 0 820 430" role="img" aria-label="Four logic functions and five standard logic gate symbols">
    <text x="110" y="34" class="qd-head">Logic function</text><text x="560" y="34" class="qd-head">Standard symbol</text>
    <g class="qd-label"><rect x="30" y="55" width="250" height="62" rx="2"/><text x="155" y="94">AND</text><rect x="30" y="130" width="250" height="62" rx="2"/><text x="155" y="169">XOR</text><rect x="30" y="205" width="250" height="62" rx="2"/><text x="155" y="244">NAND</text><rect x="30" y="280" width="250" height="62" rx="2"/><text x="155" y="319">OR</text></g>
