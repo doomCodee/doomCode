@@ -497,7 +497,7 @@ function renderSupplementalQuestionDiagram(kind){
     <path d="M380 257 L450 292 L380 327 Z" /><circle cx="462" cy="292" r="8"/>
     <path d="M470 292 H540" /><text x="548" y="300">X</text>
     <text x="250" y="220" text-anchor="middle">OR</text><text x="416" y="232" text-anchor="middle">NOT</text>
-    <text x="650" y="105">Equivalent gate: NAND</text><text x="650" y="287">Equivalent gate: NOR</text>
+    
    </g>
   </svg>`: `<svg viewBox="0 0 900 420" role="img" aria-label="Source logic circuit for 2210/11/M/J/17 Q10(b): A and B feed an AND gate; B also feeds a NOT gate; NOT B and C feed an OR gate; outputs feed a final AND gate X">
    <g class="qd-source-circuit">
@@ -511,8 +511,7 @@ function renderSupplementalQuestionDiagram(kind){
     <path d="M435 315 H590" />
     <path d="M590 145 H650 A65 65 0 0 1 650 275 H590 Z" />
     <path d="M650 210 H820" /><text x="830" y="218">X</text>
-    <text x="245" y="36" text-anchor="middle">AND</text><text x="145" y="270" text-anchor="middle">NOT</text>
-    <text x="370" y="258" text-anchor="middle">OR</text><text x="630" y="126" text-anchor="middle">AND</text>
+    
    </g>
   </svg>`;
   return '<figure class="question-diagram"><figcaption>Source-paper logic circuit (vector recreation)</figcaption>'+raw+'</figure>';
