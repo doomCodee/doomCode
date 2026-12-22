@@ -797,14 +797,7 @@ body{background-image:radial-gradient(900px 500px at 85% -10%,#1b503e66,transpar
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 
-/* Original question-paper diagram previews — scoped to the drill question area */
-.question-diagram-preview{max-width:900px;margin:18px 0 22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
-.question-diagram-preview>summary{display:flex;align-items:center;gap:9px;padding:12px 15px;color:var(--green);font-size:14px;font-weight:700;line-height:1.45;cursor:pointer;list-style:none}
-.question-diagram-preview>summary::-webkit-details-marker{display:none}
-.question-diagram-preview>summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border:1px solid var(--line);border-radius:6px;color:var(--orange2);font-size:17px;line-height:1}
-.question-diagram-preview[open]>summary{border-bottom:1px solid var(--line)}
-.question-diagram-preview[open]>summary::before{content:"−"}
-.question-diagram-frame{display:block;width:100%;height:min(78vh,820px);min-height:390px;border:0;background:#fff}
-.question-diagram-open{display:inline-flex;align-items:center;margin:0;padding:11px 15px;color:var(--green);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.question-diagram-open:hover{color:var(--orange2)}
-@media(max-width:600px){.question-diagram-preview{margin:15px 0 18px}.question-diagram-preview>summary{padding:11px 12px;font-size:13px}.question-diagram-frame{height:70vh;min-height:320px}.question-diagram-open{padding:10px 12px}}
+/* Original question-paper page links — scoped to the relevant question part */
+.question-diagram-open{display:inline-flex;align-items:center;margin:6px 0 18px;padding:11px 15px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--green);font-size:13px;font-weight:700;text-decoration:none}
+.question-diagram-open:hover{border-color:var(--orange2);color:var(--orange2)}
+@media(max-width:600px){.question-diagram-open{max-width:100%;padding:10px 12px;font-size:12px}}
