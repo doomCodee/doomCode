@@ -2,8 +2,8 @@ name: Diagram source audit
 on:
   push:
     branches: [diagram-source-audit]
-    paths:
-      - ".github/workflows/diagram-source-audit.yml"
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
