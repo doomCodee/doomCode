@@ -845,3 +845,9 @@ textarea.answer-field:focus{box-shadow:0 0 0 4px #ff8b4340;border-color:var(--or
 .diagram.zoom{animation:fade .2s ease}
 @keyframes fade{from{opacity:0}}
 .saved-question-card{content-visibility:auto;contain-intrinsic-size:auto 260px}
+
+/* Mark-scheme flow diagrams: readable text on light boxes */
+.exam-diagram-step{background:#eef5f0!important;border:1px solid #6b8f78!important;color:#17251d!important}
+.exam-diagram-step *{color:#17251d!important;opacity:1!important;background:transparent!important}
+.exam-diagram-step .exam-diagram-kicker{color:#2f6b49!important}
+.exam-diagram-arrow{color:#2f6b49!important}
