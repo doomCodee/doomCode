@@ -851,3 +851,8 @@ textarea.answer-field:focus{box-shadow:0 0 0 4px #ff8b4340;border-color:var(--or
 .exam-diagram-step *{color:#17251d!important;opacity:1!important;background:transparent!important}
 .exam-diagram-step .exam-diagram-kicker{color:#2f6b49!important}
 .exam-diagram-arrow{color:#2f6b49!important}
+
+/* Mark schemes in past results: dark text on a white card, like the question */
+.saved-question-card details>.exam-content,.saved-item details>.exam-content{background:#fff!important;color:#14231c!important;border-radius:12px;padding:18px 22px;margin:10px 0}
+.saved-question-card details>.exam-content :not(.diagram,.diagram *,.exam-diagram-step,.exam-diagram-step *){color:#14231c!important}
+.exam-symbol-shape{background:#eef5f0!important;border-color:#2f6b49!important;color:#17251d!important}
