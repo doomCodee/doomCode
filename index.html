@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual"; window.addEventListener("pageshow", () => window.scrollTo(0, 0));</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="doomCode is an independent topical practice site for Cambridge IGCSE (0478), O Level (2210) and AS & A Level Computer Science (9618), with questions, mark schemes and study drills.">
+  <meta name="theme-color" content="#0b2119">
+  <title>doomCode — Cambridge Computer Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://doomcode.pages.dev/">
+  <meta property="og:title" content="doomCode — Cambridge Computer Science">
+  <meta property="og:description" content="Topical questions, mark schemes and drills for Cambridge Computer Science 0478, 2210 and 9618.">
+  <meta property="og:image" content="https://doomcode.pages.dev/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="doomCode computer logo">
+  <meta property="og:site_name" content="doomCode">
+  <meta name="twitter:image" content="https://doomcode.pages.dev/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="preload" href="question-bank.js" as="script">
+  <link rel="preload" href="alevel-question-bank.js" as="script">
+  <link rel="preload" href="flashcards.js" as="script">
+  <link rel="preload" href="diagrams.js" as="script">
+  <link rel="preload" href="paper-index.js" as="script">
+  <link rel="preload" href="alevel-paper-images.js" as="script">
+  <link rel="preload" href="script.js" as="script">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" data-page="home" aria-label="doomCode home"><img class="brand-logo" src="favicon.svg" alt="" width="34" height="34"><span>doom<span class="brand-accent">Code</span></span></a>
+  <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+    <button class="nav-link" type="button" data-page="home">⌂ <span>Home</span></button>
+    <button class="nav-link" type="button" data-page="create">✎ <span>Practise</span></button>
+    <button class="nav-link" type="button" data-page="drills">▦ <span>My Drills</span></button>
+    <button class="nav-link" type="button" data-page="analytics">▥ <span>Progress</span></button>
+    <button class="nav-link" type="button" data-page="revise">❐ <span>Revise</span></button>
+  </nav>
+  <a class="header-cta" href="#skills" data-page="skills">Explore topics <span>→</span></a>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page active-page" id="page-home">
+    <div class="wrap home-progress" id="homeProgress" hidden></div>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow-pill"><span>✦</span> CAMBRIDGE COMPUTER SCIENCE · 0478 / 2210 / 9618</div>
+        <h1>Get better at CS.<br><em>One question at a time.</em></h1>
+        <p class="hero-lead">Practise Cambridge IGCSE (0478), O Level (2210) and AS &amp; A Level Computer Science (9618) with topic-based questions, matching mark schemes and focused drills.</p>
+        <div class="hero-tags"><span>O LEVEL / IGCSE</span><span>AS &amp; A LEVEL</span><span>2210 · 0478 · 9618</span></div>
+        <div class="hero-actions"><button class="btn btn-primary" data-page="create">Create a drill <span>→</span></button><a class="btn btn-outline" href="#skills" data-page="skills">Browse topics <span>↘</span></a></div>
+        <p class="fine-print">No clutter. Just focused Computer Science practice.</p>
+      </div>
+      <div class="question-preview">
+        <div class="preview-top">
+          <div><span class="tiny-label">QUESTION PREVIEW</span><div class="preview-meta"><span>ROBOTICS · MICROPROCESSORS</span><span class="difficulty">3 MARKS</span></div></div>
+          <span class="live-dot">● Past paper</span>
+        </div>
+        <div class="question-body"><p id="previewQuestion">The sensor continuously sends digitised data to the microprocessor. Describe how the microprocessor uses the data to stop the robot when an object is less than 10 cm away.</p></div>
+        <div class="markscheme-actions preview-mark-actions"><button class="btn btn-outline" type="button" id="previewRevealMarkScheme">Reveal mark scheme <span>＋</span></button></div>
+        <div class="markscheme-panel readable-markscheme preview-mark-panel" id="previewMarkScheme" hidden><div class="markscheme-heading">MARK SCHEME</div><pre class="markscheme-content">• The microprocessor compares the received sensor data with the stored/preset value of 10.
+• If the value is less than 10, the microprocessor sends a signal to stop the robot.
+• The signal is sent to an actuator that triggers the stopping action.</pre></div>
+        <div class="preview-bottom"><span>CAMBRIDGE 2210/11/M/J/26</span><button class="text-link" data-page="create">Practise questions ↗</button></div>
+      </div>
+    </section>
+
+    <section class="wrap bank-section" id="question-bank" hidden>
+      <div class="section-heading"><div><div class="eyebrow">CAMBRIDGE COMPUTER SCIENCE</div><h2>Question bank</h2><p>Explore topical written questions mapped to Cambridge IGCSE (0478), O Level (2210) and AS &amp; A Level (9618).</p></div><span class="syllabus-pill">CAMBRIDGE · 2210 / 0478 / 9618</span></div>
+      <div class="topic-grid" id="homeTopicGrid"></div>
+    </section>
+    <section class="wrap lower-strip">
+      <div><span class="eyebrow">STUDY SMARTER</span><h2>Make every practice session count.</h2><p>Build a drill around the topics you want to improve, then use your results to decide what to tackle next.</p></div>
+      <button class="btn btn-primary" data-page="create">Build a custom drill →</button>
+    </section>
+  </section>
+
+  <!-- SKILLS / TOPIC CATALOG -->
+  <section class="page wrap inner-page" id="page-skills">
+    <div class="page-intro"><div class="eyebrow">CAMBRIDGE COMPUTER SCIENCE · 0478 / 2210 / 9618</div><h1>Skill practice</h1><p>Browse topics from the O Level, IGCSE and A Level syllabuses. Choose any topic to build a drill from its questions and subtopics.</p></div>
+    <div class="filter-row"><input id="skillSearch" class="search-input" type="search" placeholder="Search all topics or subtopics…" aria-label="Search all syllabus topics"><span class="syllabus-pill">O LEVEL / IGCSE / A LEVEL · 2210 / 0478 / 9618</span></div>
+
+    <section class="skill-topic-section">
+      <div class="section-heading skill-section-heading"><div><div class="eyebrow">CAMBRIDGE 2210 / 0478</div><h2>O Levels / IGCSE</h2><p>Explore the ten O Level and IGCSE Computer Science topics.</p></div><span class="syllabus-pill">10 TOPICS</span></div>
+      <div class="topic-grid" id="skillTopicGrid"></div>
+    </section>
+
+    <section class="skill-topic-section alevel-catalog-section">
+      <div class="section-heading skill-section-heading"><div><div class="eyebrow">CAMBRIDGE 9618 · 2027–2029 SYLLABUS</div><h2>A Levels</h2><p>Paper 1 and Paper 3 topics only. Select a topic to open its matching A Level drill filters.</p></div><span class="syllabus-pill">16 TOPICS</span></div>
+      <section class="skill-paper-group">
+        <div class="skill-paper-heading"><div><h3>Paper 1 · Theory Fundamentals</h3><p>AS Level content · Sections 1–8</p></div><span class="syllabus-pill">PAPER 1</span></div>
+        <div class="topic-grid" id="skillAlevelPaper1Grid"></div>
+      </section>
+      <section class="skill-paper-group">
+        <div class="skill-paper-heading"><div><h3>Paper 3 · Advanced Theory</h3><p>A Level content · Sections 13–20</p></div><span class="syllabus-pill">PAPER 3</span></div>
+        <div class="topic-grid" id="skillAlevelPaper3Grid"></div>
+      </section>
+    </section>
+  </section>
+
+  <!-- CREATE DRILL -->
+  <section class="page wrap inner-page" id="page-create">
+    <div class="page-intro"><div class="eyebrow">CUSTOM PRACTICE</div><h1>Practise</h1><p>Choose your Cambridge qualification, then build a focused question drill.</p></div>
+    <div class="qualification-switch" role="group" aria-label="Choose qualification">
+      <button class="qualification-option active" type="button" data-qualification="olevel" aria-pressed="true"><strong>O Levels / IGCSE</strong><small>2210 / 0478</small></button>
+      <button class="qualification-option" type="button" data-qualification="alevel" aria-pressed="false"><strong>A Levels</strong><small>9618 · Papers 1 and 3</small></button>
+    </div>
+    <div id="olevelBuilderPanel" class="qualification-panel">
+    <div class="drill-layout">
+      <div class="drill-builder">
+        <section class="builder-panel"><div class="builder-title"><span class="builder-icon">▣</span><div><h2>Cambridge O Level / IGCSE</h2><p>Computer Science · Syllabuses 2210 / 0478</p></div></div></section>
+        <section class="builder-panel" id="standardModePanel">
+          <div class="builder-title"><span class="builder-icon">◷</span><div><h2>Drill mode</h2><p>Choose how you want to work through questions</p></div></div>
+          <div class="choice-row">
+            <label class="choice-card"><input type="radio" name="mode" value="timed"><span class="fake-check"></span><span><strong>Timed mode</strong><small>Set a time limit. Mark schemes stay locked until you finish or time runs out.</small></span></label>
+            <label class="choice-card selected"><input type="radio" name="mode" value="practice" checked><span class="fake-check">✓</span><span><strong>Practice mode</strong><small>Work at your own pace and reveal each mark scheme when you are ready.</small></span></label>
+          </div>
+        </section>
+        <section class="builder-panel" id="standardTopicsPanel">
+          <div class="builder-title between"><div class="title-inline"><span class="builder-icon">⌕</span><div><h2>Select topics</h2><p>Select one or more syllabus topics or individual subtopics.</p></div></div><button class="small-outline" id="toggleAllTopics">Select all</button></div>
+          <div id="drillTopicList" class="drill-topic-list"></div>
+        </section>
+
+
+      </div>
+      <aside class="drill-summary">
+        <h2>Drill summary</h2>
+        <dl><div id="summaryModeRow"><dt>Mode</dt><dd id="summaryMode">Practice</dd></div><div><dt>Topics</dt><dd id="summaryTopics">0 selected</dd></div></dl>
+        <div id="standardDrillFields"><label class="field-label" for="questionCount">Number of questions</label><input id="questionCount" class="number-input" type="number" min="1" max="30" value="10">
+        <div id="timeSetting" hidden><label class="field-label" for="timeLimit">Time limit (minutes)</label><input id="timeLimit" class="number-input" type="number" min="1" max="180" value="10"></div>
+        <label class="field-label" for="drillName">Drill name</label><input id="drillName" class="text-input" type="text" maxlength="40" placeholder="e.g. Binary & data practice"></div>
+        <p class="match-count" id="matchCount">Choose topics to see your drill setup.</p>
+        <button class="btn btn-primary full-width" id="startDrill" disabled>Start drill →</button>
+        <p class="summary-note">Each question has its matching mark scheme, hidden until you reveal it. Drill setups are saved in a cookie on this device.</p>
+      </aside>
+    </div>
+    </div><!-- /olevelBuilderPanel -->
+    <div id="alevelBuilderPanel" class="qualification-panel" hidden>
+      <div class="page-intro alevel-practice-heading"><div class="eyebrow">CAMBRIDGE AS &amp; A LEVEL · 9618</div><h2>A Level Computer Science</h2><p>Practise Paper 1 Theory Fundamentals or Paper 3 Advanced Theory with individually matched mark schemes.</p></div>
+    <div class="alevel-intro-strip"><div><strong>Paper 1 · Theory Fundamentals</strong><span>Sections 1–8 of the 2027–2029 syllabus</span></div><div><strong>Paper 3 · Advanced Theory</strong><span>Sections 13–20 of the 2027–2029 syllabus</span></div></div>
+    <section class="builder-panel alevel-filters-panel">
+      <div class="builder-title"><span class="builder-icon">⌕</span><div><h2>Filter past-paper questions</h2><p>Choose a paper, exam session and syllabus subtopics.</p></div></div>
+      <div class="alevel-filter-grid alevel-main-filter-grid">
+        <label class="alevel-field"><span>Paper</span><select id="alevelPaper" class="search-input"><option value="1">Paper 1 · Theory Fundamentals</option><option value="3">Paper 3 · Advanced Theory</option></select></label>
+        <label class="alevel-field"><span>Session</span><select id="alevelSession" class="search-input"><option value="all">All sessions</option><option value="May/June">May / June</option><option value="October/November">October / November</option></select></label>
+      </div>
+      <div class="builder-title between alevel-topics-heading"><div><h2>Syllabus topics and subtopics</h2><p>Only topics assessed in the selected paper are listed.</p></div><button type="button" class="small-outline" id="alevelToggleTopics">Deselect all</button></div>
+      <div id="alevelTopicList" class="alevel-topic-list"></div>
+    </section>
+    <div class="alevel-start-layout">
+      <section class="builder-panel alevel-settings">
+        <div class="builder-title"><span class="builder-icon">◷</span><div><h2>Drill settings</h2><p>Use the same practice and timed modes as the O Level drills.</p></div></div>
+        <div class="alevel-filter-grid">
+          <label class="alevel-field"><span>Mode</span><select id="alevelMode" class="search-input"><option value="practice">Practice mode</option><option value="timed">Timed mode</option></select></label>
+          <label class="alevel-field"><span>Number of questions</span><input id="alevelCount" class="number-input" type="number" min="1" max="30" step="1" value="10" inputmode="numeric"></label>
+          <label class="alevel-field" id="alevelMinutesField" hidden><span>Time limit (minutes)</span><input id="alevelMinutes" class="number-input" type="number" min="1" max="180" value="20"></label>
+          <label class="alevel-field"><span>Drill name</span><input id="alevelDrillName" class="text-input" type="text" maxlength="50" placeholder="e.g. 9618 Paper 3 practice"></label>
+        </div>
+        <p class="match-count" id="alevelMatchCount" aria-live="polite">Loading 9618 question bank…</p>
+        <button class="btn btn-primary" type="button" id="alevelStartDrill" disabled>Start A Level drill →</button>
+      </section>
+      <aside class="alevel-paper-note"><strong>Same question-by-question format</strong><p>Each question opens on its own. Reveal shows only that question’s matching mark-scheme extract. You can mark your answer, save questions and review your results in the usual doomCode drill screen.</p><small>Source: Cambridge International AS &amp; A Level Computer Science 9618, syllabus for exams in 2027–2029.</small></aside>
+    </div>
+    </div>
+  </section>
+
+  <!-- ACTIVE DRILL -->
+  <section class="page wrap inner-page" id="page-attempt">
+    <div class="attempt-head"><div><div class="eyebrow" id="attemptKicker">PRACTICE DRILL</div><h1 id="attemptTitle">Your drill</h1><p id="attemptProgress">Question 1 of 1</p><p id="timer" role="timer" hidden></p></div><button class="btn btn-outline" id="finishDrill">Finish drill</button><button class="btn btn-outline" type="button" data-page="home">Save and exit</button></div>
+    <div id="finishCheck" class="builder-panel" hidden></div>
+    <div class="attempt-layout" id="olevelAttemptView"><div class="attempt-card"><div class="attempt-meta"><span id="attemptTopic">TOPIC</span></div><div id="attemptQuestion" class="attempt-question-display">Question text</div><div id="attemptAnswers" class="attempt-answers"></div><div class="attempt-controls"><button class="btn btn-outline" type="button" id="reportQuestion">Report a problem</button><button class="btn btn-outline" type="button" id="flagQuestion">Come back later</button><button class="btn btn-outline" id="bookmarkQuestion">☆ Save question</button><button class="btn btn-primary" id="nextQuestion">Next question →</button></div></div><aside class="question-nav-card"><h3>Questions</h3><div id="questionNav" class="question-nav"></div><p class="muted-note">Select a number to move between questions. Keys: ← → move, R reveals, F flags.</p></aside></div>
+  </section>
+
+  <section class="page wrap inner-page" id="page-revise">
+    <div class="page-intro"><h1>Revise</h1><p>Tap a card to see the answer.</p></div>
+    <div class="filter-row"><select id="cardTopic" class="search-input" aria-label="Choose what to revise"></select><select id="cardStatus" class="search-input" aria-label="Which cards"><option value="all">All cards</option><option value="learning">Still learning</option><option value="known">Known</option></select></div>
+    <p id="cardCount"></p>
+    <div class="bar-track card-progress"><span id="cardBar"></span></div>
+    <button type="button" id="flashcard" class="flashcard"><span class="card-inner"><span class="face" id="cardFront"></span><span class="face back" id="cardBack"></span></span></button>
+    <div class="card-actions"><button type="button" class="btn btn-outline" data-card="prev">Previous</button><button type="button" class="btn btn-outline" data-card="learning">Still learning</button><button type="button" class="btn btn-primary" data-card="known">I know it</button><button type="button" class="btn btn-outline" data-card="next">Next</button><button type="button" class="btn btn-outline" data-card="shuffle">Shuffle</button><button type="button" class="btn btn-outline" data-card="reset">Reset deck</button></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="page wrap inner-page" id="page-results">
+    <div class="page-intro"><h1>Drill results</h1><p>Scores are based on the marks you gave yourself.</p></div>
+    <div id="resultsBody" class="results-body"></div>
+    <button class="btn btn-outline" type="button" data-page="analytics">View all analytics</button>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section class="page wrap inner-page" id="page-analytics">
+    <div class="page-intro"><div class="eyebrow">YOUR PROGRESS</div><h1>Analytics</h1><p>A simple overview of your practice activity on this device.</p></div>
+    <div class="analytics-stats" id="analyticsStats"></div>
+    <section class="builder-panel analytics-panel"><h2>Your weakest subtopics</h2><div id="weakList" class="analytics-topic-list"></div></section>
+    <p><button class="btn btn-outline" type="button" data-page="results">View past results</button></p>
+    <section class="builder-panel analytics-panel"><h2>Back up your progress</h2><p>Download a copy, or restore one on this or another device.</p><p><button class="btn btn-outline" type="button" id="exportData">Download backup</button></p><label>Restore from a backup <input type="file" id="importData" accept=".json,application/json"></label></section>
+    <section class="builder-panel analytics-panel"><div class="builder-title"><div><h2>Marks by topic</h2><p>Percentage of available marks you gave yourself on the questions you marked.</p></div></div><div id="analyticsTopics" class="analytics-topic-list"></div></section>
+    <p class="summary-note">Analytics are stored locally in this browser for this prototype. A database and student accounts can be added in a later stage.</p>
+  </section>
+
+  <!-- MY DRILLS -->
+  <section class="page wrap inner-page" id="page-drills">
+    <div class="page-intro"><div class="eyebrow">YOUR PRACTICE</div><h1>My drills</h1><p>Pick up a previous setup or review a completed session.</p></div>
+    <div id="myDrillsList" class="saved-list"></div>
+    <button class="btn btn-primary" data-page="create">Create a new drill →</button>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="page wrap inner-page" id="page-review">
+    <div class="page-intro"><div class="eyebrow">LEARN FROM MISTAKES</div><h1>Review questions</h1><p>Questions you save during drills appear here with a revealable mark scheme.</p></div>
+    <div id="reviewList" class="saved-list"></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><span class="footer-brand">doom<span>Code</span></span><span>Independent practice for Cambridge IGCSE (0478), O Level (2210) &amp; AS/A Level CS (9618)</span><span>Independent revision project</span></div></footer>
+<button class="btn btn-primary" type="button" id="resumeDrill" data-page="attempt" hidden>Resume drill</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="question-bank.js"></script>
+<script src="alevel-question-bank.js"></script>
+<script src="flashcards.js"></script>
+<script src="diagrams.js"></script>
+<script src="paper-index.js"></script>
+<script src="alevel-paper-images.js"></script>
+<script src="script.js?v=7"></script>
+</body>
+</html>
